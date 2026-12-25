@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#ecf4df">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>花市の蜜庭</title>
+<style>:root{--ink:#244936;--muted:#61745a;--deep:#25563f;--cream:#fffbed;--line:#dfddbf;--gold:#ffd05b;font-family:"Hiragino Maru Gothic ProN","Yu Gothic UI","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#b9dfa9;font-size:14px}button,select{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}button{border:0;background:none;padding:0;transition:transform .13s,background-color .13s;user-select:none}button:disabled{cursor:default}button:focus-visible{outline:3px solid #d68d24;outline-offset:2px}button:active:enabled{transform:translateY(2px) scale(.975)}
+[hidden]{display:none!important}svg{display:block;overflow:visible;pointer-events:none}
+.world,.world>svg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;overflow:hidden}
+main{width:min(100% - 40px,1030px,max(875px,122vh));margin:auto;padding:clamp(10px,3vh,32px) 0 8px}
+header,nav,.brand,.ridge,.row,.record,.caption,.actions,.actions button,.goals>div,.round,#choose,#legend,#legend>span,.gold,footer,.dialogbar,.settingsrow,.tool,.toolname,.summaryrow{display:flex;align-items:center}
+header,.row,.ridge,footer,.dialogbar,.settingsrow,.summaryrow{justify-content:space-between}
+header{margin:0 0 clamp(10px,2vh,19px)}nav{gap:10px}.brand svg{width:78px;margin:-3px 2px 0 -9px}h1{font-weight:900;font-size:clamp(29px,4.6vh,42px);letter-spacing:.065em;margin:0;line-height:1.3;color:#214c39;text-shadow:0 2px #fff9dd}h1 span{font-size:.78em}
+.round{background:var(--cream);border:1px solid #b9c8a7;border-bottom:3px solid #a7bd98;border-radius:30px;justify-content:center;gap:6px;height:44px;min-width:44px;font-weight:700;box-shadow:0 2px 6px #45694510}.round span{padding-right:13px}#help{padding-left:13px}.ico{width:21px;height:21px;flex:none;display:inline-block;vertical-align:middle}
+.game{display:grid;grid-template-columns:1.355fr 1fr;gap:20px;align-items:stretch}
+.garden{background:linear-gradient(135deg,#396e4a,#285a42 58%,#214c39);color:var(--cream);border-radius:26px;padding:0 15px 14px;border:2px solid #254e38;box-shadow:0 6px #193e30,0 13px 25px #23432230,inset 0 2px #629069;align-self:start}
+.ridge{height:64px;padding:0 5px}#choose{font-size:21px;gap:10px;letter-spacing:.04em;font-weight:800;white-space:nowrap}#choose b{color:#63420e;background:#ffda76;border-radius:9px;font:bold 17px/29px system-ui;width:35px;box-shadow:0 2px #b38233}.budget{font-size:14px;color:#e4ecd3}.budget strong{color:#ffe289;font:bold 24px system-ui;margin-left:6px}
+.plot{position:relative;background:#507540;padding:5px 5px 8px;border-radius:16px;box-shadow:inset 0 2px 4px #1e472d,0 1px #609867}
+#board{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;aspect-ratio:6/5}
+.cell{background:linear-gradient(158deg,#c3e08a,#9bc665);border-radius:12%;position:relative;box-shadow:inset 0 2px #e5f8ae9c,0 3px #71974d;min-width:0;isolation:isolate}.cell:nth-child(3n+2){background:linear-gradient(155deg,#c8e48f,#a3cc69)}.cell.rich{background:linear-gradient(140deg,#f2e895,#d0cc58);box-shadow:inset 0 2px #ffffbd,0 3px #97953e}.cell.lake{background:linear-gradient(148deg,#449cb8,#85dad3);box-shadow:inset 0 5px #377f9091,0 3px #498779}
+.cell.rocky{background:linear-gradient(150deg,#b6cc85,#92b570)}
+.art{position:absolute;width:85%;height:85%;top:5%;left:7.5%;filter:drop-shadow(0 2px 0 #31452622);transform-origin:50% 87%}
+.cell .sprigs{position:absolute;inset:0;width:100%;height:100%;opacity:.65}
+.cell .fert{position:absolute;width:40%;height:40%;top:30%;left:30%}.cell.occupied .fert{width:27%;height:27%;top:0;left:0}
+.cell.sel:after,.cell.rel:after,.cell.radius:after{position:absolute;content:"";inset:1px;border-radius:12%;pointer-events:none}
+.cell.radius:after{border:2px dashed #fffee3bd}.cell.rel:after{border:3px solid #fffed0;box-shadow:inset 0 0 9px #fff499}.cell.sel:after{inset:-2px;border:4px solid #ffcd44;box-shadow:0 0 0 2px #996a26,inset 0 0 0 2px #fffbd0}.cell.sel{z-index:2;filter:brightness(1.045)}.cell.sel:not(.occupied):not(.blocked):before{content:"+";position:absolute;inset:0;display:grid;place-items:center;font:700 31px system-ui;color:#faffdb;text-shadow:0 2px 1px #719349}.cell.rich.sel:before{display:none!important}
+.val,.change,.lock{position:absolute;font:bold clamp(12px,1.65vh,16px)/1.35 system-ui;border-radius:9px;color:white;padding:0 5px;z-index:3}.val{bottom:5%;right:5%;background:#214735ed;box-shadow:0 1px #0002}.change{top:4%;right:4%;box-shadow:0 0 0 1.5px #fffde9,0 2px 4px #19382455;font-size:clamp(15px,1.8vh,17px);font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums;border-radius:7px}
+.change.plus,.change.negative,.change.neutral{color:#fff}
+.change.plus{background:#006144}.change.negative{background:#a12d37}.change.neutral{background:#475567}.lock{bottom:4%;left:2%;padding:2px;background:#774d25}.lock .ico{width:14px;height:14px}
+#flight{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 13px);z-index:4}
+#legend{gap:16px;font-size:12px;color:#f1f5de;min-height:37px}#legend .ico{width:23px;height:23px;margin-right:3px}#rate{color:#ffdf8d;margin-left:auto;font-weight:700;text-align:right}
+.actions{gap:6px}.actions button{flex:1.15;align-self:stretch;justify-content:center;gap:5px;min-height:41px;font-size:13px;background:#ffffff15;border:1px solid #ffffff35;border-radius:11px;color:white}.actions button:nth-child(-n+2){flex:.87}.actions .ico{width:17px;height:17px}.actions button:disabled{opacity:.49}.actions #move.active{color:var(--ink);background:var(--gold)}
+aside{display:flex;flex-direction:column;gap:14px}
+.card,dialog{background:var(--cream);border-radius:23px;border:1px solid #d5d5ae;box-shadow:0 4px #bdc098,0 9px 17px #3f55251c;padding:18px 21px}
+.caption{font-size:17px;font-weight:800;gap:7px}.caption .ico{width:26px;height:26px}.record{font-size:13px;color:#7b6938;gap:4px}.record b{font-size:16px}.record .ico{color:#c1831e;width:18px}.sum{font-size:21px;font-weight:800;color:#386347;white-space:nowrap}.sum strong{font:850 clamp(37px,5.5vh,53px)/1.28 system-ui;letter-spacing:-.035em;color:#224934}#delta{font:800 16px system-ui;display:inline-block;vertical-align:middle}#split{font-size:13px;line-height:1.65;text-align:right;color:var(--muted)}#split b{color:var(--ink)}
+.meter{height:11px;border-radius:8px;background:#e9e6ce;box-shadow:inset 0 1px 2px #b9bda0;position:relative;margin:7px 0 9px}#meter{height:100%;background:linear-gradient(90deg,#82b454,#4da678);border-radius:8px;transition:width .28s}#flag{position:absolute;top:-3px;height:17px;width:4px;border-radius:5px;background:#3c6548;box-shadow:0 0 0 2px #fff9e4}.goals{font-size:13px}.goals>div{gap:4px}.goals .ico{width:17px;height:17px}#star{color:#885f22}.goals .hit{color:#167655!important}
+.supply{display:flex;flex-direction:column;gap:12px;flex:1}#predict{font-size:12px;color:var(--muted)}
+#tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;flex:1}
+.tool{border-radius:13px;background:#fffef6;border:1px solid #dbd9ba;box-shadow:0 2px #d9d7b6;min-height:53px;padding:4px 9px 4px 4px;position:relative;text-align:left}.tool>.ico{width:clamp(35px,4.8vh,47px);height:44px;margin-right:4px}.toolname{gap:5px;font-weight:800;font-size:15px;white-space:nowrap}.hint{font-size:11px;color:#64715b;white-space:nowrap}.plus{color:#187653}.negative{color:#b6443b}.neutral{color:#77735d}.estimate{margin-left:auto;font:800 16px system-ui}.estimate.na{font:600 11px system-ui}.tool:disabled{background:#efeddc;box-shadow:none;color:#767c69}.tool:disabled svg{opacity:.63;filter:grayscale(.3)}
+.detail{padding:10px 12px;border-radius:12px;background:#f0f2da;line-height:1.55;min-height:75px;display:flex;flex-direction:column;justify-content:center}#selected{font-size:14px;font-weight:800}#selected span{font-size:12px;color:#687a5c;margin-left:7px}#explain{font-size:12px;color:#465e46;overflow-wrap:anywhere}.gold{justify-content:center;gap:10px;font-size:17px;font-weight:800;background:linear-gradient(#ffdc76,#ffbf43);border:1px solid #d99931;border-radius:14px;min-height:48px;width:100%;box-shadow:0 3px #be812c,inset 0 2px #ffedac;color:#5c3a16}.gold.ready{background:linear-gradient(#72b980,#408354);color:white;border-color:#46734a;box-shadow:0 3px #2c603d,inset 0 2px #9bce97}.gold small{font-weight:600;font-size:12px}#nextwrap{text-align:center}#next{padding:3px;color:#305e44}
+footer{font-size:12px;color:#254730;gap:14px;justify-content:center;margin:16px auto 0;text-shadow:0 1px #f1fad0b0}footer button{text-decoration:underline;text-underline-offset:3px}#saved.error,#alert{color:#883f2e;background:#fff4cc;padding:6px 12px;border-radius:12px}#alert{margin-bottom:12px;font-size:13px}
+@media(hover:hover){.round:hover,.tool:enabled:hover{background:#fff4bd;border-color:#d8a23d;transform:translateY(-2px)}.cell:hover{filter:brightness(1.09)}.actions button:enabled:hover{background:#ffffff30}.gold:hover{filter:brightness(1.05)}}
+dialog{max-width:min(92vw,490px);width:100%;max-height:88dvh;color:var(--ink);padding:0;box-shadow:0 8px 0 #a9a77a,0 25px 60px #1e382b70}dialog::backdrop{background:#102f2dbc;backdrop-filter:blur(3px)}.dialogbar{padding:15px 20px 10px;position:sticky;top:0;background:var(--cream);z-index:1}.dialogbar .round{height:34px;min-width:34px;font-size:20px}h2,h3,p{margin:0}h2{font-size:21px}#content{padding:3px 21px 23px;line-height:1.75}h3{font-size:15px;margin:13px 0 5px;color:#467546}p{margin:5px 0 12px;font-weight:500}#content button:not(.gold):where(:not(.cell)){border:1px solid #d4d3b5;padding:9px;border-radius:12px;background:#f4f1df}#content button:hover{filter:brightness(.96)}.settingsrow{border-bottom:1px solid var(--line);padding:12px 0}.settingsrow input{width:21px;height:21px;accent-color:#346b47}.summaryrow{border-bottom:1px dashed #dddac3;padding:6px 0;gap:12px}.summaryrow>div{flex:1;font-size:13px}.summaryrow .ico{height:40px;width:40px}#content .danger{color:#a43e30!important;background:#ffedda!important}
+#content .level{display:flex;align-items:center;width:100%;margin:5px 0;gap:9px;padding:8px 12px}#content .level.current{background:#e1efc8;border-color:#67a165}.level span{margin-left:auto;font-size:12px}.level .ico{width:19px}.level:disabled{opacity:.6}.buttons{display:flex;gap:8px;margin:12px 0}.buttons>*{flex:1}.celebrate{text-align:center}.celebrate svg{width:86px;height:82px;margin:auto}.celebrate b{display:block;font-size:32px}.backup{font-size:12px;color:#556950}
+#toast{position:fixed;z-index:8;bottom:8%;left:50%;max-width:92vw;transform:translateX(-50%);border-radius:18px;padding:10px 17px;color:#fffbe8;background:#254d39f2;pointer-events:none;opacity:0;transition:opacity .16s;white-space:pre-line;width:max-content;text-align:center}#toast.show{opacity:1}
+@keyframes pop{0%{transform:scale(.38) rotate(-8deg)}62%{transform:scale(1.14) rotate(4deg)}100%{transform:none}}
+@keyframes raise{0%{transform:translateY(12px);opacity:.35}50%{transform:translateY(-2px)}100%{transform:none}}
+@keyframes shine{0%{opacity:.1}30%{opacity:1}100%{opacity:0}}
+@keyframes fly{to{stroke-dashoffset:-100}}
+@keyframes float{50%{transform:translateY(-2px) rotate(-3deg)}}
+@keyframes bloom{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(140deg) scale(1.25)}}
+.petal{position:fixed;pointer-events:none;z-index:9;background:#fff7b7;width:8px;height:11px;border-radius:70% 10% 70% 15%;animation:bloom .7s ease-out forwards}
+.pop{animation:pop .31s ease-out}.raised{animation:raise .26s ease-out}.change{animation:showChange .15s ease-out}@keyframes showChange{from{transform:translateY(3px)}to{transform:none}}.brand svg,.lake .art{animation:float 4s ease-in-out infinite}
+#flight .trail{animation:fly .72s linear infinite}#flight .pulse{animation:shine .85s both}
+.quiet *,.quiet *:after,.quiet *:before{animation:none!important;transition:none!important}
+@media(min-width:821px) and (max-height:790px), (min-width:821px) and (max-width:960px){
+main{width:min(96%,902px);padding-top:9px}header{margin-bottom:9px}.brand svg{width:60px}h1{font-size:30px}.game{gap:14px;grid-template-columns:1.29fr 1fr}.garden{padding:0 12px 11px}.ridge{height:51px}#legend{min-height:32px}.actions button{min-height:36px}.card{padding:13px 15px}.tool{min-height:47px;padding:2px 6px}.tool>.ico{width:34px;height:38px}.supply{gap:9px}.detail{min-height:62px;padding:6px 9px}.gold{min-height:42px}aside{gap:11px}.sum strong{font-size:36px}.meter{margin:4px 0 6px}#tools{gap:7px}.toolname{font-size:14px}footer{margin-top:12px}
+}
+@media(max-width:820px){
+main{width:min(100% - 14px,540px);padding:6px 0 12px}header{margin:0 4px 7px}.brand svg{width:51px;margin:0 1px 0 -7px}h1{font-size:25px}.round{min-width:35px;height:35px}.round .ico{width:18px;height:18px}nav{gap:5px}#help{padding-left:0}#help span{display:none}
+.game{display:flex;flex-direction:column;gap:9px}aside{display:contents}.scorebox{order:-1;display:grid;grid-template-columns:auto 1fr;gap:1px 12px;align-items:center}.card{padding:9px 11px;border-radius:16px;box-shadow:0 2px #bdc098}.scorebox .row:first-child{display:contents}.scorebox .caption{font-size:12px;grid-column:1;grid-row:1;gap:3px}.scorebox .caption .ico{width:16px;height:16px}.record{font-size:11px;grid-column:2;grid-row:1;justify-self:end;line-height:1}.record b{font-size:12px}.record .ico{width:14px;height:14px}.scoreline{display:contents}.sum{grid-column:1;grid-row:2/4;font-size:16px;min-width:99px}.sum strong{font-size:28px;line-height:1}#delta{font-size:12px}#split{grid-column:2;grid-row:1;justify-self:start;font-size:11px}#split .poll{display:none}.meter{grid-column:2;grid-row:2;margin:4px 0;height:7px}#flag{height:11px;top:-2px;width:3px}.goals{grid-column:2;grid-row:3;font-size:11px}.goals .ico{height:14px;width:14px}.goals>div{gap:3px}
+.garden{width:100%;padding:0 7px 8px;border-radius:17px;box-shadow:0 3px #1b4935}.ridge{height:41px;padding:0 3px}#choose{font-size:17px;gap:7px}#choose b{font-size:13px;width:27px;line-height:23px}.budget{font-size:12px}.budget strong{font-size:18px;margin:0 1px}#board{gap:4px;aspect-ratio:6/4.65}.plot{padding:4px 4px 7px;border-radius:10px}#legend{min-height:26px;gap:8px;font-size:10px}#legend .ico{height:17px;width:17px;margin-right:1px}.actions{gap:4px}.actions button{min-height:34px;font-size:12px;gap:3px;border-radius:8px}.actions .ico{width:14px;height:14px}.cell.sel:after{border-width:3px;inset:-1px}.cell.rel:after{border-width:2px}.val,.change{font-size:11px;padding:0 3px;line-height:1.2}.change{font-size:clamp(12px,3.2vw,14px);line-height:1.3;border-radius:5px}.lock .ico{width:10px;height:10px}
+.supply{gap:7px}.supply .caption{font-size:14px}.caption .ico{width:19px;height:19px}#predict{font-size:11px}#tools{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#tools.many{grid-template-columns:repeat(4,minmax(0,1fr))}.tool{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;padding:3px 1px 4px;min-height:56px;border-radius:10px;text-align:center;align-content:center;justify-items:center}.tool>.ico{width:31px;height:32px;margin:0}.toolname{font-size:13px;justify-content:center}.hint{font-size:10px;line-height:1.3}.estimate{grid-column:1/-1;font-size:13px;line-height:1.14;margin:auto}.estimate.na{font-size:10px}.many .tool>.ico{width:27px}.many .hint{font-size:10px}.many .toolname{font-size:12px}.detail{min-height:50px;padding:5px 9px;line-height:1.4}#selected{font-size:12px}#explain,#selected span{font-size:11px}.gold{font-size:15px;min-height:40px;border-radius:11px}footer{margin:9px 0;font-size:11px}#toast{bottom:auto;top:11%;font-size:12px}.world>svg{width:145%;left:-20%}
+}
+@media(max-width:380px){.actions .ico{display:none}.game{gap:7px}.many .tool>.ico{width:21px}.many .toolname{font-size:11px}#split{font-size:10px}.sum{min-width:80px}.scorebox{gap:0 5px}.record .ico{display:none}.goals{font-size:10px}#legend{gap:5px}#rate{font-size:9px}.supply{padding:7px}#tools{gap:5px}.budget{font-size:11px}}
+@media(min-width:821px) and (max-width:890px){.tool>.ico{width:29px}.estimate{font-size:14px}.hint{font-size:10px}}
+@keyframes sway{0%,100%{transform:none}32%{transform:rotate(-12deg) scale(1.09)}72%{transform:rotate(7deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}.rotor{transform-origin:0 0;animation:spin 11s linear infinite}.quiet .rotor{animation:none!important}
+.nod{animation:sway .39s ease-in-out}#score{display:inline-block}
+.cell.sel.rich:before{display:none}.cell:not(.lake) .art{pointer-events:none}
+@media(max-width:428px){.many .hint{font-size:10px;letter-spacing:-.04em}.many .tool>.ico{width:23px}.many .tool{padding-left:0;padding-right:0}.many .toolname{font-size:12px}}
+@media(max-width:365px){.many .tool>.ico{width:20px}.many .hint{font-size:9px}.many .tool{grid-template-columns:20px minmax(0,1fr)}.tool>.ico{width:26px}#split{letter-spacing:-.04em}}
+@media(max-height:740px) and (max-width:820px){#board{aspect-ratio:6/4.15}.supply{gap:5px}.detail{min-height:43px}.tool{min-height:51px}.tool>.ico{height:27px}.ridge{height:35px}.gold{min-height:36px}}
+@media(min-width:821px) and (max-height:690px){.plot{max-width:calc(100vh - 208px);margin:auto}#board{aspect-ratio:6/4.65}.ridge{height:44px}.brand svg{width:50px}.actions button{min-height:34px}.card{padding:10px 13px}.tool{min-height:42px}.supply{gap:8px}}
+@media(min-width:821px) and (max-height:545px){.plot{max-width:none}}
+
+.actions{display:grid;grid-template-columns:1fr 1fr 1.5fr 1.28fr 1.13fr}
+.actions button{white-space:nowrap;min-width:0}
+.actions #clear{color:#ffedc0}
+.levelname{text-align:left}
+.levelname small{display:inline-block;font-size:11px;color:#466b31;background:#e3edc3;border-radius:6px;margin-left:7px;padding:1px 5px;white-space:nowrap}
+@media(max-width:950px){.actions button{font-size:12px;gap:3px}.actions .ico{width:15px;height:15px}}
+@media(max-width:480px){.actions button{min-height:38px}.actions .ico{display:none}.actions{grid-template-columns:1fr 1fr 1.56fr 1.35fr 1.15fr}}
+@media(max-width:425px){.levelname small{display:table;margin:1px 0 0}#content .level{padding:7px 8px;gap:5px}.level span{white-space:nowrap}}
+@media(max-width:349px){.actions button{font-size:11px}.actions{gap:3px}.levelname{font-size:12px}.level span{font-size:11px}}
+/* 練習用の庭 */
+#lesson{line-height:1.5}
+#lesson .lesson-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:1px 0 8px;color:#52684c;font-size:12px}
+#lesson .lesson-start{display:flex;gap:4px;align-items:center}
+#lesson .lesson-start i{width:17px;height:6px;border-radius:8px;background:#dadfc7}
+#lesson .lesson-start i.done{background:#609758}
+#lesson .lesson-start i.now{background:#dd9e2c}
+#lesson .lesson-copy{min-height:87px;border-radius:13px;background:#eff3db;padding:10px 13px;margin-bottom:10px}
+#lesson .lesson-copy h3{font-size:16px;margin:0 0 3px;color:#204a36}
+#lesson .lesson-copy p{font-size:14px;margin:0;font-weight:550}
+#lesson .lesson-play{background:#2b5a40;border-radius:16px;padding:8px 12px 13px;box-shadow:inset 0 -3px #1c3d32;color:#fffcef}
+#lesson .lesson-totals{display:flex;align-items:baseline;justify-content:space-between;font-size:13px;margin-bottom:8px}
+#lesson .lesson-totals strong{color:#ffdf83;font-size:18px}
+#lesson .lesson-board{display:grid;gap:5px;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);width:min(100%,245px,36vh);min-width:min(100%,176px);margin:0 auto;aspect-ratio:3/2}
+#lesson .lesson-board .cell{line-height:1;position:relative}
+#lesson .lesson-board .cell:focus-visible{outline:3px solid white;outline-offset:1px;z-index:4}
+#lesson .lesson-board .cell.try:after{position:absolute;content:"";inset:3px;border:2px dashed #fffdd7;border-radius:11%;pointer-events:none}
+#lesson .lesson-board .try:before{position:absolute;inset:0;content:"+";display:grid;place-items:center;font:800 26px system-ui;color:#365d37}
+#lesson .lesson-note{font-size:12px;color:#546648;margin:11px 0 6px;min-height:18px;text-align:center}
+#lesson .lesson-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#lesson .lesson-actions button{display:flex;align-items:center;gap:5px;border-radius:11px;border:1px solid #d6d5b3;padding:6px;background:#fffef7;box-shadow:0 2px #d6d5b3;font-size:14px;min-height:57px;justify-content:center}
+#lesson .lesson-actions button:disabled{opacity:.58;background:#efeddf;box-shadow:none}
+#lesson .lesson-actions button:not(:disabled){background:#fff3bf;border:2px solid #d39b32;box-shadow:0 2px #bd8628}
+#lesson .lesson-actions .ico{height:40px;width:40px}
+#lesson .lesson-actions small{font-weight:600;display:block;font-size:11px}
+#lesson .lesson-actions b{font:800 17px system-ui;margin-left:5px}
+#lesson .gold{margin:12px 0 0;min-height:43px;font-size:16px}
+#lesson .gold:disabled{color:#667456;background:#ebe9d6;box-shadow:none;border-color:#dfd8b6}
+#lesson .lesson-links{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:8px}
+#lesson .lesson-links button{font-size:13px;display:flex;align-items:center;gap:5px;padding:6px 9px}
+#lesson .lesson-links .ico{height:16px;width:16px}
+#lesson .lesson-links #practiceExit{background:none;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+#lesson .lesson-links button:disabled{opacity:.45}
+#lesson .lesson-links #practiceUndo.needed{color:#5c3913;background:#ffdf82;border-color:#d69b2e}
+#content #practiceAgain{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;font-size:15px;background:#ecf2d7}
+#lesson .finish-mark{width:82px;height:82px;margin:8px auto 12px}
+#lesson .lesson-finish{text-align:center;padding:0 5px 5px}
+#lesson .lesson-finish h3{font-size:20px;color:#315f40}
+#lesson .lesson-finish p{margin:9px 0 15px}
+@media(max-width:398px){
+ #lesson .lesson-totals{font-size:12px}#lesson .lesson-totals strong{font-size:16px}
+ #lesson .lesson-play{padding:7px 9px 12px}#lesson .lesson-actions .ico{width:29px;height:31px}
+ #lesson .lesson-actions button{gap:3px;font-size:13px;padding:4px;min-height:50px}
+ #lesson .lesson-actions b{font-size:15px;margin-left:1px}
+ #lesson .lesson-copy p{font-size:13px}#lesson .lesson-copy h3{font-size:15px}
+ #lesson .lesson-start i{width:11px}
+}
+@media(max-height:680px){
+ #lesson .lesson-copy{min-height:auto;padding:6px 10px;margin-bottom:6px}#lesson .lesson-top{margin-bottom:5px}
+ #lesson .lesson-note{margin:6px 0 3px}#lesson .gold{margin-top:8px;min-height:39px}
+ #lesson .lesson-links{margin-top:6px}#lesson .lesson-board{width:min(100%,29vh)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c4e8eb"/><stop offset=".5" stop-color="#fff4cf"/><stop offset="1" stop-color="#e6eeb6"/></linearGradient>
+<linearGradient id="hill" x2="0" y2="1"><stop stop-color="#b4d682"/><stop offset=".9" stop-color="#6eaa62"/></linearGradient>
+<linearGradient id="grass" x2="0" y2="1"><stop stop-color="#97ca67"/><stop offset="1" stop-color="#437f57"/></linearGradient>
+<linearGradient id="water" x2=".25" y2="1"><stop stop-color="#4697ab"/><stop offset="1" stop-color="#81d5ce"/></linearGradient>
+<symbol id="bee" viewBox="0 0 100 100">
+<g stroke="#604229" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-18 50 50)">
+<path d="M47 46C9 28 37 2 48 23Q54 32 53 43C82 2 96 45 55 46Z" fill="#fffef0"/>
+<path d="M70 43q4-13 13-12M64 43q0-12 5-15M22 55L9 60l13 5" fill="none"/>
+<ellipse cx="52" cy="59" rx="34" ry="22" fill="#ffcc48"/>
+<path d="M37 40Q27 60 40 79M52 38Q42 59 55 80" fill="none" stroke-width="8"/>
+<circle cx="71" cy="55" r="3.4" fill="#553722" stroke="none"/><path d="M74 63q3 4 7 0" fill="none" stroke-width="2.5"/>
+<ellipse cx="64" cy="62" rx="5" ry="3.5" fill="#ed9554" stroke="none"/>
+<path d="M38 24q-5 6 1 10M59 44l5 1" fill="none" stroke="white" stroke-width="3"/></g></symbol>
+<symbol id="plant" viewBox="0 0 100 100">
+<ellipse cx="48" cy="84" rx="33" ry="8" fill="#365e3d" opacity=".28"/>
+<g stroke="#36603a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M51 84Q49 72 51 45" fill="none" stroke-width="6"/>
+<path d="M50 81Q47 56 13 59Q18 87 50 81Z" fill="#8fc74c"/>
+<path d="M51 82Q52 56 85 56Q82 86 51 82Z" fill="#65aa47"/>
+<path d="M30 70l19 11 22-14" stroke-width="3" fill="none"/>
+</g></symbol>
+<symbol id="a" viewBox="0 0 100 100">
+<use href="#plant"/><g transform="translate(49 38) rotate(-10)">
+<path d="M0-34 10-15Q40-18 32-8L17 5Q28 38 14 28L0 18Q-32 42-21 16L-17 5Q-49-18-22-15L-10-15Z" fill="#ffce33" stroke="#91521f" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M0-28 4-6-21-10-6-12Z" fill="#fff3a3"/><circle r="13" cy="1" fill="#f48a21" stroke="#b46022" stroke-width="3"/><circle cx="-3" cy="-3" r="5" fill="#ffd570"/></g></symbol>
+<symbol id="b" viewBox="0 0 100 100"><use href="#plant"/>
+<g fill="#86d9ff" stroke="#326a95" stroke-width="3.3" stroke-linejoin="round">
+<path d="M50 18C67-14 91 23 72 33C104 41 77 78 60 55C66 85 23 73 35 51C9 70 0 26 28 32C10 8 43-1 50 18Z"/>
+<path d="M47 16Q30 4 30 23M70 30Q79 20 66 18" fill="none" stroke="#ecfbff" stroke-linecap="round"/>
+<circle cx="49" cy="37" r="15" fill="#f5fdff"/><path d="M49 24Q68 46 49 47Q31 45 49 24Z" stroke="none" fill="#4d9bd7"/></g></symbol>
+<symbol id="c" viewBox="0 0 100 100"><use href="#plant"/>
+<path d="M19 24Q15 7 31 14L44 21Q47-10 60 13L65 21Q85 2 83 23L80 41C75 77 23 75 19 38Z" fill="#f6645d" stroke="#993b37" stroke-width="4" stroke-linejoin="round"/>
+<path d="M22 26Q55 22 63 59Q23 67 22 26Z" fill="#ff9182"/><path d="M31 57Q56 27 80 26Q77 74 31 57Z" fill="#ec4851"/><path d="M29 28q2 13 9 15" stroke="#ffd4b0" fill="none" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="s" viewBox="0 0 100 100"><use href="#plant"/><g fill="#ca99f0" stroke="#734888" stroke-width="3.4">
+<path d="M48 18C64-8 96 28 67 37C93 48 72 77 51 55C41 79 8 59 29 39C-2 21 35-6 48 18Z"/>
+<path d="M49 16Q52 34 70 36Q50 40 49 57Q46 40 27 36Q47 34 49 16Z" fill="#fdf0fd" stroke-width="2"/><circle cx="49" cy="36" r="8" fill="#ffd474"/></g></symbol>
+<symbol id="h" viewBox="0 0 100 100"><ellipse cx="50" cy="85" rx="40" ry="9" fill="#284a34" opacity=".25"/>
+<g stroke="#75452d" stroke-width="3.8" stroke-linejoin="round">
+<path fill="#966238" d="M22 69v19h11V73h33v15h11V69Z"/>
+<rect x="17" y="32" width="66" height="45" rx="4" fill="#ffc052"/>
+<path d="M18 49h64M18 63h64" fill="none" stroke-width="3"/>
+<path d="M27 38v36M75 38v36" stroke="#ffdd82" stroke-width="5"/>
+<path d="M39 78v-9a11 11 0 0 1 22 0v9" fill="#563823"/>
+<path d="M13 76h74v7H13z" fill="#ed9451"/>
+<path d="M10 32 26 12H74L90 32V38H10Z" fill="#cc6a35"/><path d="M17 31l13-15h41l11 15Z" fill="#f49545" stroke="none"/><path d="M20 31h62M31 20h33" stroke="#ffd07e" stroke-linecap="round"/>
+<path d="M43 37v9q4 10 9 1v-4q8 10 10-2v-4" stroke-width="2.7" fill="#ffdf52"/></g></symbol>
+<symbol id="w" viewBox="0 0 100 100"><g stroke="#6a593e" stroke-width="4" stroke-linejoin="round"><path fill="#dfa871" d="M21 10H80L93 89H7Z"/><path fill="#6bcadb" d="M34 10H67L78 89H22Z"/><path d="M16 36h13M11 61h15M72 40h13M75 65h12"/></g><path fill="none" stroke="#e5ffff" stroke-width="5" stroke-linecap="round" d="M42 24l-3 14m22 4 2 20M39 65l-1 9"/></symbol>
+<symbol id="f" viewBox="0 0 100 100"><g stroke="#734739" stroke-width="3.5" stroke-linejoin="round">
+<path d="M34 37h32l9 50H25Z" fill="#fff1c3"/><path d="M24 45 46 12Q50 8 54 12L77 45Z" fill="#d57042"/><path d="M42 87V73a8 8 0 1 1 16 0v14" fill="#975b40"/>
+<g transform="translate(50 42) rotate(30)"><g class="rotor"><path d="M-6-38H8L3-3h-6ZM6 38H-8L-3 3h6ZM38-7V7L3 3v-6ZM-38 7V-7L-3-3v6Z" fill="#ffcd6c"/><circle r="8" fill="#df7647"/></g></g></g></symbol>
+<symbol id="e" viewBox="0 0 100 100"><g transform="rotate(32 50 50)" stroke="#72573b" stroke-linejoin="round" stroke-width="4"><path d="M45 24h10v44H45Z" fill="#d49c56"/><rect x="36" y="8" width="28" height="20" rx="6" fill="none" stroke-width="7"/><path d="M29 51h42Q74 82 50 93Q26 81 29 51Z" fill="#a0b6aa"/><path d="M50 55v18" stroke="#e5f0db" stroke-linecap="round" stroke-width="6"/></g></symbol>
+<symbol id="rock" viewBox="0 0 100 100"><ellipse cx="51" cy="78" rx="43" ry="10" fill="#365c3b" opacity=".28"/><g stroke="#586558" stroke-linejoin="round" stroke-width="3.5"><path d="M10 66 22 32 49 21 67 30 79 57 69 74 29 79Z" fill="#88978b"/><path d="M13 63 25 34 48 23 64 31 43 42 30 65Z" fill="#c1c6ad" stroke="none"/><path d="M33 74 47 49 68 40 75 57 68 72Z" fill="#748376" stroke="none"/><path d="M58 77 63 61 78 53 92 68 89 79 75 83Z" fill="#a2ac9d"/></g><path d="M21 35Q27 18 43 25Q60 17 63 32L42 36 33 46Z" fill="#81a646"/></symbol>
+<symbol id="pond" viewBox="0 0 100 100"><path d="M8 24q9-5 18 0t19 0M19 73q11-5 20 0t23 0M54 42q9-5 18 0t18 0" stroke="#d9fffa" stroke-width="4.5" stroke-linecap="round" opacity=".85" fill="none"/><path d="M74 67 89 64A17 11 0 1 1 86 60Z" fill="#95d76e" stroke="#437c5b" stroke-width="2.6"/><circle cx="67" cy="56" r="6" fill="#ffeedb"/></symbol>
+<symbol id="fert" viewBox="0 0 100 100"><path d="M48 13Q45 43 19 49Q42 53 48 83Q52 56 78 49Q54 42 48 13Z" fill="#fff9ac" stroke="#ae852a" stroke-width="4"/><path d="M77 9 82 21 95 26 82 31 77 44 72 31 60 26 72 21Z" fill="#fffde6"/></symbol>
+<symbol id="coin" viewBox="0 0 32 32"><circle cx="16" cy="17" r="13" fill="#e59a2c" stroke="#a8681e" stroke-width="1.5"/><circle cx="16" cy="14" r="12" fill="#ffcf58" stroke="#c58529" stroke-width="1.5"/><path d="M6 14a10 10 0 0 1 14-9" stroke="#fff3a6" stroke-width="2" fill="none"/><path d="M16 7 22 14 16 22 10 14Z" fill="#da8a25"/></symbol>
+<symbol id="staricon" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .8-5 5 .9 7-5.9-3.5-6.3 3.5L7 14 2 9l7-.8Z" fill="#ffd15c" stroke="#b97627" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+<symbol id="sprout" viewBox="0 0 32 32"><path d="M16 28Q10 13 25 6" fill="none" stroke="#448352" stroke-width="3"/><path fill="#699e46" d="M15 17Q11 2 31 2Q30 20 15 17"/><path fill="#418254" d="M14 22Q2 24 1 9Q17 9 14 22"/></symbol>
+<symbol id="tree" viewBox="0 0 90 160"><path d="M46 151 44 59" stroke="#826742" stroke-width="8"/><path d="M40 120C-12 120 11 50 33 15Q46-7 59 20C72 46 101 119 40 120" fill="currentColor"/><path d="M34 113Q4 92 38 19Q18 91 47 106Z" fill="#f7fbb0" opacity=".25"/></symbol>
+<symbol id="cottage" viewBox="0 0 160 150"><path d="M15 126V71L45 40 139 61V126Z" fill="#f7d8a1"/><path d="M18 70 48 34 77 70V126H18Z" fill="#fff2cb"/><path d="M111 49V18h13v32" fill="#995e43"/><path d="M2 76 43 25H119L156 76H76L46 41 16 76Z" fill="#d67545"/><path d="M47 27H119L156 76H83Z" fill="#e89648"/><path d="M35 126V98a12 12 0 0 1 24 0V126M89 85h15v20H89zm30 0h15v20h-15Z" fill="#956345"/><circle cx="47" cy="66" r="7" fill="#cb8756"/></symbol>
+<symbol id="cloud" viewBox="0 0 280 90"><path fill="#fffcef" d="M7 78Q4 58 42 55Q47 24 94 38C122-13 191-7 202 48Q250 44 246 68Q268 65 276 78Z"/></symbol>
+<symbol id="daisy" viewBox="0 0 100 180"><path d="M47 162Q30 99 52 53" stroke="#43794b" stroke-width="6" fill="none"/><path d="M39 134Q36 75 2 87Q6 124 39 134M40 115Q50 68 90 81Q80 110 40 115" fill="#62964c"/><g fill="currentColor" transform="translate(50 47)"><ellipse rx="13" ry="42"/><ellipse rx="13" ry="42" transform="rotate(45)"/><ellipse rx="13" ry="42" transform="rotate(90)"/><ellipse rx="13" ry="42" transform="rotate(135)"/><circle r="16" fill="#ffbc3c"/></g></symbol>
+</defs>
+</svg>
+<div class="world" aria-hidden="true">
+<svg viewBox="0 0 1500 900" preserveAspectRatio="none">
+<path fill="url(#sky)" d="M0 0h1500v900H0z"/>
+<g opacity=".78"><use href="#cloud" width="285" height="120" x="-50" y="96"/><use href="#cloud" width="190" height="92" x="196" y="0"/><use href="#cloud" width="300" height="102" x="1120" y="60"/><use href="#cloud" width="230" height="84" x="1360" y="214"/></g>
+<path d="M0 366Q154 223 335 355Q798 490 1190 357Q1380 278 1500 340V820H0Z" fill="#acd5ac"/>
+<path d="M0 435Q164 291 446 432T1150 454Q1320 287 1500 415V860H0Z" fill="#c1df95"/>
+<path d="M0 459Q340 497 644 590T1500 402V900H0Z" fill="url(#hill)"/>
+<g color="#76ad6e"><use href="#tree" x="-19" y="305" width="104" height="175"/><use href="#tree" x="28" y="359" width="77" height="124"/><use href="#tree" x="1380" y="313" width="83" height="156"/><use href="#tree" x="1450" y="276" width="99" height="180"/></g>
+<use href="#cottage" x="1282" y="325" width="150" height="152"/>
+<path d="M0 482Q270 439 575 700T1500 472V900H0Z" fill="#c7dd83"/>
+<path d="M0 561Q372 670 790 626T1500 494V900H0Z" fill="#95c46a"/>
+<path d="M0 745Q236 595 630 728T1500 600V900H0Z" fill="#81b965"/>
+<path d="M0 785Q361 675 733 822T1500 669V900H0Z" fill="url(#grass)"/>
+<path d="M0 813Q66 777 124 801Q214 733 329 851Q310 816 487 885H1120Q1200 788 1303 845Q1326 740 1420 796Q1448 729 1500 765V900H0Z" fill="#528f58"/>
+<g id="field"></g></svg>
+</div>
+
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M3 47C38 27 40 74 19 69S34 35 58 46" stroke="#5e8666" stroke-width="3" stroke-dasharray="5 6" fill="none" stroke-linecap="round"/><use href="#bee" x="22" y="-2" width="80" height="76"/></svg><h1>花市<span>の</span>蜜庭</h1></div>
+<nav>
+<button id="help" class="round" aria-label="遊び方"><i data-icon="book"></i><span>遊び方</span></button>
+<button class="round" id="sound" aria-label="効果音" title="効果音"></button>
+<button class="round" id="settings" aria-label="設定とセーブ" title="設定とセーブ"><i data-icon="cog"></i></button>
+</nav>
+</header>
+<div id="alert" role="status" hidden></div>
+<div class="game">
+<section class="garden">
+<div class="ridge"><button id="choose" aria-label="庭を選ぶ"><b id="number"></b><span id="stage"></span><i data-icon="drop"></i></button><div class="budget"><span>残り予算</span> <strong id="left"></strong> / <span id="budget"></span> pt</div></div>
+<div class="plot"><div id="board" aria-label="6列5行の庭"></div><svg viewBox="0 0 600 500" preserveAspectRatio="none" id="flight" aria-hidden="true"></svg></div>
+<div id="legend"><span><i data-icon="fert"></i>肥沃 ＋2</span><span><i data-icon="pond"></i>池</span><span><i data-icon="rock"></i>岩</span><span id="fix"><i data-icon="lock"></i>固定</span><span id="rate"></span></div>
+<div class="actions">
+<button id="undo"><i data-icon="undo"></i>戻す</button>
+<button id="move"><i data-icon="move"></i>移植</button>
+<button id="best"><i data-icon="cup"></i>最高に戻す</button>
+<button id="reset" title="この庭の開始時の配置に戻す"><i data-icon="reset"></i>初期配置</button>
+<button id="clear" title="固定施設以外をすべて撤去して予算を戻す"><i data-icon="clear"></i>全撤去</button>
+</div>
+</section>
+<aside>
+<section class="card scorebox">
+<div class="row"><div class="caption"><i data-icon="coin"></i>1日の売上</div><div class="record"><i data-icon="cup"></i>最高 <b id="max"></b> G</div></div>
+<div class="row scoreline"><div class="sum"><strong id="score"></strong> G <b id="delta"></b></div>
+<div id="split"></div></div>
+<div class="meter"><div id="meter"></div><div id="flag"></div></div>
+<div class="row goals"><div id="goal"></div><div id="star"></div></div>
+</section>
+<section class="card supply">
+<div class="row"><div class="caption"><i data-icon="sprout"></i>花と施設</div><span id="predict">配置後の売上差</span></div>
+<div id="tools"></div>
+<div class="detail" aria-live="polite"><div id="selected"></div><div id="explain"></div></div>
+<button id="submit" class="gold"></button>
+<div id="nextwrap" hidden><button id="next">次の庭へ →</button></div>
+</section>
+</aside>
+</div>
+<footer><span id="saved"></span><button id="about">作品情報</button></footer>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="modal" aria-labelledby="dialogtitle"><div class="dialogbar"><h2 id="dialogtitle"></h2><button class="round" id="close" aria-label="閉じる">×</button></div><div id="content"></div></dialog>
+<input type="file" id="upload" accept=".json,application/json" hidden>
+<script>
+'use strict';
+(()=>{
+
+const W=6,H=5,N=W*H;
+const TYPES=[
+ {id:'a',name:'星花',icon:'✳',cost:2,color:'#f6d68b',hint:'基本4',desc:'基本4。'},
+ {id:'b',name:'雫花',icon:'✿',cost:2,color:'#83e4ed',hint:'水＋5',desc:'基本2。池・水路の上下左右で＋5。'},
+ {id:'c',name:'紅花',icon:'✦',cost:3,color:'#ff9eb4',hint:'同種−2',desc:'基本7。同種が上下左右にあると1輪につき−2、基本最低1。'},
+ {id:'s',name:'香花',icon:'❀',cost:3,color:'#d9b4ff',hint:'異種＋3',desc:'基本3。上下左右にいる別種類の花1種類につき＋3（最大＋9）。'},
+ {id:'h',name:'蜜箱',icon:'⬡',cost:4,color:'#ffd27e',hint:'受粉・蜜',desc:'距離2以内の花を受粉し、担当花数と種類に応じて蜜を得る。'},
+ {id:'w',name:'水路',icon:'≈',cost:2,color:'#9cc9ff',hint:'隣接給水',desc:'隣接する雫花に水を供給。池への接続は不要。'},
+ {id:'f',name:'風車',icon:'✣',cost:2,color:'#cdf0b3',hint:'蜜箱強化',desc:'隣接する蜜箱の受粉距離を2→3、担当花1輪の蜜を2→4。重複なし。'},
+ {id:'e',name:'撤去',icon:'−',cost:0,color:'#b1c0ba',hint:'全額返金',desc:'置いたものを撤去。'},
+ {id:'m',name:'移植',icon:'⇄',cost:0,color:'#d5e1d6',hint:'無料',desc:'移動先を選択。埋まっていれば交換する。'}
+];
+const D=Object.fromEntries(TYPES.map(t=>[t.id,t])),F=['a','b','c','s'],P=['a','b','c','s','h','w','f'];
+const STAGES=[
+ {id:'dew',desc:'すべての単価が等倍です。',name:'朝露の庭',terrain:['..+..~','......','~..+..','...#..','.+....'].join(''),budget:28,price:{a:1,b:1,c:1,h:1},goal:88,bonus:105,fixed:{},allow:['a','b','c','h','w'],start:{4:"b",8:"a",9:"h",15:"c"}},
+{id:'mirror',desc:'雫花の単価が2倍です。',name:'水鏡の谷',terrain:['~..+..','...#..','..~...','.+..~.','...+..'].join(''),budget:30,price:{a:1,b:2,c:1,h:1},goal:155,bonus:190,fixed:{},allow:['a','b','c','h','w'],start:{1:"b",7:"h",8:"a",19:"b",20:"c"}},
+{id:'fair',desc:'蜜の単価が2倍です。',name:'蜜の品評会',terrain:['.+..#~','..+...','#...+.','..~...','...+..'].join(''),budget:36,price:{a:1,b:1,c:1,h:2},goal:160,bonus:192,fixed:{},allow:['a','b','c','h','w'],start:{7:"a",8:"h",9:"c",13:"b"}},
+{id:'fragrance',name:'香りの丘',terrain:['.+....','..#~..','..+...','~..+.#','....+.'].join(''),budget:30,price:{a:1,b:1,c:1,s:2,h:1},goal:155,bonus:182,allow:['a','b','c','s','h','w'],fixed:{},desc:'香花の単価が2倍。違う花を組み合わせよう。'},
+{id:'cape',name:'風渡る岬',terrain:['+..#.+','..~...','.#..#.','+..~..','..#..+'].join(''),budget:34,price:{a:1,b:1,c:1,s:1,h:2},goal:215,bonus:242,allow:P,fixed:{},desc:'蜜の単価が2倍。風車が解禁された。'},
+{id:'seasons',name:'四季の大市',terrain:['.~..+.','..#...','+...~.','...#+.','.+....'].join(''),budget:40,price:{a:1,b:2,c:1,s:1,h:2},goal:295,bonus:336,allow:P,fixed:{7:'h',22:'h'},desc:'雫花・蜜が2倍。既設の蜜箱2個は動かせない（予算に含む）。'},
+{id:'sun',name:'日向の彩園',terrain:['+...#.','..~.+.','...#..','.+....','#...+.'].join(''),budget:32,price:{a:2,b:1,c:3,s:1,h:1},goal:235,bonus:270,allow:P,fixed:{},desc:'星花×2・紅花×3。紅花が高く売れる市。'},
+{id:'rain',name:'雨の香り庭',terrain:['..+..~','~...+.','..#...','.+..~.','...+..'].join(''),budget:36,price:{a:1,b:2,c:1,s:3,h:1},goal:285,bonus:338,allow:P,fixed:{},desc:'雫花×2・香花×3。雨季の特別価格。'},
+{id:'breeze',name:'風待ちの市',terrain:['.+.#..','~...+.','..#...','.+.#.~','...+..'].join(''),budget:38,price:{a:1,b:1,c:1,s:1,h:3},goal:305,bonus:350,allow:P,fixed:{7:'f',22:'f'},desc:'蜜×3。固定の風車2基を活用しよう（風車も予算に含む）。'}
+];
+const flower=t=>F.includes(t),dist=(i,j)=>Math.abs(i%W-j%W)+Math.abs(Math.floor(i/W)-Math.floor(j/W));
+const all=Array.from({length:N},(_,i)=>i),adj=all.map(i=>all.filter(j=>dist(i,j)===1));
+const land=(st,i)=>st.terrain[i]==='.'||st.terrain[i]==='+';
+const locked=(st,i)=>Object.hasOwn(st.fixed,i);
+const starter=st=>{let b=Array(N).fill('');Object.assign(b,st.start||st.fixed);return b};
+const cost=b=>b.reduce((s,t)=>s+(D[t]?.cost||0),0);
+function calculate(st,b){
+ const vals=Array(N).fill(0),owners=Array(N).fill(-1),details=Array(N).fill(''),rad=Array(N).fill(0),hives=all.filter(i=>b[i]==='h');
+ let crops=0,honey=0,flowers=0,pollinated=0;
+ for(let i of hives)rad[i]=adj[i].some(j=>b[j]==='f')?3:2;
+ for(let i of all){
+  const t=b[i];if(!flower(t))continue;flowers++;
+  const hs=hives.filter(j=>dist(i,j)<=rad[j]).sort((j,k)=>dist(i,j)-dist(i,k)||j-k);
+  if(hs.length){owners[i]=hs[0];pollinated++;}
+  const wet=adj[i].some(j=>st.terrain[j]==='~'||b[j]==='w'),fert=st.terrain[i]==='+'?2:0,similar=adj[i].filter(j=>b[j]==='c').length;
+  const variety=new Set(adj[i].map(j=>b[j]).filter(x=>flower(x)&&x!==t)).size;
+  const base={a:4,b:2,c:7,s:3}[t],water=t==='b'&&wet?5:0,pen=t==='c'?Math.min(6,2*similar):0,aroma=t==='s'?3*variety:0,pollen=hs.length?2:0;
+  vals[i]=(base+water-pen+aroma+fert+pollen)*st.price[t];crops+=vals[i];
+  details[i]=(st.price[t]>1?"(":"")+"基本 "+base+(t==='b'?(wet?' ＋水5':'（水なし）'):'')+(pen?' −密集'+pen:'')+(t==='s'?' ＋異種'+aroma:'')+(fert?' ＋肥沃2':'')+(pollen?' ＋受粉2':'（未受粉）')+(st.price[t]>1?') ×'+st.price[t]:'')+' ＝ '+vals[i];
+ }
+ for(let i of hives){
+  const owned=all.filter(j=>owners[j]===i),div=new Set(owned.map(j=>b[j])).size,bonus=[0,0,5,12,21][div];
+  const rate=rad[i]===3?4:2;vals[i]=(rate*owned.length+bonus)*st.price.h;honey+=vals[i];
+  details[i]='範囲'+rad[i]+'　'+(st.price.h>1?'(':'')+owned.length+'輪×'+rate+' ＋ '+div+'種ボーナス '+bonus+(st.price.h>1?') ×'+st.price.h:'')+' ＝ '+vals[i];
+ }
+ for(let i of all){
+  if(b[i]==='w')details[i]='隣接の雫花 '+adj[i].filter(j=>b[j]==='b').length+'輪に給水。';
+  if(b[i]==='f')details[i]='隣接の蜜箱 '+adj[i].filter(j=>b[j]==='h').length+'個を強化（範囲3・蜜/輪4）。';
+ }
+ return {total:crops+honey,crops,honey,vals,owners,details,rad,spent:cost(b),pollinated,flowers};
+}
+function valid(st,b){return Array.isArray(b)&&b.length===N&&cost(b)<=st.budget&&b.every((t,i)=>(!t||land(st,i)&&st.allow.includes(t))&&(!locked(st,i)||t===st.fixed[i]))}
+function change(st,b,i,t){
+ if(!Number.isInteger(i)||i<0||i>=N||!land(st,i)||locked(st,i)||t&&!st.allow.includes(t)||b[i]===t)return null;
+ let n=b.slice();n[i]=t;return valid(st,n)?n:null;
+}
+function moved(st,b,i,j){
+ if(!Number.isInteger(i)||!Number.isInteger(j)||i<0||j<0||i>=N||j>=N||i===j||!land(st,i)||!land(st,j)||locked(st,i)||locked(st,j)||!b[i]||b[i]===b[j])return null;
+ let n=b.slice();[n[i],n[j]]=[n[j],n[i]];return valid(st,n)?n:null;
+}
+
+// View
+const $=id=>document.getElementById(id),paths={
+ clear:'M3 6h18M9 6V3h6v3M5 6l1.5 15h11L19 6M10 10v7m4-7v7',drop:'m6 9 6 6 6-6',undo:'M8 5 3 10l5 5M3 10h12a5.5 5.5 0 0 1 0 11h-5',move:'M3 7h18l-4-4M21 17H3l4 4',reset:'M4 5v6h6M5 10a8 8 0 1 1 1 7',cup:'M6 3h12v5q0 7-6 7T6 8V3M6 5H2q0 7 6 7M18 5h4q0 7-6 7M12 15v5m-5 1h10',
+ lock:'M5 10h14v11H5zM8 10V6a4 4 0 0 1 8 0v4m-4 5v2',book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',sound:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q6 7 0 14',mute:'M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6',cog:'M10 2h4l.6 3 2.3 1.2 2.9-.9 2 3.4-2.3 2.1v2.4l2.3 2.1-2 3.4-2.9-.9-2.3 1.2-.6 3h-4l-.6-3-2.3-1.2-2.9.9-2-3.4 2.3-2.1v-2.4L2.2 8.7l2-3.4 2.9.9L9.4 5zM15.5 12a3.5 3.5 0 1 0-7 0 3.5 3.5 0 1 0 7 0',flag:'M5 22V4Q8 1 13 4t8 0v10q-3 3-8 0t-8 0',box:'M2 8h20v3H2zM4 11v10h16V11M5 8l3-5h8l3 5M10 15h4',check:'m4 12 5 5L20 6'};
+function icon(n,c='ico'){return `<svg aria-hidden="true" class="${c}" viewBox="0 0 ${paths[n]?'24 24':n==='coin'||n==='sprout'?'32 32':n==='staricon'?'24 24':'100 100'}">${paths[n]?`<path d="${paths[n]}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`:`<use href="#${n}"/>`}</svg>`}
+document.querySelectorAll('[data-icon]').forEach(x=>x.outerHTML=icon(x.dataset.icon));
+let meadow='';
+for(let i=0;i<136;i++){
+ const x=(i*523)%1500,edge=Math.min(x,1500-x),y=540+(i*69)%352,k=4+(y-525)/42;
+ if(edge<235||y>815)meadow+=`<circle cx="${x}" cy="${y}" r="${k*.42}" fill="${['#fff3ac','#f9b968','#fffcce'][i%3]}" opacity=".72"/>`;
+}
+for(let i=0;i<38;i++){let x=i%2?1500-(i*97)%390:(i*47)%325,h=45+(i*101)%146;meadow+=`<use href="#daisy" x="${x-55}" y="${938-h}" width="110" height="${h}" color="${['#fff9da','#ffb58f','#ffdf7a','#fffdf1','#ffd5be'][i%5]}" transform="rotate(${(i*73)%59-30} ${x} 900)"/>`}
+$('field').innerHTML=meadow;
+const key='jp.hanaichi.mitsuniwa.save',fmt=n=>n>0?'+'+n:n<0?'−'+(-n):'±0',tone=n=>n>0?'plus':n<0?'negative':'neutral';
+const equal=(x,y)=>x.every((a,i)=>a===y[i]);
+const cleared=g=>Object.assign(Array(N).fill(''),g.fixed);
+// ID は公表後に変更・再利用しない。order は保存時の一覧。庭が増えた場合のみ新しい庭を補う。
+const ids=STAGES.map(g=>g.id),stageById=new Map(STAGES.map(g=>[g.id,g]));
+if(!ids.length||stageById.size!==ids.length||!ids.every(id=>typeof id==='string'&&/^[a-z][a-z0-9-]*$/.test(id)))throw Error('Invalid stage IDs');
+const schema=2;
+function fresh(){
+ return {game:'hanaichi',version:schema,currentId:ids[0],sound:true,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,
+  order:ids.slice(),levels:Object.fromEntries(STAGES.map((g,i)=>[g.id,{open:i===0,b:starter(g),best:starter(g),record:0,undo:[]}]))};
+}
+function checkSave(raw){
+ const item=JSON.parse(raw),out=fresh(),check=x=>{if(!x)throw Error('invalid')};
+ check(item.game===out.game&&Number.isInteger(item.version));
+ if(item.version!==schema)throw Error(item.version>schema?'future':'legacy');
+ const {order,levels,currentId}=item;
+ check(Array.isArray(order)&&order.length>0&&new Set(order).size===order.length&&order.includes(currentId));
+ check(levels&&typeof levels==='object'&&!Array.isArray(levels)&&Object.keys(levels).length===order.length);
+ for(const k of ['sound','motion']){check(typeof item[k]==='boolean');out[k]=item[k]}
+ out.currentId=currentId;
+ for(const [i,id] of order.entries()){
+  check(Object.hasOwn(levels,id));
+  if(!stageById.has(id))throw Error('unknown');
+  const v=levels[id],g=stageById.get(id);
+  const ok=a=>Array.isArray(a)&&a.length===N&&a.every(t=>typeof t==='string'&&(t===''||g.allow.includes(t)))&&valid(g,a);
+  check(typeof v.open==='boolean'&&ok(v.b)&&ok(v.best)&&[0,1,2].includes(v.record)&&Array.isArray(v.undo)&&v.undo.length<=150&&v.undo.every(ok));
+  const high=calculate(g,v.best).total;
+  check(v.undo.every(board=>calculate(g,board).total<=high));
+  check(high>=calculate(g,v.b).total&&high>=calculate(g,starter(g)).total&&high>=[0,g.goal,g.bonus][v.record]);
+  if(!v.open){
+   check(i>0&&!levels[order[i-1]].record&&id!==currentId&&!v.record&&!v.undo.length);
+   check(equal(v.b,starter(g))&&equal(v.best,v.b));
+  }
+  out.levels[id]={open:v.open,b:v.b,best:v.best,record:v.record,undo:v.undo};
+ }
+ // 以前に開放された庭は維持し、新しい並びでも先頭と認定済みの次の庭を開く。
+ ids.forEach((id,i)=>{if(!i||out.levels[ids[i-1]].record)out.levels[id].open=true});
+ return out;
+}
+function saveProblem(e){
+ switch(e.message){
+  case 'legacy':return '旧形式の記録が残っています。新しく始めるには設定で記録を初期化してください。';
+  case 'future':return '新しい形式の記録です。ゲームを最新版に更新してください。';
+  case 'unknown':return 'この版にない庭が含まれています。対応する版で開いてください。';
+  default:return '読み込めない記録です。設定からバックアップを読み込めます。';
+ }
+}
+let unreadable=null,save=fresh(),protectedSave=false,lastRaw=null,warning=false;
+function warn(str){warning=true;$('alert').hidden=false;$('alert').textContent=str;$('saved').textContent='自動保存 停止中';$('saved').className='error'}
+function load(){
+ try{lastRaw=localStorage.getItem(key)}catch{warn('この環境では保存できません。設定からバックアップを保存できます。');return}
+ if(lastRaw!==null)try{save=checkSave(lastRaw)}catch(e){unreadable=lastRaw;protectedSave=true;warn(saveProblem(e)+' 上書きを停止しました。')}
+}
+function persist(force=false){
+ if(protectedSave&&!force)return;
+ try{
+  if(!force&&localStorage.getItem(key)!==lastRaw){protectedSave=true;warn('別の画面で記録が変更されました。上書きを停止しました。必要なら書き出してから再読み込みしてください。');return}
+  let raw=JSON.stringify(save);localStorage.setItem(key,raw);lastRaw=raw;unreadable=null;warning=protectedSave=false;
+  $('alert').hidden=true;$('saved').textContent='✓ このブラウザに保存済み';$('saved').className='';
+ }catch{warn('保存できませんでした。閉じる前に設定からデータを書き出してください。')}
+}
+load();
+let sel=0,moving=false,delta=null,diffs=[],note='',timer,audio;
+const st=()=>stageById.get(save.currentId),cur=()=>save.levels[save.currentId],b=()=>cur().b;
+const position=()=>ids.indexOf(save.currentId),unlocked=i=>save.levels[ids[i]].open;
+const lastStage=()=>position()===ids.length-1,records=data=>ids.map(id=>data.levels[id]);
+function toast(txt){clearTimeout(timer);$('toast').textContent=txt;$('toast').className='show';timer=setTimeout(()=>$('toast').className='',2000)}
+function play(type,amount=0){
+ if(!save.sound)return;
+ try{
+ audio??=new (window.AudioContext||window.webkitAudioContext)();
+ if(audio.state==='suspended')audio.resume().catch(()=>{});
+ const t=audio.currentTime,up=amount>=0,scale=amount>=20?1.28:1;
+ const pulses=type==='win'?[[580,860,.25,0],[1160,1190,.39,.1],[1720,1730,.32,.14]]:type==='plant'?[[up?320:540,up?710*scale:284,.14,0],[up?680:346,up?970*scale:229,.17,.038]]:type==='undo'?[[420,200,.13,0]]:[[480,610,.065,0]];
+ for(let [from,to,d,delay] of pulses){
+  const osc=audio.createOscillator(),gain=audio.createGain(),start=t+delay;osc.type='sine';osc.frequency.setValueAtTime(from,start);osc.frequency.exponentialRampToValueAtTime(to,start+d*.63);
+  gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(type==='tap'?.033:.06,start+.008);gain.gain.exponentialRampToValueAtTime(.0001,start+d);
+  osc.connect(gain);gain.connect(audio.destination);osc.start(start);osc.stop(start+d+.01)
+ }
+ }catch{}
+}
+function burst(el,num){
+ if(!save.motion)return;
+ const box=el.getBoundingClientRect();
+ for(let i=0;i<num;i++){
+  const p=document.createElement('i'),a=Math.PI*2*i/num,r=(num>20?115:32)*(1+Math.random());
+  p.className='petal';p.style.cssText=`left:${box.x+box.width/2}px;top:${box.y+box.height/2}px;--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-12}px;background:${['#fff5ab','#ffba53','#ffab99','#fefcec'][i%4]}`;
+  (el.closest('dialog')||document.body).append(p);setTimeout(()=>p.remove(),800)
+ }
+}
+function anim(el,name){el.classList.remove(name);if(save.motion){void el.getBoundingClientRect();el.classList.add(name)}}
+function begin(){
+ let g=st();sel=g.id==='dew'&&equal(b(),starter(g))?3:all.find(i=>land(g,i)&&!locked(g,i)&&!b()[i])??all.find(i=>land(g,i)&&!locked(g,i));
+ clearPreview();render()
+}
+function clearPreview(){moving=false;delta=null;diffs=[];note=''}
+function go(i){if(!STAGES[i]||!unlocked(i))return;save.currentId=ids[i];begin();persist();window.scrollTo(0,0)}
+function nameAt(g,i){return D[b()[i]]?.name||({'~':'池','#':'岩','+':'肥沃な空き地','.':'空き地'})[g.terrain[i]]}
+function affected(g,r,i){
+ const t=b()[i],rel=new Set();
+ if(t==='h')all.forEach(j=>{if(r.owners[j]===i)rel.add(j)});
+ if(flower(t)&&r.owners[i]>=0)rel.add(r.owners[i]);
+ for(let j of adj[i]){
+  const u=b()[j];if((t==='h'&&u==='f')||(t==='f'&&u==='h')||(t==='s'&&flower(u)&&u!==t)||(t==='c'&&u==='c')||((t==='w'||g.terrain[i]==='~')&&u==='b')||(t==='b'&&(u==='w'||g.terrain[j]==='~')))rel.add(j);
+ }
+ return rel
+}
+const cells=all.map(i=>{const x=document.createElement('button');x.dataset.cell=i;x.onclick=()=>selectCell(i);$('board').append(x);return x});
+function trail(i,j,flash=false){
+ let x=k=>k%6*100+50,y=k=>Math.floor(k/6)*100+50;
+ return `<g class="${flash?'pulse':''}"><path d="M${x(i)} ${y(i)} Q${(x(j)+x(i))/2+10} ${(y(j)+y(i))/2-18} ${x(j)} ${y(j)}" stroke="#795125" stroke-width="6" opacity=".3" fill="none"/><path class="trail" d="M${x(i)} ${y(i)} Q${(x(j)+x(i))/2+10} ${(y(j)+y(i))/2-18} ${x(j)} ${y(j)}" stroke="#fff7ad" stroke-width="4" stroke-dasharray="3 10" stroke-linecap="round" fill="none"/></g>`
+}
+function drawBoard(g,r,old){
+ const rel=affected(g,r,sel);let paths='';
+ cells.forEach((el,i)=>{
+  const t=b()[i],tile=g.terrain[i],sym=t||(tile==='~'?'pond':tile==='#'?'rock':''),fixed=locked(g,i),related=rel.has(i);
+  const n=moving?(i!==sel&&land(g,i)&&!fixed&&t===b()[sel]?b():moved(g,b(),sel,i)):null,v=n?calculate(g,n).total-r.total:diffs[i]||0;
+  el.className=['cell',tile==='+'?'rich':tile==='~'?'lake blocked':tile==='#'?'rocky blocked':'',i===sel?'sel':'',t?'occupied':'',!moving&&related?'rel':'',!moving&&b()[sel]==='h'&&dist(i,sel)<=r.rad[sel]?'radius':''].join(' ');
+  let label=`${Math.floor(i/6)+1}行${i%6+1}列 ${nameAt(g,i)}${fixed?' 固定':''}${t?' '+r.vals[i]+'G':''}${n?' 移植 '+fmt(v):''}`;
+  el.setAttribute('aria-label',label);el.setAttribute('aria-pressed',i===sel);el.title=label;
+  let grass=`<svg viewBox="0 0 100 100" class="sprigs" aria-hidden="true"><g transform="translate(${(13+37*i)%65+12} ${(7+17*i)%60+20})" stroke="#749f43" stroke-linecap="round" stroke-width="3" fill="none"><path d="M-5 1l-3-5m8 4 1-7m4 8 4-4"/></g><path fill="#e0eda1" d="M${(25*i)%67+8} 75l6-3 4 5-8 1zM69 14h5v4h-5z"/></svg>`;
+  let inner=(sym?icon(sym,'art'):grass)+(tile==='+'?icon('fert','fert'):'')+(t&&t!=='f'&&t!=='w'?`<span class="val">${r.vals[i]}</span>`:'')+(fixed?`<span class="lock">${icon('lock')}</span>`:'')+((moving?n:v)?`<span class="change ${tone(v)}">${fmt(v)}</span>`:'');
+  if(el._html!==inner){el.innerHTML=inner;el._html=inner}
+  if(!moving&&related&&(t==='h'&&flower(b()[sel])||b()[sel]==='h'&&flower(t)))paths+=trail(sel,i);
+  else if(old&&save.motion&&r.owners[i]>=0&&old.owners[i]!==r.owners[i])paths+=trail(r.owners[i],i,true)
+ });
+ $('flight').innerHTML=paths;
+}
+const hints={a:'基本4',b:'水＋5',c:'密集−2',s:'異種＋3',h:'受粉',w:'給水',f:'強化'};
+function render(old=null){
+ const g=st(),q=cur(),r=calculate(g,b()),high=calculate(g,q.best).total,t=b()[sel],fixed=locked(g,sel),info=g.terrain[sel],enough=r.total>=g.goal,star=r.total>=g.bonus;
+ document.body.classList.toggle('quiet',!save.motion);
+ $('left').parentElement.title='撤去や置き換えのときは全額戻ります。';
+ $('sound').innerHTML=icon(save.sound?'sound':'mute');$('sound').setAttribute('aria-pressed',save.sound);
+ $('stage').textContent=g.name;$('number').textContent=String(position()+1).padStart(2,'0');
+ $('choose').setAttribute('aria-label',g.name+'　庭を選ぶ');
+ $('budget').textContent=g.budget;$('left').textContent=g.budget-r.spent;$('max').textContent=high;
+ $('score').textContent=r.total;$('delta').textContent=delta===null?'':fmt(delta);$('delta').className=tone(delta);
+ $('split').innerHTML=`花 <b>${r.crops}</b> ・ 蜜 <b>${r.honey}</b><span class="poll"><br>受粉 ${r.pollinated} / ${r.flowers} 輪</span>`;
+ $('meter').style.width=Math.min(100,r.total/g.bonus*100)+'%';$('flag').style.left=100*g.goal/g.bonus+'%';
+ $('goal').innerHTML=icon(enough?'check':'flag')+'目標 '+g.goal+' G';$('star').innerHTML=icon('staricon')+'任意 '+g.bonus+' G'+(star?' ✓':'');
+ $('goal').className=enough?'hit':'';$('star').className=star?'hit':'';
+ $('fix').hidden=!Object.keys(g.fixed).length;
+ $('rate').textContent=Object.entries(g.price).filter(([k,v])=>v>1).map(([k,v])=>(k==='h'?'蜜':D[k].name)+'×'+v).join('　')||'全品 等倍';
+ drawBoard(g,r,old);
+ $('move').disabled=!t||fixed;$('move').classList.toggle('active',moving);$('move').innerHTML=icon('move')+(moving?'取消':'移植');
+ $('undo').disabled=!q.undo.length;$('best').disabled=equal(q.b,q.best);$('reset').disabled=equal(q.b,starter(g));
+ $('clear').disabled=equal(q.b,cleared(g));
+ $('predict').textContent=moving?'移植先の数字は売上差':fixed?'固定施設は変更できません':!land(g,sel)?'配置できないマスです':'配置後の売上差';
+ let options=[...g.allow,'e'];
+ $('tools').className=options.length>6?'many':'';
+ $('tools').innerHTML=options.map(id=>{
+  let obj=D[id],target=id==='e'?'':id,n=change(g,b(),sel,target),v=n?calculate(g,n).total-r.total:null;
+  let text=moving?'移植中':n?fmt(v):fixed?'固定':!land(g,sel)?'不可':target===t?(t?'設置済':'空き地'):'予算不足';
+  return `<button class="tool" title="${obj.desc}" data-tool="${id}" ${n&&!moving?'':'disabled'}>${icon(id)}<div><div class="toolname">${obj.name}</div><div class="hint">${id==='e'?'全額返金':obj.cost+'pt '+hints[id]}</div></div><b class="estimate ${n&&!moving?tone(v):'na neutral'}">${text}</b></button>`
+ }).join('');
+ $('selected').innerHTML=(moving?'移植元　':'')+nameAt(g,sel)+(fixed?'・固定':'')+`<span>${sel%6+1}, ${Math.floor(sel/6)+1}${t&&info==='+'?' ・肥沃':''}${flower(t)&&r.owners[sel]>=0?'　蜜箱 '+(r.owners[sel]%6+1)+', '+(Math.floor(r.owners[sel]/6)+1):''}</span>`;
+ $('explain').textContent=moving?'移植先を選んでください。配置済みなら交換、同じマスで取消。':note||r.details[sel]||({'~':'上下左右の雫花に水を供給します。','#':'岩の上には配置できません。','+':'ここに植えた花は収入が＋2。花や施設を選んで配置。','.':'マスを選んで花や施設を配置。目標に届いたら出荷認定！'})[info];
+ $('submit').classList.toggle('ready',enough);
+ $('submit').innerHTML=icon(star?'staricon':'box')+'出荷認定<small>'+(enough?(star?'★ 任意目標も達成':'目標達成'):'あと '+(g.goal-r.total)+' G')+'</small>';
+ $('nextwrap').hidden=!q.record;$('next').textContent=lastStage()?'庭の一覧へ':'次の庭へ →';
+}
+function selectCell(i){
+ if(moving){
+  if(sel===i){moving=false;render();play('tap');return}
+  if(!locked(st(),i)&&b()[i]===b()[sel]){sel=i;clearPreview();render();play('tap');return}
+  const n=moved(st(),b(),sel,i);if(n)apply(n,i);else toast('そこには移植できません');return
+ }
+ sel=i;clearPreview();render();play('tap')
+}
+function apply(n,i=sel,back=false,notice=''){
+ const g=st(),q=cur();if(!n||!valid(g,n)||equal(n,b()))return;
+ const before=calculate(g,b()),after=calculate(g,n);
+ if(!back){q.undo.push(q.b);if(q.undo.length>150)q.undo.shift()}
+ q.b=n.slice();if(after.total>calculate(g,q.best).total)q.best=n.slice();
+ sel=i;clearPreview();delta=after.total-before.total;diffs=after.vals.map((v,j)=>v-before.vals[j]);
+ const shifted=all.filter(j=>before.owners[j]>=0&&after.owners[j]>=0&&before.owners[j]!==after.owners[j]).length;
+ if(shifted)note=`担当の蜜箱が変わった花 ${shifted}輪　花 ${fmt(after.crops-before.crops)} / 蜜 ${fmt(after.honey-before.honey)} G`;
+ render(before);persist();play(back?'undo':'plant',delta);
+ const art=cells[i].querySelector('.art');if(art&&!back)anim(art,'pop');if(delta)anim($('delta'),'raised');
+ if(!back&&after.total>=g.goal&&before.total<g.goal){burst($('score'),18);toast('目標達成！ 出荷認定で記録できます')}
+ if(!back&&after.total>=g.bonus&&before.total<g.bonus){burst($('star'),19);toast('★ 任意目標に届きました！')}
+ if(!back&&delta>0){
+  burst(cells[i],delta>=20?16:6);
+  if(delta>=20)anim($('score'),'raised');
+ }
+ if(save.motion){
+  for(let j of all)if(j!==i&&before.owners[j]!==after.owners[j]&&after.owners[j]>=0){
+   let stem=cells[j].querySelector('.art');if(stem)anim(stem,'nod')
+  }
+ }
+ if(notice)toast(notice)
+}
+$('tools').onclick=e=>{let el=e.target.closest('button[data-tool]');if(!el||el.disabled||moving)return;const id=el.dataset.tool;apply(change(st(),b(),sel,id==='e'?'':id))};
+$('move').onclick=()=>{const on=!moving;clearPreview();moving=on;render();play('tap')};
+$('undo').onclick=()=>{if(cur().undo.length)apply(cur().undo.pop(),sel,true)};
+$('best').onclick=()=>apply(cur().best,sel,false,'最高売上の配置に戻しました');
+$('reset').onclick=()=>apply(starter(st()),sel,false,'初期配置に戻しました。「戻す」で取り消せます');
+$('clear').onclick=()=>apply(cleared(st()),sel,false,(Object.keys(st().fixed).length?'固定施設を残して撤去しました。':'全撤去しました。')+'「戻す」で取り消せます');
+$('next').onclick=()=>lastStage()?stageMenu():go(position()+1);
+$('sound').onclick=()=>{save.sound=!save.sound;persist();render();play('tap');toast(save.sound?'効果音 オン':'効果音 オフ')};
+const modal=$('modal');
+function openPanel(title,html){
+ $('dialogtitle').textContent=title;$('content').innerHTML=html;
+ clearTimeout(timer);$('toast').className='';if(!modal.open)modal.showModal();modal.scrollTop=0;$('close').focus({preventScroll:true})
+}
+function closePanel(){modal.close()}
+$('close').onclick=closePanel;
+modal.onclick=e=>{if(e.target===modal){const p=modal.getBoundingClientRect();if(e.clientX<p.left||e.clientX>p.right||e.clientY<p.top||e.clientY>p.bottom)closePanel()}};
+function stageMenu(){
+ let a=records(save),html=`<div>出荷認定 ${a.filter(q=>q.record).length} / ${ids.length}　　★ ${a.filter(q=>q.record===2).length} / ${ids.length}</div>`;
+ STAGES.forEach((g,i)=>{
+  const added=i?g.allow.filter(t=>!STAGES[i-1].allow.includes(t)).map(t=>D[t].name).join('・'):'';
+  const q=a[i],ok=unlocked(i);
+  html+=`<button class="level ${i===position()?'current':''}" data-level="${i}" ${ok?'':'disabled'}><b>${String(i+1).padStart(2,'0')}</b><div class="levelname">${g.name}${added?'<small>＋ '+added+'</small>':''}</div><span>${ok?'最高 '+calculate(g,q.best).total+' G':'未開放'}</span>${ok?(q.record?icon(q.record===2?'staricon':'check'):'　'):icon('lock')}</button>`
+ });openPanel('庭を選ぶ',html+'<p class="backup">目標に届いたら「出荷認定」で次の庭が開きます。★ は任意です。</p>');
+ for(const btn of $('content').querySelectorAll('[data-level]'))btn.onclick=()=>{closePanel();go(+btn.dataset.level)}
+}
+$('choose').onclick=stageMenu;
+$('submit').onclick=()=>{
+ const g=st(),r=calculate(g,b());clearPreview();render();
+ if(r.total<g.goal){toast('目標まであと '+(g.goal-r.total)+' G。配置は何度でも変更できます。');return}
+ const q=cur(),star=r.total>=g.bonus;q.record=Math.max(q.record,star?2:1);
+ if(!lastStage())save.levels[ids[position()+1]].open=true;
+ render();persist();play('win');
+ const allDone=records(save).every(x=>x.record),done=records(save).every(x=>x.record===2),last=lastStage();
+ openPanel('出荷認定',`<div class="celebrate">${icon(star?'staricon':'cup')}<h3>${g.name}</h3><b>${r.total} G</b>${star?'★ 任意目標も達成！':'目標達成！'}<p>花 ${r.crops} G ＋ 蜜 ${r.honey} G</p>${done?'<h3>全'+ids.length+'庭の任意目標を達成しました！</h3>':last&&allDone?'<h3>全'+ids.length+'庭の出荷認定、おめでとうございます！</h3>':''}</div><div class="buttons"><button id="stay">この庭を続ける</button><button id="forward" class="gold">${last?'庭を選ぶ':'次の庭へ →'}</button></div>`);
+ $('stay').onclick=closePanel;$('forward').onclick=()=>{if(last)stageMenu();else{closePanel();go(position()+1)}};burst($('content').querySelector('svg'),30)
+};
+// 本編と同じ計算で、左上の3×2マスだけを練習に使う。
+function practice(first=false){
+ const spots=[0,1,2,6,7,8],ground=[1,7,8];
+ const g={terrain:'~.####'+'#..###'+'#'.repeat(18),budget:6,price:{b:1,h:1},allow:['b','h'],fixed:{},goal:11};
+ let board=cleared(g),chosen=-1,history=[],previous=null;
+ const exit=first?'スキップ':'練習を終える';
+ openPanel('はじめての蜜庭','<div id="lesson"></div>');
+ function draw(focus=false){
+  const r=calculate(g,board),plant=board.indexOf('b'),dry=plant!==-1&&r.crops<7;
+  const picking=chosen<0,ready=r.total>=g.goal,step=ready?5:dry?2:plant<0?(picking?1:2):(picking?3:4);
+  const target=plant<0?'b':'h';
+  const canPick=i=>!dry&&!ready&&ground.includes(i)&&!board[i];
+  const preview=id=>!picking&&!dry&&!ready&&id===target?change(g,board,chosen,id):null;
+  const actions=[
+   ['池の右にある空き地を選ぼう','使える予算は6pt。花と蜜の売上を合わせて11Gにする練習です。池や岩には置けません。'],
+   ['「雫花」を植えよう','2ptは植える費用。ボタンの「＋」は、植えると庭全体の売上がいくら増えるかを表します。'],
+   ['次は、もう一つ空き地を選ぼう','雫花は基本2G。池の上下左右なら水の効果で＋5G、合計7Gです。残りの4ptで蜜箱を置きましょう。'],
+   ['「蜜箱」を置こう','蜜箱は縦と横に合計2マス以内の花を受粉させます。置くと、花と蜜箱の両方の数字が変わります。'],
+   ['11G達成！「出荷認定」を押そう','受粉で花が7Gから9Gになり、蜜が2Gとれました。右上の数字は増減、右下は今の売上です。']
+  ];
+  let [title,copy]=actions[step-1];
+  if(plant<0&&chosen>1){title='水辺と比べてみよう';copy='ここでは雫花は＋2G。池のすぐ右の空き地を選ぶと、同じ花でも売上が変わります。'}
+  if(dry){title='「戻す」で植え直してみよう';copy='ここは池から離れているので、雫花は2Gです。1手戻すと、使った2ptも戻ります。'}
+  let tiles=spots.map(i=>{
+   const art=board[i]||(i===0?'pond':ground.includes(i)?'':'rock'),selected=chosen===i,active=canPick(i),mark=active&&picking&&(step===3||i===1);
+   const label=art?(D[art]?.name||(i===0?'池':'岩')):(i===1?'池の右の空き地':i===7?'下段中央の空き地':'右下の空き地');
+   let diff=previous?r.vals[i]-previous.vals[i]:0;
+   return `<button type="button" id="practiceCell${i}" class="cell ${i===0?'lake':art==='rock'?'rocky':''} ${board[i]?'occupied':''} ${selected||mark?'sel':active&&picking?'try':''}" aria-label="${label}${board[i]?' '+r.vals[i]+'G':''}" aria-pressed="${selected}" ${active?'':'disabled'}>${art?icon(art,'art'):''}${board[i]?'<span class="val">'+r.vals[i]+'</span>':''}${diff?'<span class="change '+tone(diff)+'">'+fmt(diff)+'</span>':''}</button>`
+  }).join('');
+  let buttons=g.allow.map(id=>{
+   const n=preview(id),v=n?calculate(g,n).total-r.total:null;
+   return `<button id="practice${id}" ${n?'':'disabled'}>${icon(id)}<span>${D[id].name}<small>${D[id].cost}pt</small></span>${n?'<b class="plus">'+fmt(v)+'</b>':''}</button>`
+  }).join('');
+  $('lesson').innerHTML=`<div class="lesson-top"><span>練習　${step} / 5</span><span class="lesson-start" aria-hidden="true">${[1,2,3,4,5].map(k=>'<i class="'+(k===step?'now':k<step?'done':'')+'"></i>').join('')}</span><span>本編の記録は変わりません</span></div>
+   <div class="lesson-copy" role="status" id="practiceTip"><h3>${title}</h3><p>${copy}</p></div>
+   <div class="lesson-play"><div class="lesson-totals"><span>売上 <strong>${r.total} G</strong> / 11 G</span><span>残り予算 <strong>${g.budget-r.spent}</strong> / 6 pt</span></div>
+    <div class="lesson-board">${tiles}</div></div>
+   <div class="lesson-note">${ready?'花 '+r.crops+' G ＋ 蜜 '+r.honey+' G ＝ '+r.total+' G':dry?'「戻す」で予算も元どおり':picking?'黄色い枠のマスを選んでください':'緑の数字は配置後の売上差です'}</div>
+   <div class="lesson-actions">${buttons}</div>
+   <button id="practiceShip" class="gold ${ready?'ready':''}" ${ready?'':'disabled'}>${icon('box')}出荷認定${ready?'':'<small>あと '+(g.goal-r.total)+' G</small>'}</button>
+   <div class="lesson-links"><button id="practiceUndo" class="${dry?'needed':''}" ${history.length?'':'disabled'}>${icon('undo')}戻す</button><button id="practiceExit">${exit}</button></div>`;
+  for(const i of ground)$('practiceCell'+i).onclick=e=>{
+   if(!canPick(i))return;
+   chosen=i;previous=null;play('tap');draw(e.detail===0)
+  };
+  for(const id of g.allow)$('practice'+id).onclick=e=>{
+   const n=preview(id);if(!n)return;
+   let at=chosen;history.push(board);board=n;chosen=-1;previous=r;
+   play('plant',calculate(g,n).total-r.total);draw(e.detail===0);
+   const art=$('practiceCell'+at).querySelector('.art');if(art)anim(art,'pop')
+  };
+  $('practiceUndo').onclick=e=>{
+   if(!history.length)return;
+   board=history.pop();chosen=-1;previous=null;play('undo');draw(e.detail===0)
+  };
+  $('practiceExit').onclick=closePanel;
+  $('practiceShip').onclick=()=>{
+   if(!ready)return;
+   play('win');
+   $('lesson').innerHTML=`<div class="lesson-finish">${icon('bee','finish-mark pop')}<h3>練習の出荷に成功！</h3>
+    <p>本編では目標に届いたら「出荷認定」で次の庭が開きます。★ は余裕があるときに挑戦する追加目標です。</p>
+    <p>置き換えや撤去で予算は全額戻ります。何度でも試せます。</p>
+    <button class="gold" id="practiceFinish">${first?'「'+st().name+'」を始める':'「'+st().name+'」に戻る'} →</button></div>`;
+   $('practiceFinish').onclick=closePanel;modal.scrollTop=0;$('practiceFinish').focus({preventScroll:true})
+  };
+  const next=ready?'practiceShip':dry?'practiceUndo':picking?'practiceCell'+(plant<0?1:7):'practice'+target;
+  $(next).setAttribute('aria-describedby','practiceTip');
+  if(focus)$(next).focus({preventScroll:true});
+ }
+ draw(true)
+}
+
+
+$('help').onclick=()=>{
+ const g=st();
+ let html=`<button id="practiceAgain">${icon("sprout")}チュートリアルで練習する</button><h3>1　売上を伸ばす</h3><p>庭のマスを選んで、花や施設を配置します。ボタンの ± は配置すると変わる庭全体の売上です。売上は花と蜜の合計。残り予算は得点になりません。</p>
+ <h3>2　置き直す</h3><p>置き換えと撤去は全額返金。「移植」で移動や交換もできます。「最高に戻す」でこの庭の最高売上の配置を呼び出せます。</p>
+ <p>「全撤去」は固定施設だけを残し、ほかの花と施設をすべて撤去します。「初期配置」は最初から植えてあった花や設置済みの施設も復元します。どちらも「戻す」で取り消せます。最高売上と出荷認定の記録は残ります。</p>
+ <h3>3　出荷認定</h3><p>目標に届いたら「出荷認定」で次の庭へ。★ は任意目標です。認定後も何度でも遊べます。庭の名前からステージを切り替えられます。</p>
+ <h3>この庭の花と施設</h3><p>${g.desc||'この庭で使える花と施設です。'}</p>`;
+ const descriptions={h:'縦横の距離合計2以内の花を受粉。範囲内で最も近い箱が1輪ずつ担当。同距離なら上の行、同じ行なら左を優先。蜜は担当1輪につき2に加え、2種で＋5、3種で＋12'+(g.allow.includes('s')?'、4種で＋21。':'。'),s:'基本3。上下左右の星花・雫花・紅花の種類ごとに＋3（最大＋9）。'};
+ for(let id of g.allow)html+=`<div class="summaryrow">${icon(id)}<div><b>${D[id].name}　${D[id].cost}pt</b><br>${descriptions[id]||D[id].desc}</div></div>`;
+ openPanel('遊び方',html+`<h3>地形と受粉</h3><p>肥沃なマスの花は＋2、受粉した花はさらに＋2。すべて足してから販売単価を掛けます。池と岩には配置できません。錠のある施設は予算に含まれ、移動・撤去できません。</p><p>蜜箱を選ぶと、点線が受粉範囲、線で結ばれた花が担当です。配置後のマスの ± は、そのマスの売上の変化です。</p><p class="backup">パソコンでは矢印でマス移動、Escで移植の取消、Ctrl / ⌘ ＋ Zで1手戻せます。</p><button id="got" class="gold">庭に戻る</button>`);
+ $('practiceAgain').onclick=()=>practice(false);
+ $('got').onclick=closePanel
+};
+function settings(){
+ openPanel('設定とセーブ',`<label class="settingsrow">効果音<input type="checkbox" id="se" ${save.sound?'checked':''}></label><label class="settingsrow">アニメーション<input type="checkbox" id="fx" ${save.motion?'checked':''}></label>
+ <h3>セーブデータ</h3><p>${unreadable!==null?'自動保存は停止中です。「書き出す」で元の記録を退避できます。':warning?'自動保存が停止しています。データを書き出しておくことをおすすめします。':'操作するたびに、このブラウザに進行状況を保存します。'}</p>
+ <p class="backup">端末やブラウザを変えると記録は共有されません。ブラウザのデータを消す前や、試遊版から公開版に移るときは、データを書き出して新しい環境で読み込んでください。プライベートブラウズやファイル直接起動では保存が残らないことがあります。</p>
+ <div class="buttons"><button id="export">書き出す</button><button id="import">読み込む</button></div><p class="backup" id="filemsg" role="status"></p><button id="erase" class="danger">全${ids.length}庭の記録を初期化</button>`);
+ $('se').onchange=()=>{save.sound=$('se').checked;persist();render();play('tap')};
+ $('fx').onchange=()=>{save.motion=$('fx').checked;persist();render()};
+ $('export').onclick=()=>{
+  try{
+   const url=URL.createObjectURL(new Blob([unreadable??JSON.stringify(save)],{type:'application/json'})),link=document.createElement('a');
+   link.href=url;link.download='mitsuniwa-'+new Date().toISOString().slice(0,10)+'.json';$('content').append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);
+   $('filemsg').textContent='ダウンロード先に JSON ファイルがあることをご確認ください。'
+  }catch{$('filemsg').textContent='書き出しに失敗しました。ブラウザで直接開いて再度お試しください。'}
+ };
+ $('import').onclick=()=>{$('upload').value='';$('upload').click()};
+ $('erase').onclick=()=>replacePrompt(fresh(),true);
+}
+$('settings').onclick=settings;
+function replacePrompt(obj,reset){
+ openPanel(reset?'記録を初期化しますか？':'記録を読み込みますか？',`<p>${reset?'全ステージの記録と設定を消去します。':'出荷認定 '+records(obj).filter(q=>q.record).length+' / '+ids.length+' の記録で、現在のデータを置き換えます。'}</p><p>この操作は元に戻せません。</p><div class="buttons"><button id="cancel">キャンセル</button><button class="danger" id="accept">${reset?'初期化する':'置き換える'}</button></div>`);
+ $('cancel').onclick=settings;$('accept').onclick=()=>{save=obj;closePanel();begin();persist(true);toast(reset?'初期化しました':'記録を読み込みました')}
+}
+$('upload').onchange=async()=>{
+ const file=$('upload').files[0];if(!file)return;
+ try{if(file.size>Math.max(500000,ids.length*32768))throw Error();const obj=checkSave(await file.text());if(modal.open&&$('filemsg'))replacePrompt(obj,false)}
+ catch(e){if($('filemsg'))$('filemsg').textContent=(['future','unknown'].includes(e.message)?saveProblem(e):e.message==='legacy'?'旧形式のファイルには対応していません。':'読み込めないファイルです。')+'現在のデータは変更していません。'}
+};
+$('about').onclick=()=>openPanel('花市の蜜庭',`<p>試遊版 0.9.4　全${ids.length}ステージ</p><p>企画・プログラム・文章・図案の制作に生成AIを利用しています。効果音はブラウザ内で合成しています。</p><h3>プライバシー</h3><p>ゲームは進行状況と設定をこのブラウザに保存します。ゲーム本体から外部にプレイデータを送ることはありません。広告・アクセス解析は使用していません。</p><p>「設定とセーブ」でバックアップや初期化ができます。</p>`);
+document.addEventListener('keydown',e=>{
+ if(modal.open||e.altKey)return;
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$('undo').click();return}
+ if(e.key==='Escape'&&moving){$('move').click();return}
+ const v={ArrowLeft:-1,ArrowRight:1,ArrowUp:-6,ArrowDown:6}[e.key];
+ if(!v)return;e.preventDefault();
+ const base=moving&&cells.includes(document.activeElement)?cells.indexOf(document.activeElement):sel,j=base+v;
+ if(j<0||j>=N||dist(base,j)!==1)return;
+ if(!moving)selectCell(j);cells[j].focus({preventScroll:true})
+});
+const firstVisit=lastRaw===null;
+begin();
+if(!warning)persist();
+if(firstVisit)practice(true);
+window.addEventListener('storage',ev=>{
+ if(ev.key!==key&&ev.key!==null)return;
+ if(ev.newValue!==lastRaw){protectedSave=true;warn('別の画面で保存内容が変わりました。上書きを防ぐため、再読み込みまで自動保存を停止します。')}
+});
+
+})();
+</script>
+</body></html>
