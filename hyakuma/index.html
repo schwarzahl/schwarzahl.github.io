@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="ja">
+<head prefix="og: https://ogp.me/ns#">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>百魔の遠征団</title>
+<meta name="description" content="倒した魔物の術と印を4人の仲間に装備して、自分だけの遠征団を編成しよう。6つの地域で全42戦に挑む、PC向けの無料ブラウザRPG。">
+<link rel="canonical" href="https://schwarzahl.github.io/hyakuma/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="百魔の遠征団">
+<meta property="og:description" content="倒した魔物の術と印を4人の仲間に装備して、自分だけの遠征団を編成しよう。6つの地域で全42戦に挑む、PC向けの無料ブラウザRPG。">
+<meta property="og:url" content="https://schwarzahl.github.io/hyakuma/">
+<meta property="og:image" content="https://schwarzahl.github.io/hyakuma/ogp.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="百魔の遠征団。深い森で、4人の仲間が金色の角を持つ巨大な鹿と対峙する。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="百魔の遠征団">
+<meta name="twitter:description" content="倒した魔物の術と印を4人の仲間に装備して、自分だけの遠征団を編成しよう。6つの地域で全42戦に挑む、PC向けの無料ブラウザRPG。">
+<meta name="twitter:image" content="https://schwarzahl.github.io/hyakuma/ogp.png">
+<meta name="twitter:image:alt" content="百魔の遠征団。深い森で、4人の仲間が金色の角を持つ巨大な鹿と対峙する。">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--bg:#0d1321;--panel:#171f31;--line:#354056;--ink:#f1f1ec;--dim:#b1bfd0;--gold:#f4cd83;--green:#81e5c8;--accent:#71f1ba}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#1d2b3f 0,#0c111d 70%);color:var(--ink);font:16px/1.52 "Yu Gothic UI","Hiragino Kaku Gothic ProN",sans-serif;min-height:100vh}
+#app{max-width:1580px;margin:auto;padding:0 2vw 12px}
+button,summary,.file{font:inherit;background:#233149;color:var(--ink);border:1px solid #43516a;cursor:pointer;padding:8px 14px;border-radius:7px;transition:background .12s,color .12s}
+button:hover:not(:disabled),summary:hover,.file:hover{background:#344861;border-color:var(--gold);color:white}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.52;cursor:default}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+img{image-rendering:pixelated;vertical-align:middle;object-fit:contain}
+.pic{width:58px;height:58px;filter:drop-shadow(0 4px 3px #060b1888);flex:none}
+h1,h2,h3,p{margin:0}h1,h2,.serif{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;letter-spacing:.07em}
+h1{font-size:25px;color:#ffdf9b;white-space:nowrap}h2{font-size:24px}h3{font-size:17px}
+header,.row,.bar,footer{display:flex;align-items:center;gap:10px}
+header{height:72px;border-bottom:1px solid #46516a88;margin-bottom:15px;gap:22px}
+header svg{width:41px;height:42px}
+header nav{align-self:stretch;display:flex;gap:12px}
+header nav button{border:0;border-radius:0;background:none;border-bottom:3px solid transparent;padding:6px 18px;color:#b2bfd0;font-weight:bold}
+header nav button.here{border-color:var(--gold);color:var(--gold);background:linear-gradient(transparent,#f7cd7c10)}
+.push{margin-left:auto}.grow{flex:1;min-width:0}.bar,footer{justify-content:space-between}
+.small,small{font-size:14px;color:var(--dim)}small{display:block}b,.gold{color:var(--gold)}.mint{color:var(--green)}.rose{color:#ff9e90}
+.faint{color:var(--dim)}.mini{font-size:14px;padding:6px 11px}
+.panel,dialog{border:1px solid var(--line);background:linear-gradient(135deg,#1c273b,#121a2a);border-radius:12px;box-shadow:0 6px 28px #04081638}
+.cta{color:#261a09;background:linear-gradient(#ffe3a8,#e5b45d);font-size:17px;font-weight:bold;letter-spacing:.06em;border:1px solid #ffdc8d;box-shadow:0 2px 8px #090a18aa}
+.cta:hover:not(:disabled){background:#ffe3a8;color:#422e0f}
+main{display:grid;grid-template-columns:minmax(0,1fr) 355px;gap:16px}
+.regions{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:10px}
+.regions button{padding:9px 0;background:#182134;font-size:15px;white-space:nowrap;color:#c1ccdc;border-color:#354056}
+.regions .current{background:color-mix(in srgb,var(--accent) 12%,#111a28);border-color:var(--accent);color:var(--accent);font-weight:bold}
+.regions span{display:block;font-size:13px}
+.map{height:clamp(338px,46vh,543px);position:relative;overflow:hidden;background-size:100% 100%;image-rendering:pixelated;border-color:#657284}
+.map svg{width:100%;height:100%;position:absolute;pointer-events:none}
+.mapTag{position:absolute;left:0;top:0;background:linear-gradient(90deg,#0a1428eb,transparent);font-size:14px;padding:8px 42px 10px 13px;letter-spacing:.08em}
+.node{position:absolute;width:70px;height:70px;padding:0;border:2px solid #b9a579;background:radial-gradient(#404656,#11172b 75%);border-radius:50%;box-shadow:0 0 0 4px #0b1324be,0 8px 15px #0509169c;display:grid;place-items:center}
+.node:active:not(:disabled){transform:none}
+.node .pic{width:92%;height:92%;transition:scale .15s}
+.node:hover .pic{scale:1.12}
+.node.boss{width:88px;height:88px;border:2px solid #ffcf75;background:radial-gradient(#865043,#291928 76%)}
+.node.selected{border-color:#fff4b6;outline:2px solid var(--gold);outline-offset:4px;box-shadow:0 0 24px 8px #ffcf72a1}
+.node.won{border-color:var(--green)}
+.node label{position:absolute;top:100%;padding:2px 9px;white-space:nowrap;font-size:14px;border-radius:4px;background:#0a1229e8;pointer-events:none;margin-top:4px}
+.selected label{color:#191627;background:#ffdc98;font-weight:bold}
+.node i{position:absolute;left:-5px;top:-8px;background:var(--green);color:#0c2224;border-radius:12px;font-size:13px;font-style:normal;font-weight:bold;padding:1px 6px}
+.node i.crown{background:var(--gold);color:#251432}
+.partyBar{margin:13px 0 7px}
+.roster{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.roster button{text-align:left;padding:7px;font-size:15px;min-width:0;background:#192437}
+.roster .row{gap:3px}.roster .pic{width:48px;height:48px}
+.roster small{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info{padding:18px;display:flex;flex-direction:column;gap:13px}
+.info .portrait{background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--accent) 22%,#132337),transparent 72%);height:clamp(105px,16vh,196px);display:grid;place-items:center;position:relative}
+.portrait:before{content:"";position:absolute;height:94%;aspect-ratio:1;outline:1px dashed var(--accent);outline-offset:5px;border:1px solid var(--accent);border-radius:100%;opacity:.23}
+.portrait .pic{height:100%;width:100%;position:absolute;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
+.flag{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.reward{background:#101827;border:1px solid #4d4c4e;border-left:3px solid var(--gold);padding:12px;border-radius:6px}
+.reward p{margin-top:5px}
+.chip{display:inline-block;font:600 13px/1.6 sans-serif;color:#92cfff;background:#254165;padding:1px 6px;border-radius:4px;margin-right:7px}
+.chip.mark{background:#42385b;color:#ddbcff}
+.enemies{display:flex;align-items:center;gap:3px}.enemies .pic{width:46px;height:46px}
+.info .actions{margin-top:auto;display:grid;gap:9px}
+.actions button{width:100%}
+footer{padding:12px 0 0;color:#b5c5d6;font-size:14px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#f8dda1;color:#18192b;box-shadow:0 4px 24px #0008;border-radius:8px;padding:10px 24px;font-weight:bold;z-index:15}
+#toast:empty{display:none}
+dialog{width:min(850px,93vw);max-height:90vh;padding:24px;color:inherit}
+dialog::backdrop{background:#050817cf;backdrop-filter:blur(4px)}
+dialog .bar{margin-bottom:15px}dialog p{margin:8px 0 18px}
+dialog h3{color:var(--gold)}
+.detail{border-top:1px solid var(--line);padding:11px 0;display:grid;grid-template-columns:160px 1fr;gap:16px}
+.detail .row{gap:6px}.detail .pic{width:55px;height:55px}
+.detail p{font-size:15px;margin:4px 0}
+.build{grid-template-columns:minmax(465px,47%) minmax(0,1fr)}
+.builder,.shelf{padding:15px}
+.member{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;border:1px solid #35445a;border-radius:9px;padding:10px;background:#121a2a;margin-top:9px}
+.member .pic{height:63px;width:66px}
+.cardHead{text-align:center;line-height:1.4}
+.skillSlots{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.skillSlots button{text-align:left;font-size:15px;padding:7px;min-height:39px}
+.active,.skillSlots .active,.library .active{border-color:var(--gold);background:#473e36;color:#ffe4aa}
+.library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:calc(100vh - 306px);overflow:auto;min-height:224px;padding-right:4px;align-content:start}
+.library button,.skillRead{padding:10px;text-align:left;background:#141e30}
+.library small,.skillRead small{margin-top:3px}
+.skillRead{border:1px solid #42526b;border-radius:6px;margin:10px 0}
+.library .chip{float:right;margin:0}
+.pickHint{min-height:25px;margin-bottom:7px}
+.playfield{overflow:hidden;position:relative;padding:12px 20px;background-size:100% 100%;isolation:isolate}
+.teams{display:grid;grid-template-columns:minmax(0,1fr) 15% minmax(0,1fr);gap:10px;align-items:start}
+.fighter{padding:6px 11px;background:#09142ce0;min-height:clamp(74px,11vh,115px);margin:9px 0;border:1px solid #6a7997;border-radius:9px;display:flex;align-items:center;gap:8px;position:relative}
+.fighter.right{flex-direction:row-reverse}.fighter .pic{width:clamp(55px,6vw,94px);height:auto}
+.fighter.left .pic{transform:scaleX(-1)}
+.fighter.acting{border-color:var(--gold);box-shadow:0 0 15px #ffe99280;background:#302735ee}
+.fighter.dead{opacity:.58;filter:grayscale(1)}
+.fighter .name{font-size:clamp(14px,1.1vw,17px);font-weight:bold}
+.meter{display:block;height:8px;overflow:hidden;border-radius:4px;background:#050d1a;margin:5px 0}
+.meter span{display:block;height:100%;background:var(--green)}
+.right .meter span{background:#ff9987}
+.num{font-size:13px;color:#ced9ee;font-variant-numeric:tabular-nums}
+.stats{font-size:13px;color:#cddbf5;min-height:20px}
+.center{text-align:center;align-self:center;background:#0d142bce;padding:10px 4px;border:1px solid #778398;border-radius:8px}
+.center strong{font-size:28px}
+.fly{position:absolute;top:4%;left:16%;font-weight:900;color:#ffcac1;font-size:22px;text-shadow:0 2px 3px #000,1px 1px 1px #000,0 0 5px #111;animation:rise .5s both;z-index:4}
+.right .fly{left:auto;right:16%}
+@keyframes rise{from{transform:translateY(20px) scale(.9)}40%{transform:translateY(2px) scale(1.15)}to{transform:translateY(-8px)}}
+.hurt{animation:shake .23s}
+@keyframes shake{25%{transform:translateX(-6px)}60%{transform:translateX(5px)}}
+#skillFlash{background:#081126dd;border-radius:6px;padding:9px;text-align:center;min-height:44px}
+.control{display:flex;gap:6px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.control button{font-size:14px;padding:7px 10px}.control input{width:100%;accent-color:var(--gold)}
+.stream{display:flex;flex-direction:column;gap:5px}
+.stream div{padding:5px 0;border-bottom:1px solid #35445a;font-size:14px}
+.result{padding:8px 0}
+.result h2{font-size:32px;margin-bottom:5px}
+.result .reward{margin:15px 0}
+.guide{font-size:15px;margin:8px 0;padding:9px 11px;border-radius:6px;background:#26354a}
+.guide p{margin-top:4px}
+#pcNotice{width:min(420px,92vw);padding:20px;max-height:90dvh;line-height:1.7}
+#pcNotice h2{font-size:20px;color:var(--gold)}
+#pcNotice button{width:100%}
+body:has(#pcNotice[open]) #app{overflow:hidden;max-height:100vh}
+#app:has(.build) footer{margin-top:0}
+@media(min-width:1480px){main:not(.build){grid-template-columns:minmax(0,1fr) 390px}.node{width:82px;height:82px}.node.boss{width:98px;height:98px}.member{padding:18px}.skillSlots button{padding:10px}}
+@media(max-height:820px){header{height:58px;margin-bottom:9px}.info{gap:9px;padding:13px}.partyBar{margin:8px 0 6px}.builder,.shelf{padding:10px}.member{padding:6px;margin-top:6px}.member .pic{height:52px;width:54px}.reward{padding:9px}.control{margin-top:7px}.roster button{padding:5px}.regions button{padding:6px 0}.node{width:62px;height:62px}.node.boss{width:74px;height:74px}.fighter{margin:5px 0}.library{max-height:calc(100vh - 265px)}}
+@media(max-width:1190px){#app{padding:0 12px}header{gap:10px}header nav{gap:2px}main{grid-template-columns:minmax(0,1fr) 304px;gap:10px}.info{padding:12px}.roster .pic{width:36px;height:36px}.regions button{font-size:14px}.teams{grid-template-columns:1fr 74px 1fr;gap:4px}.playfield{padding:8px}.fighter{padding:4px;gap:4px}.fighter .pic{width:48px}.enemies .pic{width:37px;height:37px}.library{grid-template-columns:1fr}.headerCount{display:none}}
+@media(max-width:940px){main,main.build{grid-template-columns:1fr}header{flex-wrap:wrap;height:auto;padding:9px 0}header nav button{padding:7px}.map{min-width:620px}.mapWrap{overflow:auto}.roster{grid-template-columns:1fr 1fr}.regions{grid-template-columns:repeat(3,1fr)}.info .portrait{height:110px}.member{grid-template-columns:90px 1fr}.library{max-height:none}.teams{min-width:620px}.playfield{overflow:auto}.detail{grid-template-columns:1fr}.detail .row{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-height:750px){.member{padding:4px;gap:6px}.member .pic{height:46px}.member button{padding:4px 7px}.skillSlots button{min-height:35px}.cardHead small{font-size:13px}}
+@media(min-height:760px){.map{height:clamp(360px,51vh,543px)}}
+.fly{left:1%;font-size:18px;max-width:32%;pointer-events:none}.right .fly{right:1%}
+.map .node i.crown{top:-14px;left:-16px}
+#report .actions{margin-top:auto}
+.library button.active:disabled{opacity:.85}
+.preset{display:grid;grid-template-columns:22px minmax(0,1fr) 104px 92px;gap:9px;align-items:start;border-top:1px solid var(--line);padding:8px 0}
+.preset b{line-height:36px;text-align:center}
+.preset input{font:inherit;width:100%;min-width:0;height:36px;border:1px solid #495977;border-radius:6px;color:var(--ink);background:#101727;padding:2px 10px}
+.preset summary{padding:4px 0 0;background:none;border:none;font-size:14px;color:var(--green)}
+.preset details div{font-size:14px;padding:3px 0;color:#dbe3f1}
+@media(max-width:600px){.preset{grid-template-columns:20px 1fr 1fr}.preset>div{grid-column:2/-1}.preset button:first-of-type{grid-column:2}}
+
+.chainRule{margin:12px 0;padding:12px 16px;background:#101827;border-left:3px solid var(--gold);border-radius:6px}
+.chainRule strong{color:var(--gold)}
+.chainRule p{margin:5px 0 0}
+.chainSteps{display:flex;gap:8px;align-items:center;margin:-6px 0 14px;color:var(--dim)}
+.chainSteps span{flex:1;text-align:center;background:#24334a;border:1px solid #40516b;border-radius:6px;color:var(--green);padding:6px 0}
+</style>
+</head>
+<body>
+<dialog id="pcNotice" aria-labelledby="pcTitle">
+ <h2 id="pcTitle">PCブラウザ推奨</h2>
+ <p>このゲームはPC向けです。スマートフォンでは画面の一部が見切れることがあり、操作もしづらい場合があります。</p>
+ <form method="dialog"><button class="cta">このまま遊ぶ</button></form>
+</dialog>
+<div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div>
+<script >
+"use strict";
+const skills=[], heroes=['アサギ','シオン','コハク','スズ'];
+function skill(name,desc,run,kind='術',trigger=''){skills.push({name,desc,run,kind,trigger})}
+const passive=(name,trigger,desc,run)=>skill(name,desc,run,'印',trigger)
+const hurt=(n,count=1)=>({attack,target})=>{for(let j=0;j<count;j++)attack(target(),n)}
+const group=n=>({attack,foes})=>foes.forEach(f=>attack(f,n))
+const self=(k,n)=>({give,me})=>give(me,k,n)
+const strike=n=>({attack,target})=>attack(target(),n)
+const hit=n=>({attack,event})=>attack(event.target,n)
+const team=(k,n)=>({give,allies})=>allies.forEach(u=>give(u,k,n))
+const aid=n=>({give,weak})=>give(weak(),'heal',n)
+skill('一閃','狙った敵に 28 ダメージ',strike(28))
+skill('灯火','敵に 16 ダメージ。傷ついた味方ひとりを 20 回復',c=>{strike(16)(c);aid(20)(c)})
+skill('鉄壁','敵に 18 ダメージ。自身に障壁 20',c=>{strike(18)(c);self('guard',20)(c)})
+passive('旅装','開幕','自身に障壁 12',self('guard',12))
+passive('鍛錬','手番前','自身に威力 ＋2',self('power',2))
+// 5-11
+skill('双牙','敵に 17 ダメージを 2 回。倒せば狙い直す',hurt(17,2))
+passive('木霊','味方の攻撃','自分以外の攻撃に合わせ、同じ敵に 11 ダメージ',hit(11))
+passive('吸血','攻撃','自身を 22 回復',self('heal',22))
+skill('花霞','敵全員に 14 ダメージ',group(14))
+passive('若葉','回復時','自分の HP が回復すると威力 ＋8',self('power',8))
+passive('群生','手番前','味方全員を 7 回復',team('heal',7))
+passive('森の祝祭','味方回復','誰かの HP が回復すると味方全員に障壁 9',team('guard',9))
+// 12-18
+skill('毒針','敵に毒 14 を付与し、18 ダメージ',c=>{c.give(c.target(),'poison',14);strike(18)(c)})
+passive('残り火','攻撃','攻撃した敵に毒 9 を付与',({give,event})=>give(event.target,'poison',9))
+passive('連鎖炎','毒付与','敵に毒がつくと敵全員に 9 ダメージ',group(9))
+skill('爆ぜる種','敵全員に毒 8 を付与',({foes,give})=>foes.forEach(f=>give(f,'poison',8)))
+passive('火喰い','被弾','自身に威力 ＋6',self('power',6))
+skill('紅蓮','敵に 36 ダメージ。自身の HP を 6 消費（最低1）',c=>{strike(36)(c);c.pay(6)})
+passive('灰の王冠','敵撃破','敵が倒れると残る敵全員に 38 ダメージ',group(38))
+// 19-25
+passive('氷棘','被弾','攻撃した敵に 18 ダメージ',({attack,event})=>attack(event.by,18))
+skill('凍星','敵に 24 ダメージ。傷ついた味方ひとりに障壁 22',c=>{strike(24)(c);c.give(c.weak(),'guard',22)})
+passive('結晶化','障壁獲得','自身に障壁がつくと威力 ＋5',self('power',5))
+passive('月の盾','手番前','味方全員に障壁 6',team('guard',6))
+skill('盾割り','敵の障壁を全て除き、30 ダメージ',c=>{c.strip(c.target());strike(30)(c)})
+passive('薄氷','開幕','味方全員に障壁 19',team('guard',19))
+passive('雪崩','味方障壁','誰かに障壁がつくと敵全員に 8 ダメージ',group(8))
+// 26-32
+skill('疾風','敵に 12 ダメージを 3 回。倒せば狙い直す',hurt(12,3))
+passive('鬨の声','開幕','味方全員に威力 ＋6',team('power',6))
+passive('舞刃','威力上昇','自身の威力が上がると敵に 17 ダメージ',strike(17))
+skill('雷鳴','味方全員に威力 ＋4。敵に 22 ダメージ',c=>{team('power',4)(c);strike(22)(c)})
+passive('見切り','味方被弾','味方の誰かが被弾すると攻撃者に 15 ダメージ',({attack,event})=>attack(event.by,15))
+passive('追い風','手番後','自身の主動作をもう一度行う',c=>c.repeat())
+passive('天翔','味方強化','誰かの威力が上がると味方全員に威力 ＋4',team('power',4))
+// 33-39
+skill('宵闇','敵に 21 ＋ 対象の毒の 2 倍のダメージ',c=>c.attack(c.target(),21+2*(c.target()?.poison||0)))
+passive('血の帳','味方被弾','被弾した味方を 21 回復',({give,event})=>give(event.target,'heal',21))
+passive('瘴気','開幕','敵全員に毒 16 を付与',({foes,give})=>foes.forEach(f=>give(f,'poison',16)))
+skill('夜想曲','味方全員を 16 回復。敵全員に 10 ダメージ',c=>{team('heal',16)(c);group(10)(c)})
+passive('宵の牙','味方回復','誰かの HP が回復すると敵に 24 ダメージ',strike(24))
+passive('影縫い','攻撃','攻撃した敵の威力を 9 減らす（最低0）',({give,event})=>give(event.target,'weaken',9))
+passive('不滅','戦闘不能','倒れた時、一戦一度だけ HP 80 で復帰',c=>c.revive())
+// 40-46
+skill('破城槌','自身の障壁と同じ量を加算して敵に 22 ダメージ',c=>c.attack(c.target(),22+c.me.guard))
+passive('黄金律','味方の攻撃','自分以外の攻撃に合わせ、味方全員を 8 回復',team('heal',8))
+skill('星降り','敵全員に 13 ダメージを 2 回',c=>{group(13)(c);group(13)(c)})
+passive('刻印','味方被弾','味方の誰かが被弾すると敵全員に毒 9 を付与',({foes,give})=>foes.forEach(f=>give(f,'poison',9)))
+passive('極光','手番前','味方全員に威力 ＋7',team('power',7))
+passive('審判','味方被弾','味方の誰かが被弾すると敵全員に 12 ダメージ',group(12))
+skill('終天','敵全員に 25 ダメージ。味方全員に障壁 15',c=>{group(25)(c);team('guard',15)(c)})
+
+const regions=['翡翠の森','燈火の火口','鏡氷の湖','風詠みの峰','宵闇の沼','白夜の都']
+const names=('双牙の狼 苔羽の梟 紅蜜の蝙蝠 花冠の精 芽吹きの仔鹿 緑衣の司祭 森羅の角王 '+
+'針尾の蛇 炭火の鬼 火喰い鴉 火口の水母 熔岩の巨像 紅蓮の獅子 灰燼の竜 '+
+'棘氷の亀 星読みの巫女 晶角の鹿 白銀の梟 氷河の騎士 霜花の精 雪嶺の主 '+
+'風刃の鷹 軍旗の鬼 円舞の精 雷角の獣 雷雲の鱗 風見の双翼 天翔の竜 '+
+'黒沼の王蛇 夜露の巫女 紫煙の蝙蝠 歌う水母 月喰い狼 影の騎士 常夜の魔女 '+
+'真鍮の巨像 金冠の獅子 星海の水母 黒曜の大蛇 朝日の司祭 天秤の騎士 白夜の帝竜').split(' ')
+const portraits='wolf owl bat fairy deer mage deer snake imp owl jelly giant lion dragon turtle mage deer owl knight fairy wolf owl imp fairy deer snake bat dragon snake mage bat jelly wolf knight mage giant lion jelly snake mage knight dragon'.split(' ')
+const zone=i=>Math.floor(i/7),boss=i=>i%7===6,bossCount=w=>w.filter(boss).length
+const requirements=[0,0,0,1,2,4]
+function required(i){return i===41?5:requirements[zone(i)]}
+function slots(w){return 2+Number(bossCount(w)>=2)}
+const starters=()=>[[0,3,4],[2,3,4],[0,3,4],[1,3,4]]
+const unit=(name,hp,load,aim=0,face=0)=>({name,hp,max:hp,load,aim,face,guard:0,power:0,poison:0})
+const people=(build,aims=[0,0,0,0])=>build.map((d,j)=>unit(heroes[j],110,d,aims[j],-1-j))
+// Enemy records: HP and the same skill indices used by the party.
+const squads=[
+ [[100,5,4],[74,0],[72,1]],
+ [[94,0,6],[76,2],[84,0]],
+ [[108,0,7],[94,2],[95,1]],
+ [[118,8,4],[86,5,4],[90,2,6],[86,1]],
+ [[127,1,9,7],[100,2,3],[110,8,6],[94,5]],
+ [[135,2,10,4],[113,5,9],[105,8,4],[95,1,6]],
+ [[240,8,11,4],[145,2,10],[124,5,6],[104,1,7]],
+ [[92,12],[82,0],[80,2]],
+ [[105,0,13],[92,2],[81,1]],
+ [[120,0,14],[98,12],[88,5],[75,2]],
+ [[138,15,3],[87,0,13],[92,8,4],[95,1]],
+ [[140,0,16],[100,5,13],[107,2,3],[90,1,4]],
+ [[145,17,7],[120,8,16],[92,15],[128,5,4]],
+ [[230,17,18,16],[128,15,14],[135,5,13],[124,8,7]],
+ [[104,0,19],[85,2],[73,0]],
+ [[94,20,4],[82,0],[77,1]],
+ [[122,2,21],[98,20],[95,5],[79,0]],
+ [[108,0,22],[102,2,19],[100,20,4],[94,5]],
+ [[152,23,19],[94,2,4],[105,5,6],[92,20,21]],
+ [[120,8,24],[110,20,22],[126,5,21],[109,2,19]],
+ [[220,5,25,21],[132,20,22],[144,2,24],[128,8,19]],
+ [[154,26,9,7],[140,1,10],[106,8,6],[101,5,4]],
+ [[145,8,27],[136,8,6],[132,5,24],[113,12,16]],
+ [[180,5,28,16],[120,20,19],[125,26,6],[132,1,22]],
+ [[164,29,19],[147,5,7],[138,8,28],[122,17,6]],
+ [[172,23,30,4],[140,2,22],[129,8,16],[116,20,7]],
+ [[152,26,31,4],[133,29,24],[135,20,6],[112,8,13]],
+ [[290,29,32,31],[174,26,28],[155,8,27],[148,20,30]],
+ [[195,33,13,19],[146,15,24],[132,12,14],[150,20,6]],
+ [[180,29,34,22],[153,26,6],[148,8,9],[136,5,16]],
+ [[210,12,35,14],[161,15,19],[150,23,13],[135,8,30]],
+ [[215,36,11,9],[173,29,31],[155,26,6],[162,20,22]],
+ [[200,5,37,7],[166,36,34],[174,8,27],[159,29,28]],
+ [[192,23,38,30],[163,26,13],[150,8,31],[168,20,24]],
+ [[320,36,39,37,9],[180,8,34,19],[184,29,30,24],[163,26,6,27]],
+ [[300,40,24,22],[205,20,25,30],[182,8,21,6],[178,2,31,19]],
+ [[237,26,41,32,27],[196,29,31,24],[196,8,34,9],[184,5,37,30]],
+ [[280,42,31,16],[215,36,11,9],[186,23,6,38],[175,26,27,19]],
+ [[288,33,43,35,14],[200,15,31,30],[201,26,19,13],[174,8,24,38]],
+ [[260,29,44,32,28],[225,26,31,27],[184,36,11,6],[183,42,30,7]],
+ [[310,42,45,30,39],[204,36,34,24],[199,26,27,41],[218,29,32,28]],
+ [[375,46,39,44],[190,42,31,27],[170,36,34,30,11],[180,26,41,37,24]]
+]
+const enemies=id=>squads[id].map(([hp,...d],j)=>{
+ let f=j?d.find(k=>k>=5):id+5
+ let face=f!=null?f-5:zone(id)*7+(j+id+1)%6
+ return unit(j?'眷属'+['','甲','乙','丙'][j]:names[id],hp,d,0,face)
+})
+const keys=['hp','guard','power','poison']
+const isUp=u=>u.hp>0
+const effects={
+ '開幕':(e,u)=>e.type==='open',
+ '手番前':(e,u)=>e.type==='pre'&&e.by===u,
+ '手番後':(e,u)=>e.type==='post'&&e.by===u,
+ '攻撃':(e,u)=>e.type==='atk'&&e.by===u,
+ '被弾':(e,u)=>e.type==='atk'&&e.target===u,
+ '回復時':(e,u)=>e.type==='heal'&&e.target===u,
+ '障壁獲得':(e,u)=>e.type==='guard'&&e.target===u,
+ '威力上昇':(e,u)=>e.type==='power'&&e.target===u,
+ '味方の攻撃':(e,u)=>e.type==='atk'&&e.by.side===u.side&&e.by!==u,
+ '味方被弾':(e,u)=>e.type==='atk'&&e.target.side===u.side,
+ '味方回復':(e,u)=>e.type==='heal'&&e.target.side===u.side,
+ '味方障壁':(e,u)=>e.type==='guard'&&e.target.side===u.side,
+ '味方強化':(e,u)=>e.type==='power'&&e.target.side===u.side,
+ '毒付与':(e,u)=>e.type==='poison'&&e.target.side!==u.side,
+ '敵撃破':(e,u)=>e.type==='down'&&e.target.side!==u.side,
+ '戦闘不能':(e,u)=>false
+}
+function fight(build,id,aims,record=true){
+ const sides=[people(build,aims),enemies(id)], units=sides.flat(),frames=[],counts=units.map(()=>({dmg:0,block:0,heal:0}))
+ units.forEach((u,i)=>{u.id=i;u.side=+(i>=4)})
+ const order=sides[0].flatMap((u,j)=>[u,sides[1][j]]).filter(Boolean)
+ const some=()=>sides.every(side=>side.some(isUp))
+ let round=0,seq=0,changes,queue,actor,used
+ function snap(who,label,depth){
+  if(record)frames.push({round,actor:who?.id,label,depth,changes,values:units.map(u=>keys.map(k=>u[k]))})
+ }
+ function emit(type,by,target){
+   for(const u of order){
+    if(!isUp(u))continue
+    for(let j=1;j<u.load.length;j++){
+     const k=u.load[j],token=u.id*100+k
+     if(k==null||used.has(token))continue
+     const event={type,by,target}
+     if(effects[skills[k].trigger](event,u)){
+       used.add(token);queue.push({u,k,event})
+     }
+    }
+   }
+ }
+ function change(u,key,value){
+   if(!u||!value)return
+   u[key]+=value
+   if(record)changes.push([u.id,key,value])
+ }
+ function damage(u,n,by,poison=false){
+   if(!u||!isUp(u))return
+   let block=poison?0:Math.min(n,u.guard),loss=Math.min(n-block,u.hp)
+   change(u,'guard',-block);change(u,'hp',-loss)
+   counts[by.id].dmg+=block+loss
+   if(!isUp(u)&&u.load.includes(39)&&!u.revived){
+     u.revived=true;change(u,'hp',80)
+     if(record)changes.push([u.id,'revive',0])
+   }
+   if(!poison)emit('atk',by,u)
+   if(!isUp(u))emit('down',by,u)
+ }
+ function perform(me,k,event,depth){
+   if(!isUp(me))return
+   let allies=sides[me.side],foes=sides[1-me.side]
+   function pick(list,mode){
+     let best=null
+     for(let u of list)if(isUp(u)&&(!best||(mode===1&&u.hp<best.hp)||(mode===2&&u.hp>best.hp)||(mode===3&&u.max-u.hp>best.max-best.hp)))best=u
+     return best
+   }
+   changes=[]
+   const ctx={event,me,foes,allies,target:()=>pick(foes,me.aim),weak:()=>pick(allies,3),
+    attack:(u,n)=>damage(u,n+me.power,me),
+    pay:n=>change(me,'hp',-Math.min(me.hp-1,n)),strip:u=>{if(u)change(u,'guard',-u.guard)},
+    repeat:()=>skills[me.load[0]].run(ctx),
+    give:(u,key,v)=>{
+      if(!u||!isUp(u))return
+      if(key==='weaken'){change(u,'power',-Math.min(u.power,v));return}
+      if(key==='heal')v=Math.min(u.max-u.hp,v)
+      if(!v)return
+      if(key==='heal')counts[me.id].heal+=v
+      if(key==='guard')counts[me.id].block+=v
+      if(key==='poison')u.source=me
+      change(u,key==='heal'?'hp':key,v);emit(key,me,u)
+    }}
+   skills[k].run(ctx)
+   if(changes.length||!record)snap(me,skills[k].name,depth)
+ }
+ function chain(type,u){
+   used=new Set();queue=[];seq++
+   if(type==='main')perform(u,u.load[0],null,0)
+   else if(type==='poison'){
+     changes=[];damage(u,u.poison,u.source,true);snap(u,'毒',0)
+   }else emit(type,u,u)
+   for(let j=0;j<queue.length&&some();j++){
+     let {u,k,event}=queue[j];perform(u,k,event,j+1)
+   }
+ }
+ changes=[];snap(null,'開戦',0)
+ chain('open',null)
+ for(round=1;round<=16&&some();round++){
+   for(actor of order){
+     if(!some())break
+     if(!isUp(actor))continue
+     if(actor.poison)chain('poison',actor)
+     for(let t of ['pre','main','post'])if(isUp(actor)&&some())chain(t,actor)
+   }
+ }
+ return {frames,units,counts,rounds:round-1,win:!sides[1].some(isUp),timeout:some(),seq}
+}
+if(typeof module!=='undefined')module.exports={skills,enemies,starters,people,regions,names,slots,fight,boss,required,bossCount}
+
+</script><script >
+// Small hand-drawn sprites. All coordinates are on a 32px canvas.
+const colors=['#71f1ba','#ff835b','#82d6ff','#ffcb68','#cc9aff','#ffedb2']
+const spriteCache={}
+function sprite(id){
+ if(spriteCache[id])return spriteCache[id]
+ const el=document.createElement('canvas');el.width=el.height=32
+ const ctx=el.getContext('2d')
+ const hero=id<0,k=hero?-id-1:zone(id),type=hero?'hero':portraits[id]
+ const palette=hero?['#70e8ed','#b493ff','#ffac53','#ff839c']:colors
+ const accents = [
+ ['#74e8c2','#ffcf78','#ff839f','#ffb9e2','#b3ee88','#8de6e2','#ffe08f'],
+ ['#ff9268','#db6b65','#fcad64','#ff83c0','#ca9871','#ffe370','#ff7c53'],
+ ['#68c9ee','#b9acff','#a5ffff','#d8dffd','#799fe7','#db8dec','#e4f5ff'],
+ ['#ffab70','#ffc644','#ffaede','#70e5df','#96adff','#ffcaae','#fff694'],
+ ['#be98fe','#75e6ef','#df7cff','#e98faa','#bfadff','#eb6f9b','#e2bdff'],
+ ['#d99e71','#ffd764','#87f5ff','#e8a7b9','#ff9c75','#d8d7ff','#fff5c1']]
+ let hue=hero?palette[k]:accents[k][id%7]
+ const tint=f=>'rgb('+[1,3,5].map((i,j)=>Math.round(parseInt(hue.slice(i,i+2),16)*f+[5,7,16][j])).join(',')+')'
+ const pal=['#0b1020',tint(.27),tint(.52),tint(.8),hue,'#fff6d0','#f5b851','#aa522f','#ffe3bd','#b4705b','#ff4853','#dbe5ef','#59648a']
+ function dot(c,x,y,w=1,h=1){ctx.fillStyle=pal[c];ctx.fillRect(x,y,w,h)}
+ function line(c,...a){
+   for(let i=2;i<a.length;i+=2){
+    let x=a[i-2],y=a[i-1],dx=a[i]-x,dy=a[i+1]-y,m=Math.max(1,Math.abs(dx),Math.abs(dy))
+    for(let t=0;t<=m;t++)dot(c,Math.round(x+t*dx/m),Math.round(y+t*dy/m))
+   }
+ }
+ function poly(c,...a){
+  for(let y=0;y<32;y++){
+   let xs=[]
+   for(let i=0;i<a.length;i+=2){
+    let j=(i+2)%a.length
+    if((a[i+1]>y)!=(a[j+1]>y))xs.push(Math.round(a[i]+(a[j]-a[i])*(y-a[i+1])/(a[j+1]-a[i+1])))
+   }
+   xs.sort((a,b)=>a-b)
+   for(let i=0;i<xs.length;i+=2)dot(c,xs[i],y,xs[i+1]-xs[i]+1)
+  }
+  line(c,...a,a[0],a[1])
+ }
+ function both(fn){fn();ctx.save();ctx.translate(32,0);ctx.scale(-1,1);fn();ctx.restore()}
+ function gem(x,y){dot(7,x-1,y-1,3,3);dot(6,x,y-2,1,5);dot(5,x,y)}
+ function eye(x,y){dot(0,x-1,y-1,5,4);dot(6,x,y,3,2);dot(5,x,y,2)}
+ function horn(){poly(6,5,4,7,10,13,13,11,15,6,11);line(5,5,4,7,9,11,11)}
+ if(hero||type==='mage'||type==='knight'){
+  both(()=>{
+    poly(1,15,15,9,17,3,28,11,26,15,30)
+    poly(3,15,18,9,18,6,24,12,22,15,26)
+    line(4,6,21,9,18,14,17)
+    dot(0,11,25,5,5);dot(2,11,24,3,5);dot(6,11,25,3)
+    dot(1,9,20,3,5);dot(6,9,23,3);dot(8,9,24,3,2)
+  })
+  dot(1,12,20,8,6);dot(7,12,24,8);dot(6,15,24,2);dot(3,10,18,12,3);gem(16,20)
+  if(hero){
+    both(()=>{poly(1,16,4,11,5,8,9,8,17,12,20,16,19);dot(8,11,11,5,7);dot(9,10,14,1,3);dot(0,12,13,2,3);dot(5,12,13)})
+    dot(8,14,16,4,3)
+    const hair=[2,12,7,11][k],lit=[4,11,6,5][k]
+    poly(hair,8,14,7,10,11,5,16,3,21,5,24,9,23,17,20,14,19,10,17,13,17,10,13,12,14,9)
+    line(lit,9,10,12,6,17,5,21,7);dot(lit,13,8,3);dot(4,9,13,2,4)
+    if(k===0){line(4,11,8,5,5,3,8);line(6,9,10,16,8,21,9)}
+    if(k===1){poly(2,7,10,12,4,21,1,19,5,23,10);dot(3,5,9,21,2);line(4,5,9,24,9);gem(16,9)}
+    if(k===2){both(()=>{dot(6,8,12,3,4);line(5,8,12,9,9)});dot(6,10,10,12);gem(15,10)}
+    if(k===3){both(()=>{dot(3,6,8,4,8);dot(4,6,7,4,4);dot(6,8,9,2,2)})}
+  }else{
+   both(()=>{poly(2,15,4,10,6,7,16,13,19,15,17);poly(0,15,10,10,12,11,16,15,18);line(4,8,13,11,7,15,5);dot(6,12,13,2,2);horn()})
+   if(type==='knight'){dot(12,15,8,2,10);dot(11,15,9,1,7)}
+   gem(16,8)
+  }
+  if(k%2===0||type==='knight'){
+    line(11,4,10,8,21);line(5,5,12,8,20);line(6,5,22,10,20);dot(7,8,22,1,3)
+  }else{dot(7,6,12,1,16);gem(6,12);line(4,3,10,4,14,6,15,8,14,9,10)}
+ }else if(type==='snake'||type==='dragon'){
+  if(type==='dragon'){
+   both(()=>{poly(1,15,20,3,4,0,12,1,22,7,17,9,22)
+    line(3,0,14,3,5,12,18);line(2,3,6,6,15,2,18);line(4,3,4,10,13)})
+  }
+  poly(2,3,18,5,23,11,24,22,22,28,24,27,28,9,29,4,26)
+  poly(3,9,13,18,11,23,17,23,25,13,26,16,21)
+  line(4,21,15,23,19,22,23,14,24,10,26,26,26)
+  dot(1,10,27,17);dot(5,13,26,7)
+  poly(2,6,10,11,6,21,7,22,14,17,17,7,16,4,13)
+  poly(3,5,10,13,6,21,8,14,9,10,13,4,12)
+  line(4,5,10,13,6,20,7);eye(10,10);dot(0,5,14,9);dot(5,8,14,1,2)
+  if(type==='dragon'){line(6,15,8,23,4,26,1,24,6,18,10);line(5,16,8,24,4);dot(4,19,11,4)}
+  else{poly(2,17,7,21,2,25,9,21,14);gem(21,8)}
+ }else if(type==='jelly'||type==='fairy'){
+   both(()=>{
+    line(2,9,14,11,21,8,25,10,29);line(4,10,14,12,21,9,25)
+    line(3,14,16,15,23,13,27);line(4,6,13,4,18,6,22,4,26)
+    poly(3,15,5,10,6,6,10,4,16,9,18,13,16,15,18)
+    line(4,5,14,8,9,13,6,15,6);dot(5,10,8,3,2)
+    if(type==='fairy'){poly(2,12,14,1,5,3,13,9,18,2,22,10,22);line(4,2,7,6,12,10,13)}
+    eye(10,14)
+   });gem(15,11)
+ }else{
+  both(()=>{
+    poly(1,15,11,9,16,7,24,10,27,15,26)
+    poly(2,15,15,11,19,14,25,15,23)
+    dot(2,10,23,4,5);dot(3,9,27,5,2);dot(5,10,28,2)
+    if(['bat','owl'].includes(type)){
+     poly(1,12,18,4,6,1,8,0,22,5,18,8,23)
+     poly(3,11,18,4,8,1,16,5,13)
+     line(4,2,11,4,7,11,15)
+     if(type==='owl'){line(6,2,13,1,18,4,15);line(5,4,16,5,18)}
+    }
+    if(type==='lion'){poly(7,15,5,8,8,3,16,6,16,4,21,8,20,11,26,15,24);line(6,5,15,9,10,14,6)}
+    if(['turtle','giant'].includes(type)){
+     poly(2,15,9,10,8,4,12,2,22,6,27,11,23,15,23)
+     line(4,10,9,5,13,4,18);dot(3,4,20,6,5);dot(6,5,22,4)
+     if(type==='turtle')poly(4,5,14,6,6,10,11)
+    }
+    if(['wolf','bat','owl','deer','imp','lion'].includes(type)){
+     poly(2,7,5,9,14,15,11);poly(4,8,7,10,11,12,10)
+    }
+    poly(3,15,8,10,10,7,16,10,16,9,19,15,22)
+    poly(2,15,11,10,12,12,18,15,20)
+    line(4,9,12,12,9,15,9);eye(11,14)
+    if(type==='owl'){
+     dot(5,10,15,3);line(4,10,20,13,22,14,22)
+     line(6,5,10,6,13,9,14)
+    }
+    if(type==='wolf'){line(5,9,16,10,18,14,19);line(4,6,4,8,8,8,12);dot(5,13,18,1,3)}
+    if(type==='bat'){dot(5,12,18,1,3);line(2,7,4,10,8,9,13);line(4,1,7,4,10,5,13)}
+    if(type==='deer'){line(6,12,10,6,6,5,2,5,6,1,4);line(5,8,6,10,2);dot(5,5,2,1,4)}
+    if(type==='imp'||type==='giant')horn()
+    if(type==='owl')line(5,8,11,14,13)
+   })
+   dot(5,14,17,4,3);dot(0,15,17,2,2);gem(15,10)
+   if(type==='owl'||type==='bat')dot(6,15,16,2,3)
+ }
+ if(!hero&&boss(id)){line(6,11,4,13,6,15,2,18,6,20,4);dot(6,12,6,8,2);gem(15,5)}
+ // ink outline
+ let data=ctx.getImageData(0,0,32,32).data
+ for(let y=0;y<32;y++)for(let x=0;x<32;x++){
+  const i=(y*32+x)*4+3
+  if(!data[i]&&[4,-4,128,-128].some(d=>data[i+d]))dot(0,x,y)
+ }
+ return spriteCache[id]=el.toDataURL()
+}
+const scenes={}
+function scene(r){
+ if(scenes[r])return scenes[r]
+ const el=document.createElement('canvas'),w=480,h=256
+ el.width=w;el.height=h
+ const ctx=el.getContext('2d'),sun=colors[r],tones=[
+ ['#132038','#206275','#75c6a7','#ffe8a4','#285a62','#1e4247','#0f3338','#09212e'],
+ ['#240e32','#7d2c49','#eb6947','#ffbc67','#883749','#60213c','#411b34','#211528'],
+ ['#101949','#4863a0','#90ceea','#ffebd5','#668bb2','#435887','#283f68','#132342'],
+ ['#372941','#9a5861','#ffc677','#ffe4ad','#b46f56','#804552','#4e3241','#221d32'],
+ ['#20113d','#562873','#bd7bab','#ffe7f7','#643174','#542b69','#2a2145','#170f31'],
+ ['#2c294f','#655388','#ecb3a8','#fff2be','#826c8c','#594a6b','#302d49','#191b32']
+ ][r]
+ let seed=101+r,rand=n=>(seed=seed*16807%2147483647)%n
+ function rect(c,x,y,a,b){ctx.fillStyle=c;ctx.fillRect(x|0,y|0,a|0,b|0)}
+ const grad=ctx.createLinearGradient(0,0,0,162)
+ ;[0,.46,.83,1].forEach((v,i)=>grad.addColorStop(v,tones[i]))
+ rect(grad,0,0,w,h)
+ for(let i=0;i<270;i++){
+  let x=rand(w),y=rand(110);rect('#ffffff77',x,y,1,1)
+  if(i%17===0){rect('#fff9d4',x-1,y,3,1);rect('#fff9d4',x,y-1,1,3)}
+ }
+ const mx=280,my=61
+ for(let z of [46,36,27,21])for(let y=-z;y<=z;y++){
+   let a=Math.sqrt(z*z-y*y);rect(z>27?'#fff8ce0f':z>21?'#fffce633':'#ffface',mx-a,my+y,a*2,1)
+ }
+ for(let i=0;i<66;i++){
+   let x=rand(w),y=30+rand(94)
+   rect('#fff6c527',x,y,rand(69)+5,rand(3)+1)
+ }
+ const tree=(x,y,t,c)=>{
+  rect(c,x,y-t,2,t+2)
+  for(let j=1;j<=t;j++){let d=j*(.12+(j%7)/45);rect(c,x-d,y-t+j,d*2,1)}
+ }
+ const tower=(x,y,t,c)=>{
+   rect(c,x-4,y-t,9,t+5)
+   for(let j=0;j<10;j++)rect(c,x-j/2,y-t-10+j,1+j,1)
+   for(let j=3;j<t;j+=7){rect('#ffe88fa1',x-2,y-t+j,1,3);rect('#ffe88f88',x+2,y-t+j,1,3)}
+ }
+ for(let j=0;j<3;j++){
+  let n=0
+  for(let x=0;x<w;x++){
+   n=n*.94+rand(5)-2
+   let y=105+25*j+18*Math.sin(x*.028+j*7)+10*Math.sin(x*.054+4*j)+n
+   if(r===1||r===2||r===3)y-=Math.abs(Math.cos(x*.035+j))*33
+   let c=tones[4+j]
+   rect(c,x,y,1,200)
+   if(!j||r===2)rect('#ffefdc70',x,y,1,rand(4)+1)
+   if((r===0||r===4||j===2)&&rand(5)===0)tree(x,y,4+rand(5+j*5),c)
+   if((r===5||j===1)&&rand(r===5?38:125)===0)tower(x,y,12+rand(26),c)
+  }
+ }
+ for(let y=166;y<h;y++){
+  let d=(y-166),a=30+d*1.38,x=241+35*Math.sin(d/18)
+  rect(tones[4],x-a,y,a*2,1);rect('#08102b88',x-a,y,a*2,1)
+  rect(sun+'66',x-15+rand(26),y,rand(15)+4,1)
+  rect(sun+'44',x-a+rand(a*2|0),y,rand(27),1)
+ }
+ for(let x=0;x<w;x++){
+  let y=140+Math.min(x,w-x)*.73+12*Math.sin(x*.065)+rand(5)
+  rect(tones[7],x,y,1,h)
+  if(rand(6)===0)tree(x,y,18+rand(45),tones[7])
+ }
+ for(let i=0;i<100;i++)rect(sun+'aa',rand(w),rand(120)+136,rand(2)+1,1)
+ return scenes[r]=el.toDataURL()
+}
+
+</script><script >
+"use strict";
+const $=id=>document.getElementById(id),app=$('app'),modal=$('modal')
+const KEY='hyakuma.expedition.1', orders=['先頭','低HP','高HP']
+const presetCount=8
+const initial=()=>({v:1,wins:[],build:starters(),aims:[0,0,0,0],loc:0,speed:1})
+let state=initial(),selected=[0,0],page='map',blocked=false,battle=null,clock=0,tId
+function pack(x){
+ const data=JSON.stringify(x)
+ let sum=0
+ for(let i=0;i<data.length;i++)sum=(Math.imul(31,sum)+data.charCodeAt(i))>>>0
+ return JSON.stringify({data,sum})
+}
+function unpack(raw){
+ const x=JSON.parse(JSON.parse(raw).data)
+ const safe=(i,n)=>Number.isInteger(i)&&i>=0&&i<n
+ function check(ok){if(!ok)throw Error('invalid save')}
+ check(x.v===1&&[1,3,10].includes(x.speed)&&pack(x)===JSON.stringify(JSON.parse(raw)))
+ check(Array.isArray(x.wins)&&x.wins.length<=42)
+ const w=[]
+ for(let i of x.wins){
+  check(safe(i,42)&&!w.includes(i)&&bossCount(w)>=required(i));w.push(i)
+ }
+ check(safe(x.loc,42))
+ check(x.lossGuideSeen===undefined||typeof x.lossGuideSeen==='boolean')
+ function checkParty({build,aims},width){
+  check(Array.isArray(aims)&&aims.length===4&&aims.every(a=>safe(a,3)))
+  check(Array.isArray(build)&&build.length===4)
+  const used=new Set()
+  for(const d of build){
+   check(Array.isArray(d)&&d.length===width)
+   d.forEach((k,j)=>{
+    if(j>0&&k===null)return
+    check(safe(k,skills.length)&&skills[k].kind===(j?'印':'術')&&d.indexOf(k)===j)
+    if(k>=5){check(w.includes(k-5)&&!used.has(k));used.add(k)}
+   })
+  }
+ }
+ const width=slots(w)+1
+ checkParty(x,width)
+ if(x.presets!==undefined){
+  check(Array.isArray(x.presets)&&x.presets.length===presetCount)
+  for(const p of x.presets){
+   if(p===null)continue
+   check(typeof p.name==='string'&&p.name.length<=24)
+   const size=p.build[0].length
+   check(size===3||size===width)
+   checkParty(p,size)
+  }
+ }
+ return x
+}
+try{const raw=localStorage.getItem(KEY);if(raw!==null)state=unpack(raw)}
+catch{blocked=true}
+function save(){
+ try{if(blocked)throw Error();localStorage.setItem(KEY,pack(state));return true}
+ catch{return false}
+}
+function toast(msg){clearTimeout(tId);$('toast').textContent=msg;tId=setTimeout(()=>$('toast').textContent='',2800)}
+function backup(){
+ const a=document.createElement('a')
+ a.download='百魔の遠征団-'+state.wins.length+'勝-'+Date.now()+'.json'
+ a.href=URL.createObjectURL(new Blob([pack(state)],{type:'application/json'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+async function restore(input){
+ const f=input.files[0]
+ if(!f)return
+ input.value=''
+ try{
+  if(f.size>50000)throw Error()
+  const x=unpack(await f.text())
+  if(!confirm('討伐 '+x.wins.length+' / 42 の記録で、現在の遠征団と自動保存を置き換えますか？'))return
+  state=x;blocked=false;selected=[0,0];modal.close();show('map');toast('記録を復元しました')
+ }catch{$('restoreText').textContent='読み込めない記録です。現在の進行を維持しました。'}
+}
+const img=(face,extra='')=>`<img draggable="false" class="pic ${extra}" src="${sprite(face)}" alt="">`
+const badge=k=>`<span class="chip ${k<0||skills[k].kind==='印'?'mark':''}">${k<0?'印':skills[k].kind}</span>`
+const effect=k=>(skills[k].trigger?'【'+skills[k].trigger+'】':'')+skills[k].desc
+const reward=k=>`<div class="reward"><div>${badge(k)}<b>${skills[k].name}</b></div><p>${effect(k)}</p></div>`
+function popup(title,text){
+ modal.innerHTML=`<div class="bar"><h2>${title}</h2><button onclick="modal.close()">閉じる</button></div>${text}`
+ modal.showModal()
+}
+modal.onclick=e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}}
+function storage(){
+ popup('遠征の記録',`<p>討伐 ${state.wins.length} / 42　獲得能力 ${state.wins.length+5} / 47</p>
+ <p>編成変更や戦闘の決着時に、このブラウザ内に自動保存します。保存した編成も書き出し・読み込みに含まれます。戦闘の再生位置は保存しません。同じゲームを複数のタブで開くと、最後の保存が残ります。</p>
+ <p>別の端末やブラウザへの移行、ブラウザのデータ消去の前に、記録を書き出して保管してください。</p>
+ <div class="row"><button class="cta" onclick="backup()">書き出し</button><label class="file">読み込み<input hidden type="file" accept=".json" onchange="restore(this)"></label></div>
+ <p class="rose" id="restoreText"></p>`)
+}
+const slotGuide='主を合計2体倒すと、全員の印が最大3枠になります。'
+function manual(){
+ popup('遠征の手引き',`<h3>六つの地を巡り、白夜の帝竜を討つ</h3>
+ <p>地図の魔物を選ぶと、初勝利で手に入る能力を確認できます。各地の主には王冠の印があります。主の討伐数に応じて遠征先が増えます。最後の主を倒しても探索を続けられます。</p>
+ <h3>能力を奪い、自分の部隊に装備する</h3>
+ <p>最初は1人につき術1枠・印2枠です。${slotGuide}それ以降、主を倒しても枠は増えません。</p>
+ <p>術は手番で使う主動作、印は条件を満たすと自動で働く能力です。編成で枠を選び、所持能力を押して装備します。基本の5種は全員で共有でき、獲得した能力は各1人に装備できます。付け替えや再戦は無料です。全員毎回、全快で出発します。</p>
+ <h3>戦闘の進み方</h3>
+ <p>開幕の印の後、上から順に味方1人、敵1体と交互に行動します。手番では毒、手番前、術、手番後の順で処理します。敵は先頭を狙います。味方は編成で先頭・現在HPの最低・最高から選べます。同値なら上を優先。「傷ついた味方」はHPの減少量が最大の味方です。</p>
+ <p>単体攻撃は対象が倒れると次の生存者を狙います。敵を全滅させれば勝利。16ラウンド経過で遠征団が撤退します。敗北・撤退の損失はありません。</p>
+ <h3>威力・障壁・毒</h3>
+ <p>威力は攻撃1発ごとのダメージに加算。障壁は攻撃を肩代わりし、その分だけ減ります。毒は蓄積し、手番の初めに障壁を無視してHPを減らします。毒の値と威力はターンをまたいで残ります。毒とHP消費は攻撃・被弾に含みません。回復は最大HPまでです。</p>
+ <h3 id="chainTitle">連鎖のルール</h3>
+ <p>術や印の効果に別の印が反応し、次々に発動することを「連鎖」と呼びます。<br><b>印による攻撃も「攻撃」として扱います。</b>威力が加算され、攻撃や被弾に反応する印も働きます。</p>
+ <div class="chainRule">
+  <strong>同じ人の同じ印は、ひとつの連鎖で1回まで</strong>
+  <p>たとえば、術で3回攻撃しても、自分の【攻撃】の印が発動するのは1回です。次の連鎖では、同じラウンドでも再び発動できます。</p>
+ </div>
+ <p><b>連鎖の区切り</b>　開幕は全員でひとつの連鎖です。その後は、各人の手番で次の区切りごとに新しい連鎖が始まります。</p>
+ <div class="chainSteps"><span>毒のダメージ</span>→<span>手番前</span>→<span>術</span>→<span>手番後</span></div>
+ <p><b>発動する順番</b>　術や印の効果がすべて終わってから、反応した順に印が発動します。同時に反応したときは行動順、同じ人なら左上の枠から順に発動します。</p>
+ <p>障壁で攻撃をすべて防いでも被弾扱いです。HPが増えなかったときは回復に反応する印は発動しません。倒れた相手への追撃は不発です。戦闘不能者は行動・反応できません。復帰の印は即時に働きます。敵味方でルールは共通です。</p>
+ <small>企画・プログラム・文章・図案の制作に生成AIを利用しています。</small>`)
+}
+function details(){
+ popup('敵の編成',enemies(state.loc).map(u=>`<div class="detail"><div class="row">${img(u.face)}<div>${u.name}<small>HP ${u.max}</small></div></div>
+ <div>${u.load.map(k=>`<p>${badge(k)}<b>${skills[k].name}</b>　${effect(k)}</p>`).join('')}</div></div>`).join(''))
+}
+const crest=`<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#f4cd83" stroke-width="1.7"><path d="M24 2L42 12V30L24 46L6 30V12Z M24 8V39M14 16L24 28L34 16M10 24L24 39L38 24"/><path fill="#f4cd83" d="M24 7L28 16L24 25L20 16Z M3 7L16 13L18 19Z M45 7L32 13L30 19Z"/></g></svg>`
+function show(p=page){
+ clearTimeout(clock);page=p
+ if(p!=='battle')battle=null
+ const ok=save(),r=zone(state.loc),wins=state.wins,n=bossCount(wins)
+ document.documentElement.style.setProperty('--accent',colors[r])
+ app.innerHTML=`<header><div class="row">${crest}<h1>百魔の遠征団</h1></div>
+ <nav><button class="${page==='map'?'here':''}" onclick="show('map')">遠征地図</button><button class="${page==='build'?'here':''}" onclick="show('build')">編成</button></nav>
+ <div class="push row headerCount"><span class="gold">主 ${n} / 6</span>　討伐 ${wins.length} / 42</div>
+ <div class="row"><button class="mini" onclick="pause();manual()">遊び方</button><button class="mini" onclick="pause();storage()">保存・読込</button></div>
+ </header><main id="main"></main>
+ <footer><span>${page==='build'?'各枠を選んで付け替え。編成はいつでも無料で変更できます。':wins.includes(41)?'白夜の帝竜を討伐しました。遠征と再戦を続けられます。':n<2?slotGuide:'各地の主を討ち、白夜の帝竜に挑め。'}</span><span class="${ok?'':'rose'}">${ok?'自動保存済み':'自動保存不可・書き出してください'}</span></footer>`
+ if(page==='map')mapView()
+ else if(page==='build')buildView()
+ else battleView()
+ return ok
+}
+function choose(i){state.loc=i;show('map')}
+function inspect(j,s=0){selected=[j,s];show('build')}
+function copyParty(p){
+ const build=p.build.map(row=>{
+  const copy=row.slice()
+  // Keep newly unlocked slots empty when loading a party saved earlier.
+  while(copy.length<slots(state.wins)+1)copy.push(null)
+  return copy
+ })
+ return {build,aims:p.aims.slice()}
+}
+function presetsDialog(){
+ const rows=Array.from({length:presetCount},(_,i)=>{
+  const p=state.presets?.[i]
+  return `<div class="preset">
+   <b>${i+1}</b>
+   <div><input id="name${i}" aria-label="編成${i+1}の保存名" maxlength="24" placeholder="編成 ${i+1}（名前は任意）">
+   ${p?`<details><summary>編成を確認</summary>${copyParty(p).build.map((d,j)=>`<div>${heroes[j]}（${orders[p.aims[j]]}）　${d.map(k=>skills[k]?.name||'空き').join('・')}</div>`).join('')}</details>`:''}</div>
+   <button class="mini" onclick="storeParty(${i})">${p?'上書き保存':'保存'}</button>
+   <button class="mini" ${p?'':'disabled'} onclick="loadParty(${i})">読み込む</button>
+  </div>`
+ }).join('')
+ popup('編成の保存・読込',`<p class="small">保存するのは4人の術・印・狙いです。読み込んでも討伐状況や選択中の敵は変わりません。</p>${rows}`)
+ state.presets?.forEach((p,i)=>{if(p)$('name'+i).value=p.name})
+}
+function storeParty(i){
+ const old=state.presets?.[i]
+ const name=$('name'+i).value.trim()||'編成 '+(i+1)
+ if(old&&!confirm('「'+old.name+'」を現在の編成で上書きしますか？'))return
+ state.presets??=Array(presetCount).fill(null)
+ state.presets[i]={name,...copyParty(state)}
+ modal.close()
+ const ok=show()
+ toast(ok?'「'+name+'」を保存しました':'自動保存不可。保存・読込から書き出してください')
+}
+function loadParty(i){
+ const p=state.presets[i]
+ const current=JSON.stringify(copyParty(state))
+ const saved=state.presets.some(v=>v&&JSON.stringify(copyParty(v))===current)
+ if(!saved&&!confirm('現在の編成はどの枠にも保存されていません。「'+p.name+'」に切り替えますか？'))return
+ Object.assign(state,copyParty(p))
+ modal.close()
+ show()
+ toast('「'+p.name+'」を読み込みました')
+}
+function mapView(){
+ const w=state.wins,i=state.loc,r=zone(i),missing=required(i)-bossCount(w),won=w.includes(i)
+ const pts=[[10,47],[25,21],[28,74],[47,47],[63,20],[65,74],[87,43]]
+ const roads=[[0,1],[0,2],[1,3],[2,3],[3,4],[3,5],[4,6],[5,6]]
+ $('main').innerHTML=`<div>
+ <nav class="regions">${regions.map((reg,j)=>{
+ const lock=requirements[j]>bossCount(w)
+ return `<button class="${r===j?'current':''}" onclick="choose(${j*7})">${reg}<span>${lock?'主 '+requirements[j]+'体で解放':w.filter(n=>zone(n)===j).length+' / 7'}</span></button>`
+ }).join('')}</nav>
+ <div class="mapWrap"><div class="map panel" style="background-image:url(${scene(r)})">
+ <div class="mapTag">第${'一二三四五六'[r]}域　／　${regions[r]}</div>
+ <svg viewBox="0 0 100 100" preserveAspectRatio="none">${roads.map(([a,b])=>`<path d="M${pts[a].join(' ')}L${pts[b].join(' ')}" fill="none" stroke="#18233caa" stroke-width=".8"/><path d="M${pts[a].join(' ')}L${pts[b].join(' ')}" fill="none" stroke="#ffe9ad" stroke-width=".39" stroke-dasharray=".85 1"/>`).join('')}</svg>
+ ${pts.map(([x,y],j)=>{
+ const m=7*r+j
+ return `<button class="node ${boss(m)?'boss':''} ${i===m?'selected':''} ${w.includes(m)?'won':''}" style="left:${x}%;top:${y}%;translate:-50% -50%" onclick="choose(${m})" aria-label="${names[m]}" title="${skills[m+5].name}　${effect(m+5)}">${img(m)}${w.includes(m)?'<i>済</i>':boss(m)?'<i class="crown">♛ 主</i>':''}<label>${names[m]}</label></button>`
+ }).join('')}</div></div>
+ <div class="bar partyBar"><h3>遠征団 <span class="small">　4人</span></h3><button class="mini" onclick="show('build')">編成を変更</button></div>
+ <div class="roster">${state.build.map((d,j)=>`<button onclick="inspect(${j})"><div class="row">${img(-1-j)}<div><strong>${heroes[j]}</strong><small class="gold">${skills[d[0]].name}</small></div></div><small>${d.slice(1).map(k=>skills[k]?.name||'空き').join('・')}</small></button>`).join('')}</div>
+ </div>
+ <section class="info panel">
+ <div class="bar"><span class="flag">${boss(i)?'領域の主':'討伐対象'}　${String(i+1).padStart(2,'0')}</span><span class="small ${won?'mint':''}">${won?'討伐済み':missing>0?'未解放':'未討伐'}</span></div>
+ <div class="portrait">${img(i)}</div>
+ <div class="bar"><h2>${names[i]}</h2><span class="faint">HP ${squads[i][0][0]}</span></div>
+ <div><small style="margin-bottom:5px">${won?'獲得済み':'初勝利で獲得'}</small>${reward(i+5)}</div>
+ <div class="bar"><div class="enemies">${enemies(i).map(u=>img(u.face)).join('')}</div><button class="mini" onclick="details()">敵の詳細</button></div>
+ <div class="actions"><small>${missing>0?'各地の主をあと'+missing+'体倒すと挑めます。':won?'再戦は何度でも可能。追加報酬はありません。':!w.length?'地図で相手を選び、勝って能力を奪おう。初期編成でそのまま戦えます。':'敗北しても失うものはありません。'}</small>
+ <button class="cta" ${missing>0?'disabled':''} onclick="start()">${missing>0?'主 '+required(i)+'体の討伐で解放':won?'再戦する':'戦闘開始'}</button></div></section>`
+}
+function buildView(){
+ const [j,s]=selected,w=state.wins,cur=state.build[j][s],ready=required(state.loc)<=bossCount(w)
+ const list=[...w.slice().reverse().map(i=>i+5),0,1,2,3,4].filter(k=>skills[k].kind===(s?'印':'術'))
+ $('main').className='build'
+ $('main').innerHTML=`<section class="panel builder"><div class="bar" style="flex-wrap:wrap"><h2>遠征団の編成</h2><button class="mini gold push" onclick="presetsDialog()">編成の保存・読込</button><button class="mini" onclick="show('map')">地図に戻る</button></div>
+ ${state.build.map((d,i)=>`<div class="member">
+ <div class="cardHead">${img(-1-i)}<div>${heroes[i]}</div><small>HP 110</small></div>
+ <div><div class="bar" style="margin-bottom:5px"><small>単体攻撃の狙い</small><button class="mini" onclick="aim(${i})">${orders[state.aims[i]]}　切替</button></div>
+ <div class="skillSlots">${d.map((k,t)=>`<button class="${j===i&&s===t?'active':''}" title="${k===null?'未装備':effect(k)}" onclick="inspect(${i},${t})">${badge(k??-1)}${skills[k]?.name||'空き'}</button>`).join('')}</div></div></div>`).join('')}
+ </section>
+ <section class="panel shelf"><div class="bar"><h3>${heroes[j]}　／　${s?'印 '+s:'術'}</h3>
+ ${s&&cur!==null?'<button class="mini" onclick="equip(null)">印を外す</button>':''}
+ <button class="mini push" onclick="details()">敵の詳細</button>
+ <button class="cta mini" onclick="start()" ${ready?'':'disabled'}>${names[state.loc]}に挑む</button></div>
+ <div class="skillRead"><b>${skills[cur]?.name||'空き枠'}</b>　<small style="display:inline">${cur===null?'所持している印を選んでください':effect(cur)}</small></div>
+ <div class="pickHint small">所持${s?'印':'術'}　${list.length}種　／　${s?'条件を満たすと自動発動':'自分の手番に使用'}。押すと装備</div>
+ <div class="library">${list.map(k=>{
+ let owner=state.build.findIndex(d=>d.includes(k))
+ return `<button class="${k===cur?'active':''}" onclick="equip(${k})" ${k===cur?'disabled':''}>${k<5?'<span class="chip">基本</span>':owner<0?'':'<span class="chip mark">'+heroes[owner]+'</span>'}<strong>${skills[k].name}</strong><small>${effect(k)}</small></button>`
+ }).join('')}</div>
+ <small style="margin-top:9px">獲得した能力は各1人まで。他の枠で使用中なら交換します。基本能力は複数人で共有できます。</small></section>`
+}
+function aim(j){
+ const y=document.querySelector('.library').scrollTop
+ state.aims[j]=(state.aims[j]+1)%3;show()
+ document.querySelector('.library').scrollTop=y
+}
+function equip(k){
+ let [j,s]=selected,d=state.build[j],old=d[s],owner=k===null?-1:state.build.findIndex(a=>a.includes(k))
+ if(k===old)return
+ if(k!==null&&d.includes(k)){
+  const other=d.indexOf(k);d[other]=old
+ }else if(k>=5&&owner>=0){
+  let a=state.build[owner]
+  const conflict=old!==null&&a.includes(old)
+  if(!confirm(heroes[owner]+'の「'+skills[k].name+'」と交換します。'+(conflict?'交換元は同じ印を持つため空き枠になります。':'')))return
+  a[a.indexOf(k)]=conflict?null:old
+ }
+ d[s]=k
+ const y=document.querySelector('.library').scrollTop
+ show();document.querySelector('.library').scrollTop=y
+ toast(k===null?'印を外しました':heroes[j]+' に '+skills[k].name+' を装備')
+}
+function start(){
+ if(required(state.loc)>bossCount(state.wins))return
+ clearTimeout(clock)
+ const result=fight(state.build,state.loc,state.aims)
+ battle={...result,pos:0,paused:false,settled:false,won:false}
+ show('battle')
+}
+function battleView(){
+ const i=state.loc
+ $('main').innerHTML=`<section><div class="playfield panel" style="background-image:linear-gradient(#0c13334a,#0b10203d),url(${scene(zone(i))})">
+ <div class="bar" style="text-shadow:0 1px 4px #000"><h3>遠征団</h3><b>${regions[zone(i)]}</b><h3>${names[i]}</h3></div>
+ <div class="teams" id="teams"></div>
+ <div id="skillFlash"></div></div>
+ <div class="control">
+ <input type="range" id="seek" min="0" max="${battle.frames.length-1}" value="0" aria-label="戦闘記録" oninput="pause();battle.pos=+this.value;paint()">
+ <button id="pause" onclick="toggle()">停止</button>
+ <button onclick="move(-1)">1手戻る</button><button onclick="move(1)">1手進む</button>
+ ${[1,3,10].map(s=>`<button id="speed${s}" onclick="speed(${s})">${s}倍</button>`).join('')}
+ <button class="push" onclick="finish()">結果を見る</button></div></section>
+ <section class="panel info" id="report"><div id="feed"></div><div class="actions" id="playActions"></div></section>`
+ paint();schedule()
+}
+function speed(n){
+ state.speed=n;save()
+ if(battle.pos<battle.frames.length-1)battle.paused=false
+ paint();schedule()
+}
+function pause(){
+ if(!battle)return
+ battle.paused=true;clearTimeout(clock);paint()
+}
+function toggle(){
+ if(!battle.paused)return pause()
+ if(battle.pos===battle.frames.length-1)battle.pos=0
+ battle.paused=false;paint();schedule()
+}
+function move(n){
+ pause();battle.pos=Math.max(0,Math.min(battle.frames.length-1,battle.pos+n));paint()
+}
+function schedule(){
+ clearTimeout(clock)
+ if(!battle||battle.paused)return
+ clock=setTimeout(()=>{battle.pos++;paint();schedule()},Math.round(520/state.speed))
+}
+function finish(){clearTimeout(clock);battle.pos=battle.frames.length-1;paint()}
+function settle(){
+ let b=battle
+ b.paused=true
+ if(b.settled)return
+ b.settled=true
+ if(!b.win&&!state.lossGuideSeen){
+  state.lossGuideSeen=true
+  b.guide=`<b>${b.timeout?'時間切れで撤退しても':'敗北しても'}失うものはありません。</b>
+   <p>編成や攻撃対象を自由に変えて再挑戦できます。地図の順に進む必要はありません。別の地域で能力を手に入れてから戻ることもできます。</p>`
+  if(!save())toast('自動保存不可・書き出してください')
+ }
+ if(b.win&&!state.wins.includes(state.loc)){
+  const n=bossCount(state.wins)
+  if(!state.wins.length){
+   b.guide=`「編成」で仲間の<b>${skills[state.loc+5].kind}の枠</b>を選び、付けたい能力を押すと装備できます。<p>付け替えは何度でも無料です。</p>`
+  }
+  state.wins.push(state.loc);b.won=true
+  if(boss(state.loc)){
+   b.news=['風詠みの峰へ遠征できます','主を合計2体討伐し、全員の印が上限の3枠になりました。宵闇の沼が開きました','主をあと1体倒すと白夜の都へ進めます','白夜の都へ遠征できます','白夜の帝竜への道が開きました','六つの主を討伐。遠征団の名は大陸に刻まれました。'][n]
+   if(n===1)state.build.forEach(d=>d.push(null))
+  }
+  if(state.wins.length===42)b.news='全42戦を踏破。すべての能力が遠征団に揃いました。'
+  let ok=save()
+  document.querySelector('footer').innerHTML='<span>討伐 '+state.wins.length+' / 42</span><span class="'+(ok?'':'rose')+'">'+(ok?'自動保存済み':'自動保存不可・書き出してください')+'</span>'
+  document.querySelector('.headerCount').innerHTML='<span class="gold">主 '+bossCount(state.wins)+' / 6</span>　討伐 '+state.wins.length+' / 42'
+ }
+}
+const symbol={guard:'盾',poison:'毒',power:'威',hp:'HP',revive:'復帰'}
+function paint(){
+ const b=battle,{frames,pos,units}=b,f=frames[pos],end=pos===frames.length-1
+ if(end)settle()
+ else if(b.settled)b.guide='' // 一度結果を離れたら、再生時には案内を出さない
+ const card=u=>{
+  const [hp,g,p,t]=f.values[u.id],delta=f.changes.filter(x=>x[0]===u.id),hurt=delta.some(([,k,v])=>k==='hp'&&v<0)
+  const summary=delta.reduce((acc,[,k,v])=>{acc[k]=(acc[k]||0)+v;return acc},{})
+  const text=Object.entries(summary).map(([k,v])=>symbol[k]+(v>0?' +':' ')+(v||'')).join(' ')
+  return `<div class="fighter ${u.side?'right':'left'} ${hp?'':'dead'} ${f.actor===u.id?'acting':''} ${hurt?'hurt':''}">
+  ${img(u.face)}<div class="grow"><div class="bar"><span class="name">${u.name}</span><span class="num">${hp}/${u.max}</span></div>
+  <span class="meter"><span style="width:${100*hp/u.max}%"></span></span>
+  <div class="stats">${hp?(g?'盾 '+g+'　':'')+(p?'<span class="gold">威 '+p+'</span>　':'')+(t?'<span class="mint">毒 '+t+'</span>':''):'戦闘不能'}</div></div>
+  ${text?'<div class="fly" style="color:'+(hurt?'#ffb39f':'#adffe2')+'">'+text+'</div>':''}</div>`
+ }
+ $('teams').innerHTML='<div>'+units.slice(0,4).map(card).join('')+'</div><div class="center"><small>ラウンド</small><strong class="gold">'+(f.round||'開幕')+'</strong><small>／16</small></div><div>'+units.slice(4).map(card).join('')+'</div>'
+ const actor=units[f.actor]
+ $('skillFlash').innerHTML=(actor?(actor.side?'<span class="rose">':'<span class="mint">')+actor.name+'</span>　':'')+'<b>'+f.label+'</b>'+(f.depth?'　連鎖 '+f.depth:'')
+ $('seek').value=pos
+ $('pause').textContent=end?'再生し直す':b.paused?'再生':'一時停止'
+ for(let s of [1,3,10])$('speed'+s).className=s===state.speed?'active':''
+ const msg=end?`<div class="result">
+ <div class="flag">${b.rounds} ラウンド　／　${names[state.loc]}</div>
+ <h2 class="${b.win?'gold':'rose'}">${b.win?'勝利':b.timeout?'時間切れ':'敗北'}</h2>
+ ${b.won?'<p>新しい能力を獲得</p>'+reward(state.loc+5):b.win?'討伐済みの相手に勝利しました。':b.guide?'':'編成を変えて、すぐに再挑戦できます。'}
+ ${b.guide?'<div class="guide">'+b.guide+'</div>':''}<p class="mint">${b.news||''}</p></div>
+ <div><div class="bar small"><span>戦績</span><span>与ダメージ ｜ 回復 ｜ 付与した盾</span></div>
+ ${units.slice(0,4).map((u,j)=>`<div class="bar"><span>${u.name}</span><span>${b.counts[j].dmg}　／　${b.counts[j].heal}　／　${b.counts[j].block}</span></div>`).join('')}</div>`:
+ `<h2>戦況</h2><small>盾＝障壁　威＝威力　毒＝手番ごとの損失</small>
+ <div class="stream">${frames.slice(Math.max(0,pos-6),pos+1).map(q=>`<div><span class="${units[q.actor]?.side?'rose':'mint'}">${units[q.actor]?.name||'遠征団'}</span>　${q.label}</div>`).join('')}</div>`
+ $('feed').innerHTML=msg
+ const acts=$('playActions')
+ if(acts.dataset.end===String(end))return
+ acts.dataset.end=String(end)
+ acts.innerHTML=`
+ <button class="cta" onclick="inspect(0,${end&&skills[state.loc+5].kind==='印'?1:0})">${end&&b.won?'編成を開く':'編成を変更'}</button>
+ ${end?'<button onclick="start()">再戦する</button>':'<button onclick="pause();details()">敵の詳細</button>'}
+ <button onclick="show('map')">地図に戻る</button>`
+}
+function phoneNotice(){
+ if(!matchMedia('(max-width:600px), (pointer:coarse) and (max-width:1000px) and (max-height:600px)').matches
+    &&!navigator.userAgentData?.mobile&&!/iPhone|iPod|Android.*Mobile/i.test(navigator.userAgent))return
+ const key=KEY+'.pcNotice',notice=$('pcNotice')
+ try{if(sessionStorage.getItem(key))return}catch{}
+ notice.onclose=()=>{try{sessionStorage.setItem(key,'1')}catch{}}
+ notice.showModal()
+}
+show()
+phoneNotice()
+
+</script>
+</body></html>
