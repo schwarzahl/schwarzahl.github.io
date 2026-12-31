@@ -232,6 +232,37 @@ dialog.saves{width:676px}
 }
 @media(max-width:850px){body{min-width:0}#stage{overflow:auto;max-height:100dvh}#game{width:1100px}}
 @media(max-width:850px){#prize{left:12px;top:12px}}
+.awardsLink.invite{position:relative}
+.awardsLink.invite:after{content:'';position:absolute;right:0;top:3px;width:7px;height:7px;border-radius:50%;background:#ffdb8e;box-shadow:0 0 7px #ffc350aa}
+.honors .ribbon{z-index:1}
+.honors .chapter{display:flex;gap:.65em;border-bottom:1px solid var(--line);margin-bottom:10px}
+.honors .chapter button{background:transparent;padding:.7em .8em;border:0;border-radius:0;color:var(--muted);border-bottom:3px solid transparent}
+.honors .chapter button[aria-pressed=true]{color:var(--gold);border-color:currentColor}
+.honors .chapter button.deep[aria-pressed=true]{color:#bbafff}
+.honors .finish{display:flex;gap:1em;align-items:center;padding:1em;margin:14px 0;background:linear-gradient(115deg,#3b3026,#21263b 72%);border:1px solid #8d7451;border-radius:9px;color:var(--gold);flex-wrap:wrap}
+.honors .finish>div{flex:1;min-width:205px}
+.honors .finish strong{font:700 1.15rem var(--serif)}
+.honors .finish small{display:block;margin-top:.2em;font-size:.9rem;color:var(--text)}
+.honors .finish.compact{padding:.65em 1em}
+.honors.deep .prizeCard.earned,.honors.deep .finish{background:linear-gradient(120deg,#302747,#1b243a);border-color:#8879ba}
+.honors.deep .earned b,.honors.deep .earned .right,.honors.deep .finish strong,.honors.deep .medallion.lit{color:#d4c5ff}
+.honors.deep .medallion.lit{background:#322953;border-color:#bba6fb}
+.honors.deep .prizeCard p{margin:.32em 0;line-height:1.58}
+.honors .prizeCard .rule{display:block;color:#cac1f1;margin:.3em 0;font-size:.87rem}
+.honors.deep .prizeCard small.right{white-space:nowrap}
+.honors .groupCount{font:500 .9rem system-ui;color:var(--muted)}
+.honors .firstReport{margin:.75em 0;color:var(--mint);font-weight:600}
+.honors .sectionNote{color:var(--muted);font-size:.9rem;margin:.3em 0}
+#prize.deep{background:linear-gradient(110deg,#392b53,#171b32);border-color:#bda5ff}
+#prize.deep small{color:#d4c5ff}
+@media(max-width:600px){
+ .honors .chapter{gap:0}
+ .honors .chapter button{flex:1;white-space:normal;padding:.5em .15em}
+ .honors .prizeCard{grid-template-columns:1fr}
+ .honors .prizeCard .medallion{display:none}
+ .honors .finish>svg{display:none}
+ .honors .ribbon{position:static}
+}
 </style>
 </head>
 <body><div id="stage"><div id="game"><header></header><main><section id="desk"></section><aside></aside></main></div></div>
@@ -521,7 +552,65 @@ function improve(best,values){
 function crownRecord(best,d){
  if(d.won)improve(best,{win:1,speed:d.day,dry:d.water===false||!d.owned.includes('spring')?1:0,light:d.owned.length<=12?1:0})
 }
-function trackDay(best,d,r){
+// Independent records. Old saves, history and ordinary bests never seed these counters.
+const restrictions=['white','tax','gate','bag']
+const masteryGroups=[
+ ['王城への最短路','crown',[
+  ['early',5800,'早熟の天才','第6日までに、増築せずに5,800G以上所持する','増築なし・第6日までの最高額'],
+  ['speed',10,'二桁の壁','第10日までに王城を購入する','最短購入日','日目'],
+  ['speed',9,'一桁の奇跡','第9日までに王城を購入する','最短購入日','日目'],
+  ['fortune',400000,'王家の買収','第9日までに400,000G以上所持する','第9日までの最高額'],
+  ['modest',1,'小さな工房の大きな野望','魔導書・月の井戸・錬金炉を一度も増築せずに王城を購入する']
+ ]],
+ ['錬金術師の技巧','s',[
+  ['distinct',15,'大交響曲','一日に15種類以上の実行魔法を成功させる','最多','種類'],
+  ['distinct',18,'十八の調べ','一日に18種類以上の実行魔法を成功させる','最多','種類'],
+  ['heat',100,'絶対零度','魔法と契印で一日に合計100以上放熱する','最大放熱量',''],
+  ['ice',30,'氷河期','一日に合計105以上放熱し、星砂を差し引き30粒以上増やす','放熱105以上の日の星砂純増','粒'],
+  ['concert',40000,'完全なる演奏','一日に18種類以上の実行魔法を成功させ、金貨を差し引き40,000G以上増やす','18種類以上の日の最高純増']
+ ]],
+ ['禁じられた錬金術','g',[
+  ['income',100000000,'王立金庫の破綻','一日に金貨を1億G以上増やす','最高純増'],
+  ['income',999000000,'数字の終着点','一日に金貨を9億9,900万G以上増やす','最高純増'],
+  ['pure',5000000,'無から生まれる富','指定の4魔法を使わず、一日に金貨を500万G以上増やす','4魔法不使用時の最高純増','G',true],
+  ['pure',7500000,'錬金術の極致','指定の4魔法を使わず、一日に金貨を750万G以上増やす','4魔法不使用時の最高純増','G',true]
+ ]],
+ ['永久機関','m',[
+  ['steady',100000,'永遠の金鉱','一日に金貨を10万G以上増やし、寿命・魔力・星砂が減らず、炉熱も増えない','条件を満たした日の最高純増'],
+  ['cycle',300000,'完全循環','一日に金貨を30万G以上増やし、寿命・魔力・炉熱・星砂が翌朝すべて元に戻る','4資源一致時の最高純増'],
+  ['perpetual',500000,'永久機関','一日に金貨を50万G以上増やし、4資源と「夜勤」の予約が翌朝すべて元に戻る','4資源・予約一致時の最高純増'],
+  ['stone',800000,'賢者の石','指定の4魔法を使わず、一日に金貨を80万G以上増やし、4資源と「夜勤」の予約が翌朝すべて元に戻る','4魔法不使用・4資源・予約一致時の最高純増','G',true]
+ ]]
+]
+const challenges=masteryGroups.flatMap(([group,pic,items])=>items.map(
+ ([key,limit,title,desc,stat,unit='G',restricted=false])=>({group,pic,key,limit,title,desc,stat,unit,restricted})))
+const masteryKeys=new Set(challenges.map(a=>a.key))
+const newMastery=()=>({best:{},noticed:false,opened:false,last:false})
+const complete=best=>medals.every(a=>achieved(a,best))
+const unbuilt=d=>d.lv.p===0&&d.lv.m===0&&d.lv.h===0
+function readMastery(v){
+ if(v===undefined)return newMastery()
+ if(!v||!v.best||typeof v.best!=='object'||Array.isArray(v.best)||
+    !['noticed','opened','last'].every(k=>typeof v[k]==='boolean'))throw Error()
+ for(const [k,n] of Object.entries(v.best))if(!masteryKeys.has(k)||!int(n,1,Number.MAX_SAFE_INTEGER))throw Error()
+ return {best:v.best,noticed:v.noticed,opened:v.opened,last:v.last}
+}
+function recordMorning(best,d){
+ if(d.day<=6&&unbuilt(d))improve(best,{early:d.g})
+ if(d.day<=9)improve(best,{fortune:d.g})
+}
+function recordChallenge(best,d,r,delta,heat,count){
+ recordMorning(best,r.s)
+ if(r.problems)return
+ const {g,l,m,h,s}=delta
+ const pure=!r.log.some(f=>restrictions.includes(f.id))
+ const cycle=l===0&&m===0&&h===0&&s===0
+ const repeats=cycle&&d.night===r.s.night
+ improve(best,{distinct:count,heat,ice:heat>=105?s:0,concert:count>=18?g:0,
+  income:g,pure:pure?g:0,steady:l>=0&&m>=0&&s>=0&&h<=0?g:0,
+  cycle:cycle?g:0,perpetual:repeats?g:0,stone:pure&&repeats?g:0})
+}
+function trackDay(best,d,r,extra){
  const {g,l,s,h,m}=diff(d,r.s)
  let heat=0,single=0
  const distinct=new Set()
@@ -533,16 +622,17 @@ function trackDay(best,d,r){
   // Heat spent as cost, cooling effects and passive cooling all count.
   heat+=Math.max(0,f.cost.h||0)+f.before.h-f.after.h
  }
+ if(extra)recordChallenge(extra,d,r,{g,l,s,h,m},heat,distinct.size)
  if(!d.owned.includes('spring')&&r.s.water===undefined)r.s.water=false
  improve(best,{income:g,sand:s,age:l,single,heat,distinct:distinct.size,
   steady:g>0&&l>=0&&s>=0&&m>=0&&h<=0?1:0,grow:g>0&&l>0&&s>0?1:0,
   triple:g>=10000&&s>=10&&l>0?1:0,bare:mem(d.plan)<=6?g:0})
 }
-function replayDays(d,n,best){
+function replayDays(d,n,best,extra){
  for(let j=0;j<n;j++){
   const r=day(d)
   if(r.fatal)return null
-  trackDay(best,d,r)
+  trackDay(best,d,r,extra)
   d=r.s
  }
  return d
@@ -577,7 +667,7 @@ function newMedals(prev,now){
 const $=q=>document.querySelector(q)
 const KEY='jumyo.castle.v1'
 const saveCount=6
-const fresh=()=>({v:1,d:{...start(),water:false},past:[],future:[],slots:Array(8).fill(null),seen:false,best:{},saves:Array(saveCount).fill(null)})
+const fresh=()=>({v:1,d:{...start(),water:false},past:[],future:[],slots:Array(8).fill(null),seen:false,best:{},mastery:newMastery(),saves:Array(saveCount).fill(null)})
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const int=(n,lo=0,hi=MAX)=>Number.isSafeInteger(n)&&n>=lo&&n<=hi
 const validId=i=>typeof i==='string'&&Object.hasOwn(book,i)
@@ -610,6 +700,9 @@ function validate(x){
   }
   crownRecord(x.best,x.d)
  }
+ x.mastery=readMastery(x.mastery)
+ if(!complete(x.best))x.mastery={...newMastery(),best:x.mastery.best}
+ if(!x.mastery.opened)x.mastery.last=false
  return x
 }
 let blocked=false,saveError=false,game=fresh(),migrated=false
@@ -624,12 +717,12 @@ function persist(){
 }
 const D=()=>game.d
 const borrowed=d=>d.plan.filter(id=>!d.owned.includes(id))
-function commit(d,name){
+function commit(d,name,onCommit){
  if(!d||JSON.stringify(d)===JSON.stringify(D()))return false
  check(d)
  game.past.push({d:D(),name})
  if(game.past.length>500)game.past.shift()
- game.future=[];game.d=d;persist();return true
+ game.future=[];game.d=d;onCommit?.();persist();return true
 }
 function rewind(n=1,redo=false){
  let from=redo?game.future:game.past,to=redo?game.past:game.future
@@ -656,42 +749,80 @@ function castle(d){return d.g>=TARGET&&!d.won?{...d,g:d.g-TARGET,won:true}:null}
 </script>
 <script>
 'use strict'
-let flashTimer,recent=[]
+let flashTimer,recent=[],recentExtra=[]
 function badgeMark(a,lit){
  return `<span class="medallion ${lit?'lit':''}">${lit?(a.pic==='crown'?icon('crown',26):art(a.pic,32)):icon('award',24)}</span>`
 }
-function announce(items,legacy=false){
+function announce(items,legacy=false,deep=false){
  if(!items.length)return
- recent=items
- const el=$('#prize')
- const a=items.find(x=>x.key==='win')||items.at(-1)
- el.innerHTML=badgeMark(a,true)+`<span><small>${legacy?'過去の記録から実績を反映':'実績解除'}　${items.length>1?items.length+'件':''}</small><b>${esc(a.title)}${items.length>1?' ほか':''}</b></span>${icon('right')}`
+ if(deep)recentExtra=items
+ else recent=items
+ const el=$('#prize'),a=items.find(x=>x.key==='win')||items.at(-1)
+ const label=legacy?'過去の記録から実績を反映':deep?'裏実績解除':'実績解除'
+ const done=deep?challenges.every(a=>achieved(a,game.mastery.best)):complete(game.best)
+ el.classList.toggle('deep',deep)
+ el.dataset.act='prizes '+(deep?'extra':'main')
+ el.innerHTML=badgeMark(a,true)+`<span><small>${label}　${items.length>1?items.length+'件':''}</small><b>${esc(a.title)}${items.length>1?' ほか':''}</b>${done?'<small>'+(deep?'裏実績':'工房の実績')+'をすべて達成しました</small>':''}</span>${icon('right')}`
  el.hidden=false
  ;(dlg.open?dlg:document.body).append(el)
  clearTimeout(flashTimer)
  flashTimer=setTimeout(()=>{el.hidden=true},5300)
 }
-function awards(filter='全て'){
- const best=game.best
- const count=medals.filter(a=>achieved(a,best)).length
+function reviewAwards(before,prevExtra){
+ const items=newMedals(before,game.best)
+ if(items.length)announce(items)
+ else if(game.mastery.opened&&complete(game.best))
+  announce(challenges.filter(a=>!achieved(a,prevExtra)&&achieved(a,game.mastery.best)),false,true)
+}
+function awards(filter='全て',deep=game.mastery.last){
+ $('#prize').hidden=true
+ const unlocked=complete(game.best),m=game.mastery
+ deep=unlocked&&deep
+ const first=deep&&!m.opened
+ if(unlocked&&(!m.noticed||first||m.last!==deep)){
+  m.noticed=true;m.opened||=deep;m.last=deep;persist()
+  $('.awardsLink')?.classList.remove('invite')
+ }
+ const best=deep?m.best:game.best,entries=deep?challenges:medals,latest=deep?recentExtra:recent
+ const count=entries.filter(a=>achieved(a,best)).length
  const units={income:'G',single:'G',sand:'粒',age:'日',heat:'',distinct:'種',bare:'G',speed:'日目'}
+ const mainTitle='工房の実績　'+medals.filter(a=>achieved(a,game.best)).length+' / '+medals.length
+ const extraTitle='裏実績　'+challenges.filter(a=>achieved(a,m.best)).length+' / '+challenges.length
+ const tabs=unlocked&&m.opened?`<div class="chapter">
+  ${btn('shelf main',mainTitle,'','aria-pressed="'+!deep+'"')}
+  ${btn('shelf extra',extraTitle,'deep','aria-pressed="'+deep+'"')}</div>`:''
+ let banner=''
+ if(unlocked&&!deep)banner=`<div class="finish ${m.opened?'compact':''}">${icon('crown',32)}
+ <div><strong>工房の実績をすべて達成しました</strong>${m.opened?'':'<small>さらに挑戦したい方へ</small>'}</div>
+ ${m.opened?'':btn('shelf extra','裏実績を見る','primary')}</div>`
+ if(deep&&count===entries.length)banner=`<div class="finish">${icon('award',32)}<div><strong>錬金術の極致　18 / 18</strong><small>裏実績をすべて達成しました。これからも自己記録に挑戦できます。</small></div></div>`
+ if(first&&count)banner+=`<p class="firstReport">すでに${count}件達成しています。</p>`
  function card(a){
   const ok=achieved(a,best),v=best[a.key]
-  let stat=a.key in units&&v?'自己記録　'+fmt(v)+units[a.key]:''
+  const stat=deep?(a.stat?a.stat+'　'+(v?fmt(v)+a.unit:'―'):''):(a.key in units&&v?'自己記録　'+fmt(v)+units[a.key]:'')
+  const rule=a.restricted?'<span class="rule">当日は予約分も含めて発動不可　'+restrictions.map(id=>book[id].name).join('・')+'</span>':''
   return `<section class="prizeCard ${ok?'earned':''}">${badgeMark(a,ok)}
-    <div><div class="line"><b>${a.title}</b><small class="right">${ok?recent.includes(a)?'✦ 今回解除':'✓ 解除済み':'未解除'}</small></div>
-    <p>${a.desc}</p>${stat?'<small>'+stat+'</small>':''}</div></section>`
+    <div><div class="line wrap"><b>${a.title}</b><small class="right">${ok?latest.includes(a)?'✦ 今回解除':'✓ 解除済み':'未解除'}</small></div>
+    <p>${a.desc}</p>${rule}${stat?'<small>'+stat+'</small>':''}</div></section>`
  }
- modal('工房の実績　'+count+' / '+medals.length,`<div class="line wrap ribbon">
- ${['全て','未解除','解除済み',...(recent.length?['今回解除']:[])].map(t=>btn('awards '+t,t,t===filter?'teal':'')).join('')}
- <small class="right">全セーブ共通　／　順番は自由</small></div>
- <p class="note">一日は朝から翌朝まで。試用や試算では解除されません。連続進行でも一日ずつ判定します。</p>
- ${honors.map(([group])=>{
-  const all=medals.filter(a=>a.group===group)
-  const items=all.filter(a=>filter==='今回解除'?recent.includes(a):filter==='全て'||achieved(a,best)===(filter==='解除済み'))
-  return items.length?`<h3>${group}　<small>${all.filter(a=>achieved(a,best)).length} / ${all.length}</small></h3>
-   <div class="prizeGrid">${items.map(card).join('')}</div>`:''
- }).join('')||'<p>該当する実績はありません。</p>'}`,'honors')
+ modal(deep?extraTitle:mainTitle,`<div class="ribbon">${tabs}<div class="line wrap">
+ ${['全て','未解除','解除済み',...(latest.length?['今回解除']:[])].map(t=>btn('awards '+t,t,t===filter?'teal':'','aria-pressed="'+(filter===t)+'"')).join('')}
+ <small class="right">全セーブ共通　／　順番は自由</small></div></div>
+ ${banner}
+ ${deep?'<p>工房の実績はすべて達成済みです。ここからは任意の腕試しです。どの条件も達成できることを確認しています。記録はさらに伸ばせるかもしれません。</p>':''}
+ <p class="note">一日は朝から翌朝まで。試用や試算では解除されません。連続進行でも一日ずつ判定します。${deep?'<br>「王城への最短路」以外は、朝の予約分を含めてその日に不発がないことが条件です。':''}</p>
+ ${(deep?masteryGroups:honors).map(([group])=>{
+  const all=entries.filter(a=>a.group===group)
+  const items=all.filter(a=>filter==='今回解除'?latest.includes(a):filter==='全て'||achieved(a,best)===(filter==='解除済み'))
+  const note=deep&&({
+   '王城への最短路':'所持金は新しい朝と質入れの入金時、購入日は売買成立時に判定します。',
+   '錬金術師の技巧':'予約分を含め、同じ実行魔法は何度成功しても1種類です。夜間の自然放熱は含みません。',
+   '禁じられた錬金術':'金貨は上限適用後の純増額で判定します。指定魔法の所持や前日までの使用は自由です。',
+   '永久機関':'4資源は寿命・魔力・炉熱・星砂。実行直前と翌朝を比べます。予約は両方なし、または同じ魔法なら一致です。'
+  })[group]
+  return items.length?`<h3>${group}　<small class="groupCount">${all.filter(a=>achieved(a,best)).length} / ${all.length}</small></h3>
+   ${note?'<p class="sectionNote">'+note+'</p>':''}<div class="prizeGrid">${items.map(card).join('')}</div>`:''
+ }).join('')||'<p>該当する実績はありません。</p>'}`,deep?'honors deep':'honors')
 }
 function saveLine(d){
  return `第${fmt(d.day)}日　${money(d.g)}　寿命 ${fmt(d.l)}日　${d.won?'王城の主':'所持 '+d.owned.length+'種'}`
@@ -740,10 +871,19 @@ function initFile(){
     const previous=game,guard=blocked
     if(legacy)x.saves=game.saves
     improve(x.best,game.best)
+    improve(x.mastery.best,game.mastery.best)
+    x.mastery.noticed||=game.mastery.noticed
+    if(game.mastery.opened&&!x.mastery.opened)x.mastery.last=game.mastery.last
+    x.mastery.opened||=game.mastery.opened
     game=x;blocked=false
     if(!persist()){game=previous;blocked=guard;render();notify('記録を保存できなかったため読み込みを取り消しました。');return}
     tab='own';kind='全て';sort='new';render({top:true,ledger:true})
-    notify('記録を読み込みました。')
+    $('#prize').hidden=true
+    recent=newMedals(previous.best,x.best)
+    recentExtra=previous.mastery.opened?challenges.filter(a=>achieved(a,x.mastery.best)&&!achieved(a,previous.mastery.best)):[]
+    if(recent.length&&complete(x.best))announce(recent)
+    else if(recentExtra.length)announce(recentExtra,false,true)
+    else notify('記録を読み込みました。')
    },'読み込む')
   }catch{notify('このファイルは読み込めません。記録は変更されていません。')}
  }
@@ -787,7 +927,7 @@ function header(){
  $('header').innerHTML=`<div class="brand">${crest}<h1>余命十二日の<span>錬金術師</span></h1></div>
  <button class="goal right" data-act="goal" title="王城の売買契約">${icon('crown',21)} <span>${d.won?'王城の主':d.g>=TARGET?'王城を買う':'王城まで '+money(TARGET-d.g)}</span><i style="width:${d.won?100:Math.min(100,100*d.g/TARGET)}%"></i></button>
  <div class="line history">${btn('undo',icon('back')+'戻す','ghost',s?'title="'+esc(s.name)+'を戻す"':'disabled')+btn('redo',icon('redo'),'ghost',r?'title="'+esc(r.name)+'をやり直す"':'disabled')+btn('history',icon('clock')+'履歴','ghost')}</div>
- ${btn('awards',icon('award')+'実績','ghost awardsLink')+btn('help',icon('help')+'遊び方','ghost')+btn('save',icon('save')+(saveError||blocked?'保存停止':'保存・読込'),saveError||blocked?'warn':'ghost')}`
+ ${btn('awards',icon('award')+'実績','ghost awardsLink'+(complete(game.best)&&!game.mastery.noticed?' invite':''))+btn('help',icon('help')+'遊び方','ghost')+btn('save',icon('save')+(saveError||blocked?'保存停止':'保存・読込'),saveError||blocked?'warn':'ghost')}`
 }
 function resources(d,pre){
  let cap=caps(d)
@@ -1039,12 +1179,15 @@ function accept(n){
  const previous=D(),before={...game.best},best={...before}
  const count=n===1?1:run(D(),n).done
  if(!count)return
- const next=replayDays(D(),count,best)
- if(next&&commit(next,count+'日を確定')){
-  game.best=best;game.seen=true;persist();render({ledger:true})
+ const prevExtra=game.mastery.best,extra={...prevExtra}
+ const next=replayDays(D(),count,best,extra)
+ if(next&&commit(next,count+'日を確定',()=>{
+  game.best=best;game.mastery.best=extra;game.seen=true
+ })){
+  render({ledger:true})
   if(reachedPrice(previous))goal()
   else notify(`第${fmt(D().day)}日　${money(D().g)}　残り${D().l}日`)
-  announce(newMedals(before,best))
+  reviewAwards(before,prevExtra)
  }
 }
 function operate(cmd,id){
@@ -1056,22 +1199,27 @@ function operate(cmd,id){
   case 'save':case 'mobileSave':saveView();break
   case 'write':writeSlot(i);break
   case 'read':readSlot(i);break
-  case 'awards':$('#prize').hidden=true;awards(id);break
+  case 'awards':awards(id);break
+  case 'shelf':awards('全て',id==='extra');break
+  case 'prizes':awards('今回解除',id==='extra');break
   case 'close':dlg.close();break
   case 'yes':dlg.close();confirmFn();break
   case 'export':download();break
   case 'import':$('#file').click();break
   case 'restart':confirmIt('初日から遊びますか？','<p>現在の進行と履歴をリセットします。セーブ枠・写本・実績は残ります。今の工房を残すには、先に空き枠に保存してください。</p>',()=>{
-   const {saves,slots,best}=game
-   blocked=false;game={...fresh(),saves,slots,best};persist();render();switchTab('own')
+   const {saves,slots,best,mastery}=game
+   blocked=false;game={...fresh(),saves,slots,best,mastery};persist();render();switchTab('own')
   },'初日から遊ぶ');break
   case 'history':historyView();break
   case 'restore':rewind(i);render();break
   case 'undo':case 'redo':rewind(1,cmd==='redo');render();break
   case 'goal':goal();break
   case 'win':{
-   const prev={...game.best}
-   if(commit(castle(d),'王城の購入')){crownRecord(game.best,D());persist();render();announce(newMedals(prev,game.best))}
+   const prev={...game.best},prevExtra={...game.mastery.best}
+   if(commit(castle(d),'王城の購入',()=>{
+    crownRecord(game.best,D())
+    improve(game.mastery.best,{speed:D().day,modest:unbuilt(D())?1:0})
+   })){render();reviewAwards(prev,prevExtra)}
    break}
   case 'info':spell(id);break
   case 'detail':endDetail(frameResult.log[i]);break
@@ -1101,12 +1249,16 @@ function operate(cmd,id){
    alter(v.slice(),'写本を読込');render();break}
   case 'play':play();break
   case 'pawn':pledge();break
-  case 'seal':
-   if(commit(pawn(d,id),'質入れ')){
+  case 'seal':{
+   const prevExtra={...game.mastery.best}
+   if(commit(pawn(d,id),'質入れ',()=>{
+    if(D().g>d.g)recordMorning(game.mastery.best,D())
+   })){
     render()
     if(reachedPrice(d))goal()
+    reviewAwards(game.best,prevExtra)
    }
-   break
+   break}
  }
 }
 document.addEventListener('click',e=>{
