@@ -822,6 +822,16 @@ function renderDesk(){
  ${target?btn('goal',icon('crown')+'王城を買う','primary right'):trial?btn('test','試用で先を試算','right'):btn('batch',icon('fast')+'連続で進める','right',disabled(r.fatal))}
  ${btn('commit',icon('sun',20)+'1日を確定','primary',disabled(trial||r.fatal,trial?'試用中の魔法は購入するか外してください':'寿命が尽きる日は確定できません'))}
  </div>`}`
+ $('#script')?.addEventListener('wheel',scrollSpells,{passive:false})
+}
+function scrollSpells(e){
+ if(!e.cancelable||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.deltaX||!e.deltaY)return
+ const strip=e.currentTarget
+ if(strip.scrollWidth<=strip.clientWidth)return
+ const unit=e.deltaMode===WheelEvent.DOM_DELTA_LINE?16:e.deltaMode===WheelEvent.DOM_DELTA_PAGE?strip.clientWidth:1
+ const before=strip.scrollLeft
+ strip.scrollLeft+=e.deltaY*unit
+ if(strip.scrollLeft!==before)e.preventDefault()
 }
 function winView(){
  const d=D()
