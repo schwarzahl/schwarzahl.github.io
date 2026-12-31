@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="ja">
+<head prefix="og: https://ogp.me/ns#">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>余命十二日の錬金術師</title>
+<meta name="description" content="余命12日、所持金120G。魔法を並べ、寿命や魔力、星砂をやりくりして、10万Gの王城を買おう。何度でも試算とやり直しができる、PC向けの無料ブラウザゲーム。">
+<link rel="canonical" href="https://schwarzahl.github.io/yomei/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="余命十二日の錬金術師">
+<meta property="og:description" content="余命12日、所持金120G。魔法を並べ、寿命や魔力、星砂をやりくりして、10万Gの王城を買おう。何度でも試算とやり直しができる、PC向けの無料ブラウザゲーム。">
+<meta property="og:url" content="https://schwarzahl.github.io/yomei/">
+<meta property="og:image" content="https://schwarzahl.github.io/yomei/ogp.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="余命十二日の錬金術師。第3日、残り寿命8日。魔導書に寿命売りなど6つの魔法を並べると、翌朝までに金貨が690G増え、寿命は2日減る。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="余命十二日の錬金術師">
+<meta name="twitter:description" content="余命12日、所持金120G。魔法を並べ、寿命や魔力、星砂をやりくりして、10万Gの王城を買おう。何度でも試算とやり直しができる、PC向けの無料ブラウザゲーム。">
+<meta name="twitter:image" content="https://schwarzahl.github.io/yomei/ogp.png">
+<meta name="twitter:image:alt" content="余命十二日の錬金術師。第3日、残り寿命8日。魔導書に寿命売りなど6つの魔法を並べると、翌朝までに金貨が690G増え、寿命は2日減る。">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#0c1422;--line:#36435a;--panel:#151f32;--text:#f3f4f5;--muted:#b7c0d5;--gold:#fcd58f;--mint:#70edcc;--red:#ff9e9c;--gap:clamp(12px,1vw,19px);--serif:"Yu Mincho","Noto Serif CJK JP","Hiragino Mincho ProN",serif}
+body{font:16px/1.55 "Yu Gothic UI","Noto Sans CJK JP",sans-serif;min-width:1100px;margin:0;background:radial-gradient(ellipse at 30% 0%,#202b3f 0,transparent 67%),#090f1c;color:var(--text);font-variant-numeric:tabular-nums}
+button,input,select{color:inherit;font:inherit;font-size:.9rem;min-width:0;border:1px solid #465470;border-radius:6px;background:#24314a;padding:.42em .78em}
+button{display:inline-flex;gap:.42em;align-items:center;justify-content:center;cursor:pointer;font-weight:600;line-height:1.4;white-space:nowrap;transition:background-color .12s,border-color .12s}
+button:disabled{opacity:.42;cursor:default}
+button:hover:not(:disabled),select:hover{background-color:#36486a;border-color:#849bbe}
+button:active:not(:disabled){translate:0 1px}
+button.ghost,.naked{background:none;border-color:transparent;color:#cdd9f1}
+button.primary{background:linear-gradient(#ffdf99,#e8af5c);color:#24152a;border:1px solid #ffdb87;box-shadow:inset 0 0 0 2px #b2733644,0 2px 9px #03091958}
+button.primary:hover:not(:disabled){filter:brightness(1.13)}
+button.buy{background:#463523;color:#ffdb91;border-color:#876438}
+button.buy:not(:disabled):hover{background:#63441d}
+button.teal{background:#164143;border-color:#367974;color:#87f2d4}
+button.teal:hover:not(:disabled){background:#175451}
+:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+strong,b{font-weight:700}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.victory,.dayflag,.stat strong{font-family:var(--serif);color:var(--gold)}
+h1{font-size:clamp(21px,1.58vw,30px);letter-spacing:.035em}h1 span{color:#fff0d9}
+h2{font-size:1.26rem;display:flex;align-items:center;gap:.44em}
+h3{font-size:1.04rem}
+small,.dim,.muted{font-size:.875rem;color:var(--muted)}
+img,canvas{image-rendering:pixelated}svg,img,button{flex-shrink:0}
+hr{border:0;border-bottom:1px solid var(--line);margin:1.25em 0}
+#game{width:min(96%,1670px);margin:auto;display:flex;flex-direction:column;height:100dvh;min-height:700px;padding-bottom:var(--gap)}
+.line,header,nav,.brand,.stat,.dayflag,.rTop,.rFoot,.face,.strip,.wallet{display:flex;align-items:center;gap:.68em}
+header{flex:none;height:clamp(65px,8vh,88px);margin-bottom:var(--gap);border-bottom:1px solid #4c5161;gap:.76em}
+header .ghost{padding:.55em .38em}
+.brand{color:var(--gold);gap:.74em;white-space:nowrap}
+.goal{position:relative;color:var(--gold);border:1px solid #6e5a43;border-radius:6px;background:#292333;overflow:hidden;padding:.52em 1em}
+.goal i{position:absolute;bottom:0;left:0;background:var(--gold);height:2px}
+.right{margin-left:auto}.center{justify-content:center}.end{justify-content:end}.wrap{flex-wrap:wrap}.gapTop{margin-top:1.2em}
+.history{gap:.1em;border-inline:1px solid var(--line);padding-inline:.55em}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(390px,32%,545px);min-height:0;gap:var(--gap);flex:1}
+#desk,aside,dialog{display:flex;flex-direction:column;min-height:0;border:1px solid #414c63;overflow:hidden;background:linear-gradient(140deg,#19263a,#121b2e 82%);border-radius:12px;box-shadow:0 8px 22px #03071438}
+#desk>*{flex-shrink:0}
+.dayflag{margin-left:var(--gap);white-space:nowrap;background:#0e1426e8;border:1px solid #be9963;border-radius:5px;padding:.2em .55em;gap:.3em;font-size:1rem;box-shadow:0 2px 9px #09091abb;letter-spacing:0}
+.dayflag b{font-size:1.3rem}
+.wallet{display:grid;grid-template-columns:auto 1.32fr 1fr 1.1fr 1.1fr 1fr;border-bottom:1px solid #4a4d61;padding:.55em 0;background:linear-gradient(#222d40,#172134)}
+.stat{justify-content:center;line-height:1.35;gap:.56em;color:var(--muted);font-size:.875rem}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat strong{display:block;font-weight:700;font-size:clamp(19px,1.4vw,25px);line-height:1.38}
+.stat small{font-family:system-ui,sans-serif;font-weight:500;font-size:.88rem}
+.titleline,.ledtop,.actions{padding:0 var(--gap)}
+.titleline{height:clamp(46px,5.8vh,68px)}
+.memory{color:#a5e8e1;font-size:.95rem}
+.titleline button,.ledtop button{padding:.38em .44em}
+.strip,.rack,.ledger,.inner{overflow:auto;scrollbar-width:thin;scrollbar-color:#50627c transparent}
+.strip{padding:0 var(--gap) 5px;gap:.58em;min-height:clamp(106px,12.7vh,132px);align-items:stretch}
+.gold{--c:#faca7e;--t:#48352a}.green{--c:#70e9c3;--t:#14433f}.red{--c:#ff94aa;--t:#4a293e}.purple{--c:#d2acff;--t:#382c59}.blue{--c:#8bd2ff;--t:#193954}
+.rune{width:clamp(107px,8vw,143px);flex:none;display:flex;flex-direction:column;position:relative;border-radius:8px;border:1px solid color-mix(in srgb,var(--c) 55%,#152031);background:linear-gradient(150deg,var(--t),#101a2b 94%);cursor:grab;color:var(--c);box-shadow:inset 0 0 0 3px #090d1c4d}
+.rune:after{content:'';position:absolute;right:-7px;top:46%;height:6px;width:6px;transform:rotate(45deg);border-right:1px solid #aca793;border-top:1px solid #aca793}
+.rune:last-child:after{display:none}
+.rune button{border:none;background:none;padding:0;color:inherit;line-height:1.14}
+.rTop,.rFoot{justify-content:space-between;gap:0}
+.rTop small,.rFoot small{font:500 12px/1.2 system-ui;color:inherit}
+.rTop{height:22px;padding-left:8px}.rTop button{font-size:19px;color:#ced1d9;width:25px;height:23px}
+.rFoot button{width:25px;height:23px}
+.rune .face{margin:-5px 0 0;align-self:center;flex:1;flex-direction:column;gap:1px;cursor:grab;font-size:.88rem;letter-spacing:-.02em;white-space:normal}
+.rune button.face:hover{background:transparent}
+.rune .face img{width:clamp(30px,4vh,48px);height:auto;filter:drop-shadow(0 2px 4px #070818)}
+.rune:hover,.rune.over,.rune.playing{border-color:#ffde85;box-shadow:inset 0 0 0 2px #ffdc8077,0 0 8px #ffdf8255}
+.rune.trial{border-style:dashed;border-color:#e0afff}
+.trial .rFoot small,.purple{color:#d4afff}
+.empty{display:flex;align-items:center;justify-content:center;color:#b3c4d6;width:100%;min-height:80px}
+.ledtop{height:clamp(37px,4.6vh,54px);gap:1em}
+.ledtop small{font-size:.86rem}
+.ledtop button{color:#9ee8e1}
+#desk .ledger{background:#0c1525;flex:1 1 auto;min-height:0;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.32;text-align:right;table-layout:fixed}
+th,td{padding:.23em var(--gap) .23em 0;text-overflow:ellipsis;white-space:nowrap}
+th:first-child,td:first-child{width:29%;padding-left:var(--gap);text-align:left}
+th{background:#1d2a41;position:sticky;top:0;font-size:.89rem;z-index:1;font-weight:500;padding-block:.5em}
+th small{font-size:.76rem}
+tr+tr{border-top:1px solid #23304a}
+.name{background:transparent;border:0;padding:0;font-weight:500}
+.name i{font-size:9px;color:var(--gold)}
+.name em{font-style:normal;color:#ff9b9b}
+tr.playing,tr[data-row]:hover{background:#2c3d56;cursor:pointer}
+td.muted{font-size:inherit;color:#9dacc3}
+.up{color:#78e5c1}.down,.warning,.fail .name,.reason,.warn{color:#ff9e9c}
+.fail{background:#3b1e2d66}.reason{text-align:left;padding-left:2em}
+.night{background:#15243a}
+.total{color:var(--gold);font-weight:bold;border-block:1px solid #3f4e66;background:#192a40}
+.total td{padding-block:.58em}
+.actions{height:clamp(62px,7.2vh,80px)}
+.actions button{padding:.58em 1em}
+.actions .primary{font-size:1.04rem;padding:.6em 1.8em}
+nav{gap:0;background:#101829}
+nav button{flex:1;border:none;border-bottom:2px solid var(--line);border-radius:0;background:none;color:#b9c5de;font-size:1rem;padding:.96em .3em}
+nav button.active{background:linear-gradient(transparent,#68513b55);border-color:var(--gold);color:var(--gold)}
+.filter{padding:.8em var(--gap);font-size:.9rem;color:#bac6df}
+select{font-size:.88rem;padding:.37em .5em}
+.rack{flex:1;padding:0 var(--gap)}
+.stock{padding:.77em .86em;margin-bottom:.62em;border-radius:8px;border:1px solid #35455f;background:#111c30;box-shadow:0 2px 4px #09102042}
+.stock.inuse{background:#1a2b3d;border-color:#4b6574}
+.stock .naked{padding:0;color:#f4f4ef;font-size:1rem;cursor:pointer;border:none}
+.stock .naked:hover:not(:disabled){background:none;color:var(--gold)}
+.badge{background:var(--t);color:var(--c);font-size:.78rem;line-height:1.4;padding:.13em .56em;border-radius:4px;border:1px solid color-mix(in srgb,var(--c) 26%,#0e182a)}
+.desc{font-size:.94rem;margin:.28em 0 .6em;color:#dde3f0}
+.tail{align-items:center;gap:.2em}
+.tail .line{gap:.33em}.tail small{font-size:.82rem}
+.tail button{font-size:.85rem;padding:.32em .63em}
+.stock.inuse .right:not(.line){color:#8be0c8}
+button.used{background:#273348;color:#cad7e9}
+.footnote{font-size:.84rem;padding:.8em var(--gap);color:#b2c0d8;border-top:1px solid var(--line)}
+.buildings{padding-top:var(--gap)}
+.buildings p{margin:.65em 0 1.05em}
+.victory{text-align:center;overflow:auto;padding:1.5em;flex:1!important;min-height:0;display:flex;flex-direction:column;align-items:center}
+.victory>*{flex-shrink:0}
+.victory>svg{margin-top:auto;margin-bottom:.4rem}
+.victory>.line{margin-bottom:auto}
+@media(max-height:850px){#desk .victory{padding:.65rem 1rem}#desk .victory>svg{width:36px;height:36px}#desk .victory h2{font-size:1.5rem}#desk .victory p{margin:.52em 0;line-height:1.65;font-size:.98rem}}
+.victory h2{font-size:1.9em;justify-content:center}
+.victory p{font-size:1.05rem;line-height:2;margin:.66em 0;color:#fff0d9}
+dialog:not([open]){display:none}
+dialog{max-height:90dvh;max-width:94vw;width:600px;color:var(--text);padding:0;border-color:#846d53;box-shadow:0 22px 90px #030612aa}
+dialog::backdrop{background:#030714b8}
+.cap{padding:.72em 1.3em;border-bottom:1px solid var(--line)}.cap button{font-size:1.3em;padding:.03em .42em}
+.inner{padding:1.25em 1.4em}
+.inner p{margin:.5em 0 1em;line-height:1.75}
+.inner h3{font-size:1.12rem}
+.record{padding:.67em 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.record small{display:block}
+.delta{background:#0e1728;border-radius:7px;padding:.6em 1em;margin:1em 0}
+.delta .line{padding:.3em 0}.delta b{min-width:6em;text-align:right}
+#days{width:6.5em}
+#slotname{width:100%}
+#toast{position:fixed;z-index:8;left:50%;bottom:10%;transform:translateX(-50%);border:1px solid #be9763;border-radius:7px;background:#192032f5;color:#ffe3ac;box-shadow:0 6px 28px #06091c88;padding:.72em 1.45em;pointer-events:none}
+@media(max-height:840px),(max-width:1260px){
+:root{--gap:10px}
+#game{width:97%}
+header{height:55px;gap:.35em}
+.brand{gap:.36em}.brand svg{height:41px}
+.guide{font-size:.8rem}
+.wallet{padding:.38em 0}
+.stat{gap:.3em}
+.strip{min-height:100px;gap:8px}
+.rune{width:104px}.rTop,.rFoot{height:19px}
+.rune .face img{width:29px}
+.titleline{height:42px}
+th,td{padding-block:.13em}
+th{padding-block:.32em}
+.total td{padding-block:.37em}
+.actions{height:55px}
+.actions button{padding:.45em .85em}
+.actions .primary{padding:.45em 1.2em}
+.ledtop{height:34px}
+.stock{padding:.52em .65em;margin-bottom:.5em}
+.desc{margin:.1em 0 .35em}
+.filter,.footnote{padding:.52em var(--gap)}
+nav button{padding:.8em .28em}
+}
+@media(max-width:1200px){.guide{display:none}header{gap:.18em}.history{padding-inline:.15em}.ledtop small{font-size:.8rem}}
+@media(min-height:1000px){td{padding-block:.4em}}
+
+.ledger{scroll-padding:40px 0}
+.ledger .night{position:sticky;bottom:0;box-shadow:0 -1px #354967}
+@media(max-height:825px){.ledger:has([data-row="6"]) td{padding-block:.04em}.ledger:has([data-row="6"]) .name svg{height:20px}}
+
+.awardsLink svg{color:var(--gold)}
+#prize[hidden],#mobileSave{display:none}
+#prize{position:fixed;left:max(12vw,160px);top:clamp(86px,12vh,132px);z-index:10;display:flex;gap:14px;justify-content:flex-start;min-width:265px;padding:14px 16px;background:linear-gradient(120deg,#392e30,#171b32);border:1px solid #dbb977;box-shadow:0 8px 24px #06061699;text-align:left;animation:enter .22s ease-out}
+#prize small,#prize b{display:block}
+#prize small{color:#ffdb92;letter-spacing:.08em;margin-bottom:4px}
+#prize>svg{margin-left:auto}
+@keyframes enter{from{opacity:.2;transform:translateY(10px)}}
+dialog.honors{width:990px}
+.honors .inner{padding-top:0}
+.ribbon{position:sticky;top:0;background:#172236;padding:14px 0;border-bottom:1px solid var(--line)}
+.prizeGrid{display:grid;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0 20px}
+.prizeCard{background:#101a2c;border:1px solid #35445e;padding:.75em;display:grid;grid-template-columns:46px 1fr;gap:.8em;border-radius:8px;align-items:center}
+.prizeCard.earned{background:linear-gradient(125deg,#31313b,#182338);border-color:#91744f}
+.prizeCard b{font:700 1.05rem var(--serif)}
+.prizeCard small{color:#b6c4da;font-size:.8rem}
+.prizeCard.earned b,.prizeCard.earned .right{color:var(--gold)}
+.prizeCard p{font-size:.91rem;margin:.26em 0;line-height:1.5}
+.medallion{display:grid;place-items:center;color:#90a6c1;background:#152138;border:1px solid #425677;box-shadow:0 0 0 3px #0c1522 inset;border-radius:50%;height:46px;width:46px}
+.medallion.lit{color:var(--gold);background:#44332f;border-color:#e8ba6c}
+dialog.saves{width:676px}
+.archive{padding:1em;border-radius:8px;background:#0f1a2b;border:1px solid #495974;margin-bottom:1em}
+.archive p,.inner p.note{font-size:.9rem;color:var(--muted);line-height:1.55}
+.archive h3 span{font:500 .8rem monospace;color:#b1cce3}
+.snapshot{padding-block:.54em}
+.snapshot>.line{flex-shrink:0;gap:.44em}
+#savename{width:16em;max-width:100%}
+@media(max-width:1200px){header .ghost{padding-inline:.2em}.brand h1{font-size:18px}}
+@media(max-width:850px){
+ #mobileSave{display:flex;position:fixed;bottom:12px;left:12px;z-index:4;box-shadow:0 2px 8px #050911}
+ .prizeGrid{grid-template-columns:1fr}
+ dialog{max-height:92dvh;margin:auto;max-width:94vw}
+ .saves .inner,.honors .inner{padding:.8em}
+ .snapshot{flex-wrap:wrap;gap:.35em}
+ .snapshot>div:nth-child(2){width:calc(100% - 2em)}
+ .archive .line button{width:100%;padding:.65em}
+ #savename{font-size:16px}
+ .cap{padding:.75em}
+ #toast{max-width:90vw;width:max-content}
+}
+@media(max-width:850px){body{min-width:0}#stage{overflow:auto;max-height:100dvh}#game{width:1100px}}
+@media(max-width:850px){#prize{left:12px;top:12px}}
+</style>
+</head>
+<body><div id="stage"><div id="game"><header></header><main><section id="desk"></section><aside></aside></main></div></div>
+<button id="mobileSave" data-act="mobileSave">保存・読込</button>
+<button id="prize" data-act="awards" hidden aria-live="polite"></button><dialog></dialog><input id="file" hidden type="file" accept=".json,application/json"><div role="status" id="toast" hidden></div>
+<script>
+"use strict";
+const TARGET=100000, MAX=999999999;
+const FIELDS=['g','l','m','h','s'], LABEL={g:'金貨',l:'寿命',m:'魔力',h:'炉熱',s:'星砂',p:'記憶'};
+const book={},list=[];
+function add(id,name,group,price,stars,mem,cost,desc,exec){
+ const a={id,name,group,price,stars,mem,cost,desc,exec};book[id]=a;list.push(a)
+}
+const gold='錬金', well='変換', time='時術', mod='刻印', seal='契印';
+const gain=(k,v)=>()=>({[k]:v});
+
+add('egg','黄銅の卵',gold,0,0,1,{m:4,h:3},'金貨を90G得る。',gain('g',90))
+add('sell','寿命売り',gold,0,0,1,{l:1},'金貨を240G得る。',gain('g',240))
+add('spark','焚き付け',well,0,0,1,{h:6},'魔力を7回復。',gain('m',7))
+add('distill','星の蒸留',well,0,0,1,{m:3,h:-5},'星砂を1粒得る。',gain('s',1))
+add('trade','砂金商',gold,0,0,1,{s:1},'金貨を180G得る。',gain('g',180))
+add('cool','井戸水',well,0,0,1,{},'炉熱を8下げる。0で止まる。',gain('h',-8))
+add('cast','残り火の鋳貨',gold,150,0,1,{m:3,h:2},'支払い後の炉熱 × 22Gを得る。',s=>({g:s.h*22}))
+add('dew','月光の雫',well,180,0,1,{g:60},'魔力を10回復。炉熱を4下げる。',()=>({m:10,h:-4}))
+add('bell','夕鐘',gold,230,0,1,{m:2},'今日これより前に成功した実行魔法1回につき80Gを得る。',(s,c)=>({g:c.casts*80}))
+add('loan','質入れ',time,260,0,0,{},'朝の取引。所持魔法1つを封じ、購入時の金貨を回収。返済まで使用不可。星砂は返らない。')
+add('echo','二重写し',mod,300,0,1,{m:3,h:2},'次の実行魔法をもう1回唱える。代償は毎回支払う。')
+add('melt','星硝子',well,320,0,1,{m:6,h:8},'星砂を3粒得る。',gain('s',3))
+add('bleed','赤い聖杯',well,360,0,1,{l:1},'魔力を満タンにし、星砂を2粒得る。',(s,c)=>({m:c.cap.m-s.m,s:2}))
+add('frost','凍る天秤',well,390,1,1,{h:-8},'魔力を9回復。',gain('m',9))
+add('forge','金糸の機織り',gold,420,1,1,{s:2,m:4,h:4},'金貨を850G得る。',gain('g',850))
+add('shift','肩代わり',mod,460,1,1,{},'次の実行魔法の消費魔力をすべて炉熱の上昇に変える。1魔力につき炉熱＋1。')
+add('sweat','炉の汗',seal,500,1,1,{},'代償で炉熱が5以上上昇するたび、星砂＋1。')
+add('snow','雪解け',seal,540,0,1,{},'魔法で炉熱が下がるたび、その低下量 × 20Gを得る。')
+add('night','夜勤',time,590,1,1,{m:2},'今日最後に成功した実行魔法を、翌朝の先頭で一度唱える。元の代償を支払う。')
+add('mill','星の風車',well,660,1,1,{s:1},'炉熱を6下げ、魔力を15回復。',()=>({h:-6,m:15}))
+add('ash','灰の指輪',seal,720,1,1,{},'魔法で魔力を5以上消費するたび、炉熱を5下げる。')
+add('glory','血の配当',seal,800,1,1,{},'魔法で寿命を支払うたび、1日分につき300Gと星砂1粒を得る。')
+add('white','白金の鏡',gold,900,1,2,{m:6,h:4},'直前に成功した実行魔法が生んだ金貨と同額を得る。契印の収入は対象外。',(s,c)=>({g:c.lastGold}))
+add('rush','速成',mod,960,2,1,{l:1},'次の実行魔法で得る金貨・魔力・星砂を3倍にする。')
+add('bag','袋小路の財宝',gold,1100,2,2,{m:7,h:7},'支払い後に残る星砂1粒につき72Gを得る。星砂は消費しない。',s=>({g:s.s*72}))
+add('wash','精錬水',mod,1250,1,1,{g:150},'次の実行魔法の炉熱上昇を取り除く。熱を消費する代償には無効。')
+add('grain','星屑拾い',seal,1350,2,1,{},'実行魔法が星砂を消費するたび、魔力＋6、金貨＋180G。')
+add('dusk','暮色の環',time,1500,3,1,{m:4},'今日の実行魔法で消費した魔力4につき星砂を1粒得る（今回分を含む）。',(s,c)=>({s:Math.floor(c.mSpent/4)}))
+add('spring','命の水',time,1650,3,2,{g:800,s:4},'寿命を2日延ばす。',gain('l',2))
+add('oath','背水の誓い',seal,1800,2,1,{},'支払い直後の寿命が3日以下なら、実行魔法で得る金貨を2倍にする。')
+add('sun','太陽の欠片',gold,2100,2,2,{m:10,h:10},'支払い後の炉熱 × 残り魔力 × 5Gを得る。',s=>({g:s.h*s.m*5}))
+add('relay','連星',mod,2350,3,2,{s:2},'次の実行魔法をさらに2回唱える。代償は毎回支払う。')
+add('twin','双子の炉',seal,2400,3,1,{},'同じ実行魔法が続けて成功するたび、金貨＋500G、魔力＋3。')
+add('invert','転嫁',mod,2600,2,1,{m:3},'次の実行魔法の寿命の代償を、1日につき星砂2粒の消費に変える。')
+add('steam','水銀の雨',well,2900,2,2,{g:420},'炉熱をすべて下げる。下げた量の1/3の星砂を得る。',s=>({h:-s.h,s:Math.floor(s.h/3)}))
+add('dust','天球の租税',gold,3200,4,2,{s:5,m:6},'今日の炉熱の低下量の合計 × 150Gを得る。',(s,c)=>({g:c.chill*150}))
+add('cut','空白の頁',mod,3600,3,2,{s:3},'次の実行魔法の初回だけ、金貨・魔力・星砂の代償を0にする。')
+add('comet','彗星の尾',seal,3900,3,1,{},'今日の実行魔法の成功が3の倍数になるたび、炉熱−6、星砂＋2。')
+add('lotus','煉獄の蓮',gold,4300,3,2,{l:2,h:12},'今日ここまでに魔法で支払った寿命（今回分も含む）× 950Gを得る。',(s,c)=>({g:c.lifeSpent*950}))
+add('tax','王立金庫',gold,4900,5,2,{m:12,s:3},'支払い後の所持金の15%を得る。',s=>({g:Math.floor(s.g*15/100)}))
+add('prism','万華鏡',mod,5400,5,2,{m:9,h:6},'次の実行魔法で得る金貨・魔力・星砂を、今日ここまでに成功した異なる実行魔法の種類数＋1倍にする。')
+add('clock','凍てつく夜',time,6000,6,2,{m:16},'今夜の自然経過を止める。寿命の減少も魔力回復・放熱も起きない。')
+add('gate','星門',well,6800,5,2,{l:1,m:8},'星砂を現在量の半分だけ増やす。',s=>({s:Math.floor(s.s/2)}))
+add('swear','魂の複利',seal,8200,7,2,{},'実行魔法で星砂を5粒以上得るたび、寿命＋1日。')
+add('nova','天の大鋳造',gold,9800,8,3,{m:18,h:14,s:6},'今日、今回より前に成功した実行魔法の種類数の2乗 × 450Gを得る。',(s,c)=>({g:c.unique.size**2*450}))
+const WORK={
+ p:{name:'魔導書',title:'記憶上限',vals:[6,8,10,13,16,20],prices:[[420,0],[1100,2],[2600,3],[5400,5],[11200,10]]},
+ m:{name:'月の井戸',title:'魔力上限',vals:[16,22,30,42,60],prices:[[520,1],[1400,2],[3400,4],[8100,6]]},
+ h:{name:'錬金炉',title:'炉熱上限',vals:[14,20,28,40,58],prices:[[520,1],[1400,2],[3400,4],[8100,6]]}
+}
+const start=()=>({day:1,g:120,l:12,m:12,h:0,s:0,lv:{p:0,m:0,h:0},owned:list.filter(a=>!a.price).map(a=>a.id),plan:['spark','egg','distill','trade'],night:null,pledge:null,won:false})
+const caps=d=>Object.fromEntries(Object.entries(WORK).map(([k,w])=>[k,w.vals[d.lv[k]]]))
+const mana=d=>7+2*d.lv.m, cold=d=>5+2*d.lv.h
+const mem=a=>a.reduce((t,id)=>t+book[id].mem,0)
+const snapshot=d=>Object.fromEntries(FIELDS.map(k=>[k,d[k]]))
+const clone=v=>JSON.parse(JSON.stringify(v))
+const canBuy=(d,a)=>!d.owned.includes(a.id)&&d.g>=a.price&&d.s>=a.stars&&!d.won
+function buy(d,id){
+ let a=book[id];if(!a||!canBuy(d,a))return null
+ return {...d,owned:[...d.owned,id],g:d.g-a.price,s:d.s-a.stars}
+}
+function upgrade(d,k){
+ const p=WORK[k]?.prices[d.lv[k]]
+ if(!p||d.g<p[0]||d.s<p[1]||d.won)return null
+ return {...d,g:d.g-p[0],s:d.s-p[1],lv:{...d.lv,[k]:d.lv[k]+1}}
+}
+function pawn(d,id){
+ if(d.won||!d.owned.includes('loan'))return null
+ if(d.pledge){
+  let n=book[d.pledge].price
+  return d.g<n?null:{...d,g:d.g-n,pledge:null}
+ }
+ if(!d.owned.includes(id)||!book[id].price||id==='loan'||d.plan.includes(id)||d.night===id)return null
+ return {...d,g:d.g+book[id].price,pledge:id}
+}
+const execId=id=>book[id]?.exec!=null
+const legalPlan=(a,d,trial=false)=>Array.isArray(a)&&a.length<=list.length&&new Set(a).size===a.length&&a.every(id=>typeof id==='string'&&Object.hasOwn(book,id)&&id!=='loan'&&id!==d.pledge&&(trial||d.owned.includes(id)))&&mem(a)<=caps(d).p
+const fmt=n=>n.toLocaleString('ja-JP')
+function diff(a,b){return Object.fromEntries(FIELDS.map(k=>[k,b[k]-a[k]]))}
+function day(d,record=true){
+ const s={...d,night:null},cap=caps(d),log=[],effects=new Set(d.plan.filter(i=>book[i].group===seal))
+ const c={casts:0,lastGold:0,last:null,mSpent:0,chill:0,lifeSpent:0,unique:new Set(),cap}
+ let stop=false,night=false,problems=0,pending=[],waste=0
+ function change(k,n){
+  const old=s[k]
+  s[k]=Math.min(cap[k]??MAX,Math.max(0,s[k]+n))
+  if(k==='h'&&n<0)c.chill+=old-s.h
+  return s[k]-old
+ }
+ function tick(id,idx,pre=false){
+  const a=book[id],sig=a.group===mod,flags=a.exec?pending:[]
+  if(a.exec)pending=[]
+  const casts=1+(flags.includes('echo')?1:0)+(flags.includes('relay')?2:0)
+  const mult=(flags.includes('rush')?3:1)*(flags.includes('prism')?c.unique.size+1:1)
+  for(let z=0;z<casts;z++){
+   const before=record?snapshot(s):null,chillBefore=c.chill
+   let cost={...a.cost},detail=[],bad='',power=mult
+   for(let f of flags){
+    if(f==='wash'&&cost.h>0)cost.h=0
+    if(f==='shift'&&cost.m){cost.h=(cost.h||0)+cost.m;cost.m=0}
+    if(f==='invert'&&cost.l){cost.s=(cost.s||0)+cost.l*2;cost.l=0}
+    if(f==='cut'&&!z)cost.g=cost.m=cost.s=0
+   }
+   for(let [k,n] of Object.entries(cost)){
+    if(k==='h'&&s.h+n>cap.h){bad='炉熱上限を'+(s.h+n-cap.h)+'超過';break}
+    if(k==='h'&&s.h+n<0){bad='炉熱が'+(-n-s.h)+'不足';break}
+    if(k!=='h'&&s[k]-n<(k==='l'?1:0)){bad=LABEL[k]+'が'+fmt(n-s[k]+(k==='l'?1:0))+'不足'+(k==='l'?'（残り1日が必要）':'');break}
+   }
+   if(bad){problems++}
+   else{
+    for(let [k,n] of Object.entries(cost))change(k,k==='h'?n:-n)
+    c.lifeSpent+=cost.l||0
+    if(sig)pending.push(id)
+    if(id==='night')night=true
+    if(id==='clock')stop=true
+    let prev=c.last,gains={}
+    if(a.exec){
+     c.mSpent+=cost.m||0
+     let out=a.exec(s,c)
+     if(effects.has('oath')&&s.l<=3&&out.g){out.g*=2;detail.push('背水の誓い')}
+     for(let [k,n] of Object.entries(out)){
+      let want=['g','m','s'].includes(k)?n*power:n
+      gains[k]=change(k,want)
+      if(k==='m'&&want>gains[k]){waste+=want-gains[k];detail.push('魔力あふれ '+(want-gains[k]))}
+     }
+     c.casts++;c.unique.add(id);c.last=id;c.lastGold=gains.g||0
+    }
+    function effect(key,arr){
+     if(!effects.has(key))return
+     let v=[]
+     for(let [k,n] of Object.entries(arr)){let got=change(k,n);if(got)v.push(LABEL[k]+(got>0?'+':'')+got)}
+     if(v.length)detail.push(book[key].name+' '+v.join(' '))
+    }
+    if(cost.h>=5)effect('sweat',{s:1})
+    if(cost.m>=5)effect('ash',{h:-5})
+    if(cost.l)effect('glory',{g:300*cost.l,s:cost.l})
+    if(a.exec){
+     if(cost.s)effect('grain',{m:6,g:180})
+     if(prev===id)effect('twin',{g:500,m:3})
+     if(c.casts%3===0)effect('comet',{h:-6,s:2})
+     if(gains.s>=5)effect('swear',{l:1})
+    }
+   }
+   if(!bad&&effects.has('snow')&&c.chill>chillBefore){const n=(c.chill-chillBefore)*20;change('g',n);detail.push('雪解け 金貨+'+n)}
+   if(record)log.push({id,idx,pre,before,after:snapshot(s),cost,detail,bad,z,casts,flags,power})
+  }
+ }
+ if(d.night)tick(d.night,-1,true)
+ d.plan.forEach((id,i)=>{if(!effects.has(id))tick(id,i)})
+ if(night)s.night=c.last
+ const before=snapshot(s)
+ if(!stop){change('l',-1);change('h',-cold(d));change('m',mana(d))}
+ s.day++
+ const fatal=s.l<=0
+ if(record)log.push({id:'end',idx:-2,before,after:snapshot(s),detail:[],bad:fatal?'寿命が尽きます':'',stop})
+ return {s,log,problems,pending,fatal,waste,stop}
+}
+function run(d,n=10000){
+ let s=d,done=0,reason='',skips=0
+ const seen=new Set()
+ while(done<n&&s.g<TARGET){
+  const k=[s.g,s.l,s.m,s.h,s.s,s.night].join(',')
+  if(seen.has(k)){reason='同じ朝の状態に戻ります';break}
+  seen.add(k)
+  const r=day(s,false)
+  if(r.fatal){reason='次の朝に寿命が尽きます';break}
+  s=r.s;done++;skips+=r.problems
+ }
+ return {s,done,reason,skips,can:s.g>=TARGET}
+}
+if(typeof module!=='undefined')module.exports={start,day,run,book,list,buy,upgrade,pawn,legalPlan,mem,caps,TARGET,WORK}
+
+
+</script>
+<script>
+'use strict'
+const hues={g:'#ffce68',l:'#ff8295',m:'#75d8ff',h:'#ff9867',s:'#c7a1ff',p:'#73e9c5'}
+const paths={
+ award:'M8 2H16V6L12 9L8 6ZM5 10L12 6L19 10V17L12 22L5 17Z M12 11V17M9 14H15',
+ book:'M12 5Q7 2 2 4V20Q7 18 12 21Q17 18 22 20V4Q17 2 12 5V21',
+ shop:'M3 10V21H21V10 M1 10L4 3H20L23 10Q18 14 16 10Q12 14 8 10Q5 14 1 10Z M9 21V15H15V21',
+ work:'M4 19L14 9M12 4L15 1L23 9L20 12Z M14 13L6 21Q2 23 3 19M3 6L6 7L7 10L8 7L11 6L8 5L7 2L6 5Z',
+ back:'M9 4L3 10L9 16 M3 10H14A7 7 0 0 1 21 17V20',
+ redo:'M15 4L21 10L15 16 M21 10H10A7 7 0 0 0 3 17V20',
+ save:'M4 3H17L21 7V21H3V3H4 M8 3V9H16V3 M7 21V13H17V21',
+ help:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12 M9 9A3 3 0 1 1 13 12Q12 12.4 12 14M12 17h.01',
+ plan:'M7 2H21V18H7Z M3 6V22H17 M10 7H18 M10 11H16',
+ play:'M6 4L20 12L6 20Z', fast:'M3 5L12 12L3 19Z M12 5L21 12L12 19Z',
+ crown:'M2 6L7 11L12 3L17 11L22 6L19 18H5Z M6 21H18 M12 11V14',
+ clock:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12 M12 6V12L16 14',
+ clear:'M3 6H21M9 6V3H15V6M5 6L7 21H17L19 6M10 10V17M14 10V17',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 1V4M12 20V23M1 12H4M20 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4',
+ left:'M15 5L8 12L15 19',right:'M9 5L16 12L9 19',
+ info:'M3 5H21M3 12H21M3 19H21M7 3V7M15 10V14M9 17V21',
+ plus:'M5 12H19M12 5V19'
+}
+function icon(name,n=18){return `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`}
+const crest=`<svg width="42" height="48" viewBox="0 0 48 56" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"><path d="M11 8H37M11 48H37 M14 11C14 24 23 22 23 28S14 34 14 45H34C34 34 25 34 25 28S34 24 34 11Z M11 12L3 21L7 35L11 39 M37 12L45 21L41 35L37 39 M17 6L24 1L31 6 M17 50L24 55L31 50"/><path d="M18 17H30L24 24Z M18 42L24 36L30 42Z" fill="currentColor"/><path d="M24 30V34 M5 28H12M36 28H43"/></svg>`
+const figures={
+ g:['....aaaa....','..aaddddaa..','.adccccccda.','adccbbbbccda','acbbdccdbbca','acbbcbbbbbca','acbbbccbbbca','acbbbbcbbbca','abbbdccdbbba','.abbbbbbbba.','..aabbbbaa..','....aaaa....'],
+ l:['.aaa....aaa.','acddaa.aacca','acddbbaabcca','acccccccccca','abccccccccca','abccccccccba','.abccccccba.','..abccccba..','...abccba...','....abba....','.....aa.....','............'],
+ m:['.....aa.....','.....aca....','....acca....','...acdcba...','..acdcccca..','.acdcccccba.','.acdcccccba.','.acccccccba.','.abcccccbba.','..abbccbba..','...aabbaa...','.....aa.....'],
+ h:['......a.....','.....aca....','....acca....','....abcca.a.','.a.acccccaa.','.aabcccccba.','.acccddccba.','acccdddcccca','abccddddccba','.abcddddcba.','..aabccbaa..','....aaaa....'],
+ s:['.....aa.....','....adca....','....adca....','...adccba...','.aacccccbaa.','addccddcccba','accccddcbbba','.aabccccbaa.','...abccba...','....acba....','....abba....','.....aa.....'],
+ p:['.....aa.....','.aa.aaaa.aa.','acdaabbaddba','acccadcaccba','acccadcaccba','acccadcaccba','acccadcaccba','acccadcaccba','abbcadcacbba','aaababbabaaa','...aabba....','.....aa.....'],
+ flask:['....aaaa....','....addb....','....abba....','....adba....','...addbba...','..adcccdda..','..adcccaba..','.adcddcccba.','.adccccccba.','accccbbcccba','abbbbbbccbba','.aaaaaaaaaa.'],
+ stone:['....aaaa....','...acccca...','..adcddcba..','.adcccdbbba.','addcccdbbbba','acccdddbbbba','abccdddbbbba','.abccddbcba.','..abccbbba..','...abcbaa...','....aaba....','.....aa.....'],
+ hour:['.aaaaaaaaaa.','..adddddda..','..acccccba..','...abccba...','....abba....','.....aa.....','.....aa.....','....adba....','...aadcaa...','..aadccbaa..','..accccba...','.aaaaaaaaaa.'],
+ moon:['....aaaa....','..aacca.....','.accca......','accbba......','adcbba......','adccba......','adcccba...aa','abccccbaaaac','.abcccccccca','..abbccccba.','...aabbbaa..','.....aa.....'],
+ sprig:['.........aa.','.......accba','......accbba','......abbba.','.aaa.aaaa...','.adcaaca....','..accca.aaa.','...aacaadcca','....accccba.','...acaaaa...','..aca.......','..aa........'],
+ key:['......aaaa..','.....accdda.','....accaacca','....aca..aca','....accaacca','....accccca.','...adcaaaa..','..adca......','.adcca......','acaaaca.....','acba.a......','.aa.........'],
+ ring:['....aaaa....','...addcba...','....acca....','..aaaaaaba..','.acba..acba.','acba....acba','adba....acba','acba....acba','.acba..acba.','..acaaaaba..','...acccba...','....aaaa....']
+}
+const imgcache={}
+function art(id,n=30){
+ if(!imgcache[id]){
+ const a=book[id],j=a?list.indexOf(a):0
+ const type=a?[['g','stone','key','flask'],['flask','sprig','m','moon'],['hour','moon','key','l'],['s','ring','p','stone'],['ring','key','moon','sprig']][[gold,well,time,mod,seal].indexOf(a.group)][j%4]:id
+ const pigment=a?['#f2b85e','#ed8599','#7cedc4','#9fa6ff','#eb91ee','#85d6ff','#ffc376','#6de5db'][(j*3+1)%8]:hues[id]
+ let el=document.createElement('canvas');el.width=el.height=14;let g=el.getContext('2d')
+ figures[type].forEach((row,y)=>[...row].forEach((v,x)=>{if(v!=='.'){g.fillStyle={a:'#0a0b19',b:pigment,c:pigment,d:'#fff9d9'}[v];g.fillRect(x+1,y+1,1,1);if(v==='b'){g.fillStyle='#31133280';g.fillRect(x+1,y+1,1,1)}}}))
+ imgcache[id]=el.toDataURL()
+ }
+ return `<img draggable="false" alt="" width="${n}" height="${n}" src="${imgcache[id]}">`
+}
+
+</script>
+<script>
+'use strict'
+// Records are maxima. Time records use the best day reached separately.
+const honors=[
+ ['金貨','g',[
+  ['income',500,'小さな金脈','一日の金貨の純増を500G以上にする'],
+  ['income',5000,'黄金街道','一日の金貨の純増を5,000G以上にする'],
+  ['income',100000,'日給、王城一つ','一日の金貨の純増を10万G以上にする'],
+  ['income',1000000,'王家からの借金申込書','一日の金貨の純増を100万G以上にする'],
+  ['single',50000,'金色の一瞬','魔法の発動1回で金貨を5万G以上増やす']
+ ]],
+ ['錬金術','s',[
+  ['sand',10,'星降る工房','一日の星砂の純増を10粒以上にする'],
+  ['sand',100,'星の海','一日の星砂の純増を100粒以上にする'],
+  ['age',3,'長い週末','翌朝までに寿命を差し引き3日以上延ばす'],
+  ['age',10,'時の富豪','翌朝までに寿命を差し引き10日以上延ばす'],
+  ['heat',30,'冬を呼ぶ炉','魔法と契印で一日に合計30以上放熱する']
+ ]],
+ ['調和','m',[
+  ['steady',1,'明日も同じ朝','一日で金貨が増え、寿命・魔力・星砂が減らず、炉熱も増えない'],
+  ['grow',1,'満ちゆく工房','一日で金貨・寿命・星砂をすべて増やす'],
+  ['triple',1,'三つの奇跡','一日で金貨を1万G以上、星砂を10粒以上増やし、寿命も延ばす'],
+  ['distinct',9,'九つの音色','一日で9種類以上の実行魔法を成功させる'],
+  ['bare',10000,'旅の魔導書','記憶の使用量6以下で、一日の金貨を1万G以上増やす']
+ ]],
+ ['王城','crown',[
+  ['win',1,'城主の鍵','王城を購入する'],
+  ['speed',30,'ひと月の夢','第30日までに王城を購入する'],
+  ['speed',12,'約束の十二日間','第12日までに王城を購入する'],
+  ['dry',1,'水いらず','命の水を一度も発動させずに王城を購入する'],
+  ['light',1,'小さな鞄の大きな夢','初期の6種を含めて所持魔法12種以下で王城を購入する']
+ ]]
+]
+const medals=honors.flatMap(([group,pic,items])=>items.map(([key,limit,title,desc])=>({group,pic,key,limit,title,desc})))
+const recordKeys=new Set(medals.map(a=>a.key))
+function achieved(a,best){
+ return a.key==='speed'?!!best.speed&&best.speed<=a.limit:best[a.key]>=a.limit
+}
+function improve(best,values){
+ for(const [k,v] of Object.entries(values)){
+  if(v>0&&(!best[k]||(k==='speed'?v<best[k]:v>best[k])))best[k]=v
+ }
+}
+function crownRecord(best,d){
+ if(d.won)improve(best,{win:1,speed:d.day,dry:d.water===false||!d.owned.includes('spring')?1:0,light:d.owned.length<=12?1:0})
+}
+function trackDay(best,d,r){
+ const {g,l,s,h,m}=diff(d,r.s)
+ let heat=0,single=0
+ const distinct=new Set()
+ for(const f of r.log){
+  if(f.id==='end'||f.bad)continue
+  if(execId(f.id))distinct.add(f.id)
+  if(f.id==='spring')r.s.water=true
+  single=Math.max(single,f.after.g-f.before.g)
+  // Heat spent as cost, cooling effects and passive cooling all count.
+  heat+=Math.max(0,f.cost.h||0)+f.before.h-f.after.h
+ }
+ if(!d.owned.includes('spring')&&r.s.water===undefined)r.s.water=false
+ improve(best,{income:g,sand:s,age:l,single,heat,distinct:distinct.size,
+  steady:g>0&&l>=0&&s>=0&&m>=0&&h<=0?1:0,grow:g>0&&l>0&&s>0?1:0,
+  triple:g>=10000&&s>=10&&l>0?1:0,bare:mem(d.plan)<=6?g:0})
+}
+function replayDays(d,n,best){
+ for(let j=0;j<n;j++){
+  const r=day(d)
+  if(r.fatal)return null
+  trackDay(best,d,r)
+  d=r.s
+ }
+ return d
+}
+// Reconstruct only verified transitions retained by the original v1 save.
+function recover(x){
+ let left=30000
+ const chain=[...x.past.map(row=>row.d),x.d,...x.future.slice().reverse().map(row=>row.d)]
+ for(let i=0;i<chain.length;i++){
+  let d=chain[i],prev=chain[i-1]
+  if(!d.owned.includes('spring')||d.day===1)d.water=false
+  if(prev&&d.day===prev.day&&prev.water!==undefined)d.water=prev.water
+  if(prev&&d.day>prev.day&&d.day-prev.day<=Math.min(10000,left)&&!prev.won&&prev.plan.every(id=>prev.owned.includes(id))){
+   const n=d.day-prev.day,values={}
+   left-=n
+   const end=replayDays(prev,n,values)
+   if(end&&FIELDS.every(k=>end[k]===d[k])&&end.night===d.night){
+    if(end.water!==undefined)d.water=end.water
+    improve(x.best,values)
+   }
+  }
+  crownRecord(x.best,d)
+ }
+}
+function newMedals(prev,now){
+ return medals.filter(a=>!achieved(a,prev)&&achieved(a,now))
+}
+
+</script>
+<script>
+'use strict'
+const $=q=>document.querySelector(q)
+const KEY='jumyo.castle.v1'
+const saveCount=6
+const fresh=()=>({v:1,d:{...start(),water:false},past:[],future:[],slots:Array(8).fill(null),seen:false,best:{},saves:Array(saveCount).fill(null)})
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const int=(n,lo=0,hi=MAX)=>Number.isSafeInteger(n)&&n>=lo&&n<=hi
+const validId=i=>typeof i==='string'&&Object.hasOwn(book,i)
+function check(d){
+ if(!d||!int(d.day,1,Number.MAX_SAFE_INTEGER)||!FIELDS.every(k=>int(d[k],k==='l'?1:0))||
+   !d.lv||!Object.keys(WORK).every(k=>int(d.lv[k],0,WORK[k].vals.length-1))||d.m>caps(d).m||d.h>caps(d).h||
+   !Array.isArray(d.owned)||!d.owned.every(validId)||new Set(d.owned).size!==d.owned.length||start().owned.some(i=>!d.owned.includes(i))||
+   !legalPlan(d.plan,d,true)||!(d.night===null||d.owned.includes(d.night)&&execId(d.night))||
+   !(d.pledge===null||d.owned.includes('loan')&&d.owned.includes(d.pledge)&&book[d.pledge].price&&d.pledge!=='loan'&&d.pledge!==d.night)||
+   (d.water!==undefined&&typeof d.water!=='boolean')||typeof d.won!=='boolean')throw Error('記録の内容に問題があります')
+}
+function validate(x){
+ if(x?.v!==1||!Array.isArray(x.slots)||x.slots.length!==8||typeof x.seen!=='boolean')throw Error()
+ check(x.d)
+ for(let h of [x.past,x.future]){
+  if(!Array.isArray(h)||h.length>500)throw Error()
+  for(let row of h){if(typeof row?.name!=='string'||row.name.length>120)throw Error();check(row.d)}
+ }
+ for(let t of x.slots)if(t!==null){
+  if(typeof t?.name!=='string'||t.name.length>26||!Array.isArray(t.ids)||!t.ids.every(id=>validId(id)&&id!=='loan')||t.ids.length>20||new Set(t.ids).size!==t.ids.length)throw Error()
+ }
+ if(!Object.hasOwn(x,'saves')&&!Object.hasOwn(x,'best')){
+  x.best={};x.saves=Array(saveCount).fill(null);recover(x)
+ }else{
+  if(!x.best||typeof x.best!=='object'||Array.isArray(x.best)||!Array.isArray(x.saves)||x.saves.length!==saveCount)throw Error()
+  for(const [k,v] of Object.entries(x.best))if(!recordKeys.has(k)||!int(v,1,Number.MAX_SAFE_INTEGER))throw Error()
+  for(const item of x.saves)if(item!==null){
+   if(typeof item?.name!=='string'||item.name.length>26)throw Error()
+   check(item.d)
+  }
+  crownRecord(x.best,x.d)
+ }
+ return x
+}
+let blocked=false,saveError=false,game=fresh(),migrated=false
+try{let raw=localStorage.getItem(KEY);if(raw){
+ const parsed=JSON.parse(raw)
+ const old=!Object.hasOwn(parsed,'best')
+ game=validate(parsed);migrated=old
+}}catch{blocked=true}
+function persist(){
+ if(blocked)return false
+ try{localStorage.setItem(KEY,JSON.stringify(game));saveError=false;return true}catch{saveError=true;return false}
+}
+const D=()=>game.d
+const borrowed=d=>d.plan.filter(id=>!d.owned.includes(id))
+function commit(d,name){
+ if(!d||JSON.stringify(d)===JSON.stringify(D()))return false
+ check(d)
+ game.past.push({d:D(),name})
+ if(game.past.length>500)game.past.shift()
+ game.future=[];game.d=d;persist();return true
+}
+function rewind(n=1,redo=false){
+ let from=redo?game.future:game.past,to=redo?game.past:game.future
+ while(n-->0&&from.length){
+  const {name,d}=from.pop();to.push({name,d:D()});game.d=d
+ }
+ persist()
+}
+function alter(ids,name='手順の編集'){
+ if(!legalPlan(ids,D(),true))return false
+ return commit({...D(),plan:ids},name)
+}
+function download(){
+ let a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(game)],{type:'application/json'}))
+ a.download='jumyo-day'+D().day+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+function buyAll(d){
+ for(const id of borrowed(d)){d=buy(d,id);if(!d)return null}
+ return d
+}
+function castle(d){return d.g>=TARGET&&!d.won?{...d,g:d.g-TARGET,won:true}:null}
+
+</script>
+<script>
+'use strict'
+let flashTimer,recent=[]
+function badgeMark(a,lit){
+ return `<span class="medallion ${lit?'lit':''}">${lit?(a.pic==='crown'?icon('crown',26):art(a.pic,32)):icon('award',24)}</span>`
+}
+function announce(items,legacy=false){
+ if(!items.length)return
+ recent=items
+ const el=$('#prize')
+ const a=items.find(x=>x.key==='win')||items.at(-1)
+ el.innerHTML=badgeMark(a,true)+`<span><small>${legacy?'過去の記録から実績を反映':'実績解除'}　${items.length>1?items.length+'件':''}</small><b>${esc(a.title)}${items.length>1?' ほか':''}</b></span>${icon('right')}`
+ el.hidden=false
+ ;(dlg.open?dlg:document.body).append(el)
+ clearTimeout(flashTimer)
+ flashTimer=setTimeout(()=>{el.hidden=true},5300)
+}
+function awards(filter='全て'){
+ const best=game.best
+ const count=medals.filter(a=>achieved(a,best)).length
+ const units={income:'G',single:'G',sand:'粒',age:'日',heat:'',distinct:'種',bare:'G',speed:'日目'}
+ function card(a){
+  const ok=achieved(a,best),v=best[a.key]
+  let stat=a.key in units&&v?'自己記録　'+fmt(v)+units[a.key]:''
+  return `<section class="prizeCard ${ok?'earned':''}">${badgeMark(a,ok)}
+    <div><div class="line"><b>${a.title}</b><small class="right">${ok?recent.includes(a)?'✦ 今回解除':'✓ 解除済み':'未解除'}</small></div>
+    <p>${a.desc}</p>${stat?'<small>'+stat+'</small>':''}</div></section>`
+ }
+ modal('工房の実績　'+count+' / '+medals.length,`<div class="line wrap ribbon">
+ ${['全て','未解除','解除済み',...(recent.length?['今回解除']:[])].map(t=>btn('awards '+t,t,t===filter?'teal':'')).join('')}
+ <small class="right">全セーブ共通　／　順番は自由</small></div>
+ <p class="note">一日は朝から翌朝まで。試用や試算では解除されません。連続進行でも一日ずつ判定します。</p>
+ ${honors.map(([group])=>{
+  const all=medals.filter(a=>a.group===group)
+  const items=all.filter(a=>filter==='今回解除'?recent.includes(a):filter==='全て'||achieved(a,best)===(filter==='解除済み'))
+  return items.length?`<h3>${group}　<small>${all.filter(a=>achieved(a,best)).length} / ${all.length}</small></h3>
+   <div class="prizeGrid">${items.map(card).join('')}</div>`:''
+ }).join('')||'<p>該当する実績はありません。</p>'}`,'honors')
+}
+function saveLine(d){
+ return `第${fmt(d.day)}日　${money(d.g)}　寿命 ${fmt(d.l)}日　${d.won?'王城の主':'所持 '+d.owned.length+'種'}`
+}
+function saveView(){
+ modal('保存・読込',`<div class="archive">
+ <h3>記録一式　<span>JSON</span></h3>
+ <p>ブラウザのサイトデータを消去すると、現在の進行・全セーブ枠・写本・履歴・実績が消えます。データの消去や、別の端末・ブラウザへの移行の前に、記録一式を書き出して保管してください。</p>
+ <div class="line wrap">${btn('export',icon('save')+'記録を書き出す','primary')+btn('import','記録を読み込む')}</div></div>
+ <div class="line wrap"><h3>セーブ枠</h3><input id="savename" class="right" aria-label="セーブ名" placeholder="セーブ名（省略可）" maxlength="26"></div>
+ <p class="note">現在　${saveLine(D())}<br>日付・資源・購入状況・魔導書を保存します。写本と実績は共通です。</p>
+ ${game.saves.map((item,i)=>`<div class="line record snapshot">
+ <small>0${i+1}</small><div>${item?'<b>'+esc(item.name)+'</b><small>'+saveLine(item.d)+'</small>':'空き'}</div>
+ <div class="line right">${btn('write '+i,item?'上書き':'保存','',disabled(blocked))}${btn('read '+i,'読込','',disabled(!item))}</div></div>`).join('')}
+ <p class="note">現在の進行はこのブラウザに自動保存します。直近500操作までの履歴を保持します。複数タブで遊ぶと最後の保存が残ります。</p>
+ ${btn('restart','初日から遊ぶ','ghost')}`,'saves')
+}
+function writeSlot(i){
+ const old=game.saves[i]
+ const name=$('#savename').value.trim()||old?.name||'第'+fmt(D().day)+'日の工房'
+ function put(){
+  game.saves[i]={name,d:D()}
+  if(!persist()){game.saves[i]=old;saveView();notify('保存できません。記録を書き出してください。');return}
+  saveView();notify('「'+name+'」を保存しました')
+ }
+ if(old)confirmIt('セーブ枠を上書き','<p>「'+esc(old.name)+'」を現在の工房で上書きします。</p>',put,'上書き')
+ else put()
+}
+function readSlot(i){
+ const {name,d}=game.saves[i]
+ confirmIt('セーブ枠を読み込む',`<p>「${esc(name)}」<br>${saveLine(d)}</p><p>今の工房は「履歴」から戻せます。実績・写本・他の枠はそのままです。</p>`,()=>{
+  if(d.won)commit({...d,g:d.g+TARGET,won:false},'セーブ枠を読込')
+  commit(d,d.won?'王城の購入':'セーブ枠を読込')
+  tab='own';kind='全て';sort='new';render({top:true,ledger:true})
+ },'読み込む')
+}
+function initFile(){
+ $('#file').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return
+  try{
+   if(file.size>5000000)throw Error()
+   const raw=JSON.parse(await file.text()),legacy=!Object.hasOwn(raw,'saves'),x=validate(raw)
+   const summary=legacy?'旧版の記録です。現在の進行・写本・履歴を置き換えます。セーブ枠は保持します。':
+    `セーブ ${x.saves.filter(Boolean).length}枠・写本 ${x.slots.filter(Boolean).length}件・実績 ${medals.filter(a=>achieved(a,x.best)).length}件。<br>現在の進行・全セーブ枠・写本・履歴をファイルの内容に置き換えます。`
+   confirmIt('記録一式の読み込み',`<p>${saveLine(x.d)}</p><p>${summary} 実績と自己記録は統合します。</p>`,()=>{
+    const previous=game,guard=blocked
+    if(legacy)x.saves=game.saves
+    improve(x.best,game.best)
+    game=x;blocked=false
+    if(!persist()){game=previous;blocked=guard;render();notify('記録を保存できなかったため読み込みを取り消しました。');return}
+    tab='own';kind='全て';sort='new';render({top:true,ledger:true})
+    notify('記録を読み込みました。')
+   },'読み込む')
+  }catch{notify('このファイルは読み込めません。記録は変更されていません。')}
+ }
+}
+
+</script>
+<script>
+'use strict'
+const desk=$('#desk'),side=$('aside'),dlg=$('dialog')
+let tab='own',kind='全て',sort='price',timer,confirmFn,dragged=null,anim=null,animIndex=-1,frameResult=null
+const btn=(act,label,cl='',attrs='')=>`<button data-act="${act}" class="${cl}" ${attrs}>${label}</button>`
+const disabled=(bad,msg='')=>bad?'disabled title="'+msg+'"':''
+const money=n=>fmt(n)+'G', nameOf=id=>book[id]?.name??''
+const plus=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n))
+const val=(k,n)=>fmt(n)+(k==='g'?'G':k==='l'?'日':'')
+const painted=(k,s)=>`<span style="color:${hues[k]}">${s}</span>`
+const groupClass=a=>['gold','green','red','purple','blue'][[gold,well,time,mod,seal].indexOf(a.group)]
+const badge=a=>`<small class="badge ${groupClass(a)}">${a.group}</small>`
+const price=a=>money(a.price)+(a.stars?' ＋ 星砂'+a.stars:'')
+function costs(obj){
+ return Object.entries(obj).filter(([,n])=>n).map(([k,n])=>painted(k,LABEL[k]+plus(k==='h'?n:-n))).join('　')||'代償なし'
+}
+function notify(v){
+ let t=$('#toast');t.hidden=false;t.textContent=v
+ if(dlg.open)dlg.append(t);else document.body.append(t)
+ clearTimeout(timer);timer=setTimeout(()=>{t.hidden=true},3050)
+}
+function modal(title,v,c=''){
+ if(dlg.contains($('#prize')))document.body.append($('#prize'))
+ if(dlg.contains($('#toast')))document.body.append($('#toast'))
+ dlg.className=c
+ dlg.innerHTML=`<div class="line cap"><h2>${title}</h2>${btn('close','×','right ghost','aria-label="閉じる"')}</div><div class="inner">${v}</div>`
+ if(!dlg.open)dlg.showModal()
+ $('.inner').scrollTop=0
+}
+function confirmIt(title,body,action,label='決定'){
+ confirmFn=action;modal(title,`${body}<div class="line end gapTop">${btn('close','キャンセル')}${btn('yes',label,'primary')}</div>`)
+}
+function header(){
+ const d=D(),s=game.past.at(-1),r=game.future.at(-1)
+ $('header').innerHTML=`<div class="brand">${crest}<h1>余命十二日の<span>錬金術師</span></h1></div>
+ <button class="goal right" data-act="goal" title="王城の売買契約">${icon('crown',21)} <span>${d.won?'王城の主':d.g>=TARGET?'王城を買う':'王城まで '+money(TARGET-d.g)}</span><i style="width:${d.won?100:Math.min(100,100*d.g/TARGET)}%"></i></button>
+ <div class="line history">${btn('undo',icon('back')+'戻す','ghost',s?'title="'+esc(s.name)+'を戻す"':'disabled')+btn('redo',icon('redo'),'ghost',r?'title="'+esc(r.name)+'をやり直す"':'disabled')+btn('history',icon('clock')+'履歴','ghost')}</div>
+ ${btn('awards',icon('award')+'実績','ghost awardsLink')+btn('help',icon('help')+'遊び方','ghost')+btn('save',icon('save')+(saveError||blocked?'保存停止':'保存・読込'),saveError||blocked?'warn':'ghost')}`
+}
+function resources(d,pre){
+ let cap=caps(d)
+ return `<div class="dayflag">${icon('sun')} 第 <b>${fmt(d.day)}</b> 日</div>`+FIELDS.map(k=>`<div class="stat">${art(k,35)}<span>${LABEL[k]}<strong style="color:${hues[k]}">${val(k,pre[k])}${cap[k]?`<small> / ${cap[k]}</small>`:''}</strong></span></div>`).join('')
+}
+const owned=id=>D().owned.includes(id)
+function renderItem(a,j){
+ const id=a.id
+ return `<div class="rune ${groupClass(a)} ${owned(id)?'':'trial'}" data-cell="${j}" draggable="true" title="${a.name}　${a.desc}">
+ <div class="rTop"><small>${a.group===seal?'常時':String(j+1).padStart(2,'0')}</small>${btn('remove '+id,'×','','aria-label="'+a.name+'を外す"')}</div>
+ ${btn('info '+id,art(id,32)+`<span>${a.name}</span>`,'face')}
+ <div class="rFoot">${btn('prev '+id,icon('left',15),'',disabled(!j))}<small>${owned(id)?'記憶'+a.mem:'試用'}</small>${btn('next '+id,icon('right',15),'',disabled(j===D().plan.length-1))}</div></div>`
+}
+function table(r,d){
+ let rows=r.log.map((f,j)=>{
+  const id=f.id, a=book[id],end=id==='end',bad=f.bad
+  return `<tr data-row="${j}" class="${bad?'fail':''} ${end?'night':''}" title="押すと内訳を表示"><td><button class="name" data-act="detail ${j}">${end?icon('sun',17):art(id,23)}<span>${f.pre?'予約 · ':''}${end?f.stop?'時間停止':'翌朝':a.name}${f.casts>1?' '+(f.z+1)+'/'+f.casts:''}</span>${bad?'<em>!</em>':f.detail.length?'<i>◆</i>':''}</button></td>
+ ${bad&&!end?`<td colspan="5" class="reason">不発　${bad}</td>`:FIELDS.map(k=>{
+ const n=f.after[k]-f.before[k]
+ return `<td class="${n===0?'muted':n*(k==='h'?-1:1)>0?'up':'down'}" title="${LABEL[k]} ${fmt(f.before[k])} → ${fmt(f.after[k])}（${plus(n)}）">${fmt(f.after[k])}</td>`}).join('')}</tr>`
+ }).join('')
+ return `<div class="ledger"><table><thead><tr><th>発動後の残高 <small>押すと詳細</small></th>${FIELDS.map(k=>`<th>${painted(k,LABEL[k])}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+ <table class="total"><tbody><tr><td>明朝までの増減</td>${FIELDS.map(k=>{
+ let n=r.s[k]-d[k]
+ return `<td class="${n===0?'muted':n*(k==='h'?-1:1)>0?'up':'down'}">${plus(n)}</td>`}).join('')}</tr></tbody></table>`
+}
+function renderDesk(){
+ const d=D(),cp=caps(d),r=frameResult=day(d),b=borrowed(d),m=mem(d.plan),trial=b.length
+ const target=d.g>=TARGET
+ let feedback=r.fatal?'このままでは寿命が尽きます':r.problems?`${r.problems}回不発。該当の行で理由を確認`:r.pending.length?'対象のない刻印を実行魔法の前に移動してください':r.s.night?'明朝の予約　'+nameOf(r.s.night):'夜間　寿命 −1　魔力 ＋'+mana(d)+'　炉熱 −'+cold(d)
+ if(r.stop&&!r.fatal&&!r.problems)feedback='今夜は自然経過が止まります'
+ if(!game.seen&&game.past.length===0)feedback='右の魔法を追加・試用できます。確定するまで時間は進みません。'
+ desk.innerHTML=`<div class="wallet">${resources(d,d)}</div>
+ ${d.won?winView():`<div class="line titleline"><h2>${icon('book',21)} 今日の魔導書</h2><span class="memory">記憶 <b>${m}</b> / ${cp.p}</span>
+ <small class="guide">左から発動　／　ドラッグで並べ替え</small>
+ ${btn('slots',icon('plan')+'写本','ghost right')+btn('clear',icon('clear')+'全解除','ghost',disabled(!m))}</div>
+ <div class="strip" id="script">${d.plan.map((id,j)=>renderItem(book[id],j)).join('')||'<div class="empty">右の魔法を「追加」すると、ここに並びます。</div>'}</div>
+ <div class="line ledtop"><h3>${d.night?'朝の予約　'+nameOf(d.night):'今日の試算'}</h3><small class="${r.fatal||r.problems?'warning':''}">${feedback}</small>${btn('play',icon('play',15)+'再生','right ghost')}</div>
+ ${table(r,d)}
+ <div class="line actions">
+ ${trial?btn('canceltrial','試用を外す')+btn('trades','試用中 '+trial+'種を確認','teal'):btn('test',icon('clock')+'先を試算')}
+ ${target?btn('goal',icon('crown')+'王城を買う','primary right'):trial?btn('test','試用で先を試算','right'):btn('batch',icon('fast')+'連続で進める','right',disabled(r.fatal))}
+ ${btn('commit',icon('sun',20)+'1日を確定','primary',disabled(trial||r.fatal,trial?'試用中の魔法は購入するか外してください':'寿命が尽きる日は確定できません'))}
+ </div>`}`
+}
+function winView(){
+ const d=D()
+ return `<div class="victory">${icon('crown',50)}<h2>王城の鍵は、あなたの手に。</h2>
+ <p>第${fmt(d.day)}日。王家は金貨${money(TARGET)}の受け取りを認め、<br>錬金術師であるあなたに、王城とその地下工房を譲渡した。</p>
+ <p>残された寿命は${fmt(d.l)}日。明日の朝をどう使うかは、もう自由だ。</p>
+ <div class="line center">${btn('undo','購入前に戻って改良する')+btn('save','記録を残す','primary')}</div></div>`
+}
+const isUsed=id=>D().plan.includes(id)
+function actionsFor(a,full=false){
+ let d=D(),id=a.id,has=owned(id),used=isUsed(id),room=mem(d.plan)+a.mem<=caps(d).p
+ if(d.won)return ''
+ if(d.pledge===id)return btn('pawn','返済','')
+ let actions=id==='loan'?has?btn('pawn',d.pledge?'返済':'質に入れる'):'':
+ used?btn('remove '+id,'外す','used'):btn('add '+id,has?'＋ 追加':'試用',has?'teal':'',room?'':'title="記憶を空けてください"')
+ if(!has)actions+=btn('buy '+id,full?'購入 '+price(a):'購入','buy',disabled(!canBuy(d,a),'所持金または星砂が不足しています'))
+ return actions
+}
+function stock(a){
+ let id=a.id,has=owned(id),use=isUsed(id)
+ return `<article class="stock ${groupClass(a)} ${use?'inuse':''}" data-id="${id}">
+ <div class="line">${btn('info '+id,art(id,36)+`<b>${a.name}</b>`,'naked',`draggable="${id!=='loan'}" data-src="${id}"`)}${badge(a)}
+ <small class="right">${has?D().pledge===id?'質入中':use?'配置中':'所持':painted('g',money(a.price))+(a.stars?painted('s',' ＋ '+a.stars+'粒'):'')}</small></div>
+ <div class="desc">${a.desc}</div>
+ <div class="line tail"><small>${id==='loan'?'取引':`記憶 ${a.mem}　${a.group===seal?'常時':costs(a.cost)}`}</small><div class="line right">${actionsFor(a)}</div></div>
+ </article>`
+}
+function renderSide(){
+ const d=D()
+ let a=tab==='own'?d.owned.map(i=>book[i]):list.filter(i=>!owned(i.id))
+ if(sort==='price')a.sort((x,y)=>x.price-y.price)
+ if(sort==='ready')a.sort((x,y)=>Number(canBuy(d,y))-Number(canBuy(d,x))||x.price-y.price)
+ if(sort==='cheap')a.sort((x,y)=>x.mem-y.mem)
+ if(sort==='new')a.reverse()
+ if(kind!=='全て')a=a.filter(i=>i.group===kind)
+ side.innerHTML=`<nav>${[['own','book','手持ち'],['shop','shop','魔法市'],['work','work','増築']].map(([k,i,n])=>btn('tab '+k,icon(i)+n,tab===k?'active':'')).join('')}</nav>
+ ${tab==='work'?workshop():`<div class="line filter"><span>${tab==='own'?'所持':'未購入'} ${tab==='own'?d.owned.length:list.length-d.owned.length}種</span>
+ <select id="kind" aria-label="分類" class="right">${['全て',gold,well,time,mod,seal].map(n=>`<option ${kind===n?'selected':''}>${n}</option>`).join('')}</select>
+ <select id="sort" aria-label="並べ替え">${(tab==='own'?[['new','新着順'],['price','価格順'],['cheap','記憶順']]:[['price','価格順'],['ready','購入可から'],['cheap','記憶順']]).map(([k,v])=>`<option value="${k}" ${sort===k?'selected':''}>${v}</option>`).join('')}</select></div>
+ <div class="rack">${a.map(stock).join('')||'<div class="empty">該当する魔法はありません。</div>'}</div>
+ <div class="footnote">${tab==='own'?'名前で詳細　／　契印は配置中ずっと有効':'購入前に無料で試用できます。紫の粒は星砂。'}</div>`}`
+}
+function workshop(){
+ let d=D()
+ return `<div class="rack buildings"><h2>工房の増築</h2><p>設備は永続します。増築しても時間は進みません。</p>
+ ${Object.entries(WORK).map(([k,w])=>{
+ const n=d.lv[k],p=w.prices[n]
+ return `<article class="stock"><div class="line">${art(k,42)}<h3>${w.name}</h3><span class="right">Lv. ${n+1}</span></div>
+ <p>${w.title}　${w.vals[n]} ${p?'→ '+w.vals[n+1]:''}<br>
+ ${k==='m'?'夜の回復　'+mana(d)+(p?' → '+(mana(d)+2):''):k==='h'?'夜の放熱　'+cold(d)+(p?' → '+(cold(d)+2):''):'一日に並べられる魔法の容量'}</p>
+ <div class="line">${p?painted('g',money(p[0]))+painted('s',' ＋ 星砂 '+p[1])+btn('upgrade '+k,'増築','right buy',disabled(d.won||d.g<p[0]||d.s<p[1])):'増築済み'}</div></article>`
+ }).join('')}</div>`
+}
+function render(opts={}){
+ stopAnim()
+ let x=$('.strip')?.scrollLeft||0,y=$('.rack')?.scrollTop||0,z=$('.ledger')?.scrollTop||0
+ if(dlg.open)dlg.close()
+ header();renderDesk();renderSide()
+ if($('.strip'))$('.strip').scrollLeft=opts.tail?9999:x
+ if($('.ledger'))$('.ledger').scrollTop=opts.ledger?0:z
+ if($('.rack'))$('.rack').scrollTop=opts.top?0:y
+ if(saveError||blocked)notify('自動保存停止中。「保存・読込」から記録を書き出してください。')
+}
+function switchTab(k){
+ tab=k;kind='全て';sort=k==='own'?'new':'price';renderSide()
+}
+function endDetail(f){
+ let a=book[f.id],end=!a
+ modal(end?'翌朝の処理':a.name,`${end?f.stop?'時間が止まり、自然経過はありません。':'魔力は上限まで、炉熱は0まで回復します。':a.desc}
+ ${end?'':`<p>今回の代償　${costs(f.cost)}</p>${f.flags.length?'刻印　'+f.flags.map(nameOf).join('・')+'<br>':''}${f.power>1?'産出倍率　× '+f.power:''}`}
+ ${f.bad?`<p class="warning">${f.bad}</p>`:''}
+ <div class="delta">${compare(f.before,f.after)}</div>
+ ${f.detail.length?f.detail.map(s=>`<p>◆ ${s}</p>`).join(''):''}`)
+}
+function compare(a,b){
+ return FIELDS.map(k=>`<div class="line">${art(k,28)}${LABEL[k]}<span class="right">${fmt(a[k])}　→　${fmt(b[k])}</span><b class="${b[k]===a[k]?'muted':(b[k]-a[k])*(k==='h'?-1:1)>0?'up':'down'}">${plus(b[k]-a[k])}</b></div>`).join('')
+}
+function spell(id){
+ const a=book[id]
+ modal(a.name,`<div class="line">${art(id,52)}${badge(a)} <span>記憶 ${a.mem}</span><span class="right">${owned(id)?'購入済み':price(a)}</span></div>
+ <p>${a.desc}</p><p>${costs(a.cost)}</p>
+ <p class="dim">${a.group===mod?'次に来る実行魔法1枚に作用。刻印を続けて置くと、左から順に重なります。':a.group===seal?'魔導書に並べている間、位置に関係なく有効です。':a.exec?'実行魔法。刻印や夜勤の対象です。':'実行魔法には含みません。刻印を受けず、夜勤の対象外です。'}</p>
+ <div class="line end">${actionsFor(a,true)}</div>`)
+}
+function play(){
+ if(anim){stopAnim();return}
+ let r=frameResult
+ const step=()=>{
+  let rows=document.querySelectorAll('[data-row]')
+  if(animIndex>=0)rows[animIndex]?.classList.remove('playing')
+  animIndex++
+  if(animIndex>=r.log.length){stopAnim();return}
+  const f=r.log[animIndex],row=rows[animIndex]
+  $('.wallet').innerHTML=resources(D(),f.after)
+  row.classList.add('playing')
+  row.scrollIntoView({block:'nearest'})
+  document.querySelectorAll('[data-cell]').forEach(el=>el.classList.toggle('playing',+el.dataset.cell===f.idx))
+  $('[data-act=play]').textContent='停止'
+  anim=setTimeout(step,animIndex===r.log.length-1?1350:720)
+ }
+ step()
+}
+function stopAnim(){
+ if(!anim)return
+ clearTimeout(anim);anim=null;animIndex=-1
+ document.querySelectorAll('.playing').forEach(el=>el.classList.remove('playing'))
+ if($('[data-act=play]'))$('[data-act=play]').innerHTML=icon('play',15)+'再生'
+ if($('.wallet'))$('.wallet').innerHTML=resources(D(),D())
+}
+function forecast(commitMode=false){
+ const d=D(),trial=borrowed(d).length
+ const f=run(d)
+ modal(commitMode?'連続で進める':'先の収支を試算',`<p>毎朝同じ手順を繰り返し、代償を払えない魔法は飛ばします。購入資金が揃うか、寿命が尽きる前に停止します。</p>
+ ${trial?'<p class="purple">試用を含む仮の結果です。購入代金は差し引いていません。</p>':''}
+
+ <div class="line wrap">日数 <input type="number" id="days" min="1" max="10000" value="${Math.max(1,f.done)}">
+ ${[1,3,10].map(n=>btn('setdays '+n,n+'日')).join('')}${btn('setdays '+Math.max(1,f.done),f.can?'購入まで':'最後まで')}</div>
+ <div id="outlook"></div>`)
+ outlook()
+}
+function outlook(){
+ const d=D(),n=+$('#days').value
+ if(!int(n,1,10000)){$('#outlook').innerHTML='<p>1〜10,000の整数で指定してください。</p>';return}
+ const r=run(d,n)
+ $('#outlook').innerHTML=`<p>第 ${fmt(r.s.day)} 日の朝　／　${r.done}日間　${r.skips?`<b class="warning">不発 ${r.skips}回</b>`:'不発なし'}</p>
+ <div class="delta">${compare(d,r.s)}</div>
+ <p>${r.can?'この朝に王城を購入できます。':r.reason?'<span class="warning">'+r.reason+'。ここまでで停止します。</span>':n===10000?'試算上限の10,000日に達しました。':'王城まであと'+money(TARGET-r.s.g)+'。'}</p>
+ <div class="line end">${btn('close','閉じる')+(!borrowed(d).length&&r.done?btn('advance '+r.done,fmt(r.done)+'日を確定','primary'):'')}</div>`
+}
+function goal(){
+ let d=D(),f=d.won?null:run(d)
+ modal('王城売買契約書',`<h2>売値　${money(TARGET)}</h2>
+ <p>寿命を1日以上残して、朝の時点で代金を用意すること。工房も魔導書もそのまま持ち込み可。</p>
+ <p>${d.won?'契約は成立しました。':d.g>=TARGET?'今すぐ王城を購入できます。購入後も「戻す」で改良を続けられます。':`所持金は${money(d.g)}。あと${money(TARGET-d.g)}必要です。`}</p>
+ <div class="line end">${btn('close','閉じる')}${d.won?'':d.g>=TARGET?btn('win','王城を買う','primary'):btn('test',f.can?'購入まで試算':'先の収支を試算','teal')}</div>`)
+}
+function trialModal(){
+ const d=D(),b=borrowed(d),all=buyAll(d)
+ modal('試用中の魔法',`<p>試算には購入代金を含みません。購入後、実際の資源で再計算します。</p>
+ ${b.map(id=>`<div class="line record"><b>${nameOf(id)}</b><span class="right">${price(book[id])}</span>${actionsFor(book[id])}</div>`).join('')}
+ <p>合計　${money(b.reduce((v,id)=>v+book[id].price,0))} ＋ 星砂${b.reduce((v,id)=>v+book[id].stars,0)}</p>
+ <div class="line end">${btn('canceltrial','全て外す')+btn('buyall','まとめて購入','primary',disabled(!all))}</div>`)
+}
+function slots(){
+ modal('魔導書の写本',`<p>手順を記録します。未購入の魔法は試用扱いで復元します。資源や日付は変わりません。</p>
+ <input id="slotname" placeholder="写本の名前（省略可）" maxlength="26">
+ ${game.slots.map((a,i)=>`<div class="line record"><small>${i+1}</small><div>${a?`<b>${esc(a.name)}</b><small>記憶 ${mem(a.ids)}　${a.ids.map(nameOf).join('・')}</small>`:'空き'}</div>
+ ${btn('store '+i,a?'上書き':'保存','right',disabled(!D().plan.length))}${btn('load '+i,'読込','',disabled(!a))}</div>`).join('')}
+ <div class="line end gapTop">${btn('starter','初期の手順を呼び出す')}</div>`)
+}
+function historyView(){
+ const past=game.past
+ modal('工房の履歴',`<p>各操作の直前に戻れます。別の操作を確定すると、それ以降の履歴を置き換えます。写本は維持されます。</p>
+ ${past.slice().reverse().map(({d,name},j)=>`<div class="line record"><b>第${fmt(d.day)}日</b><div>${esc(name)} の前<small>${money(d.g)}　寿命 ${d.l}日　星砂 ${d.s}</small></div>${btn('restore '+(j+1),'ここに戻る','right')}</div>`).join('')||'まだ履歴はありません。'}`)
+}
+function help(){
+ modal('工房の手引き',`<h3>余命十二日の錬金術師へ</h3>
+ <p>残り12日、金貨120G。あなたの夢は王城を買うこと。朝の所持金が${money(TARGET)}になったら、画面上の王冠から購入できます。</p>
+ <h3>一日の流れ</h3>
+ <p>右の手持ちから魔法を追加し、矢印かドラッグで並べ替えます。名前を押すと詳細。×か右クリックで外します。左から実行し、試算の各行に魔法の後の残高を表示します。行を押すと代償と効果の内訳を確認できます。</p>
+ <p>納得したら「1日を確定」。夜に寿命−1、魔力＋${mana(D())}、炉熱−${cold(D())}。寿命が尽きる日は確定できません。うまくいかなくても「戻す」や「履歴」で巻き戻せます。「先を試算」では購入可能になる朝まで収支を調べられます。</p>
+ <h3>代償と限界</h3>
+ <p>金貨・魔力・星砂・炉熱は0まで、寿命は残り1日まで支払えます。支払えない場合や炉熱が上限を超える場合、その回は代償ごと飛ばします。回復であふれた魔力は消えます。端数は切り捨て、資源の最大値は999,999,999です。</p>
+ <h3>魔法の種類</h3>
+ <p>錬金・変換と一部の時術が「実行魔法」です。刻印は次の実行魔法を変更します。刻印を続けて置くと左から順に代償が変わり、倍率は掛け算、追加回数は足し算。実行魔法が不発でも刻印はそこで終わります。倍率は初回に決まり、繰り返す魔法の効果は毎回その時点の値で計算します。</p>
+ <p>契印は置く場所に関係なく一日中有効です。代償、実行効果、契印の順に処理。契印の効果は他の契印を起動しません。ただし、熱の低下量には契印による放熱も含み、夜の自然放熱は含みません。朝の予約は一日の最初に一度自動発動し、新しい日の契印が働きます。</p>
+ <h3>魔法市・増築</h3>
+ <p>全魔法を最初から閲覧できます。同じ魔法は1枚まで。星砂は工房で作る資源です。購入前の魔法を試用したままでは一日を確定できません。記憶は一日に配置できる総量です。外せば空きが戻ります。増築で各上限や夜の回復量が上がります。</p>
+ <h3>実績と記録</h3>
+ <p>実績はすべて任意です。達成すると通知が出ます。巻き戻しても解除済みの実績は残ります。「保存・読込」で工房を記録できます。初日からやり直すときも、セーブ枠・写本・実績は残ります。</p>
+ <p class="dim">PCブラウザ向け。企画・プログラム・文章・図案の制作に生成AIを利用しています。</p>`)
+}
+function pledge(){
+ let d=D(),i=d.pledge
+ if(i){
+  let n=book[i].price
+  confirmIt('質入れの返済',`<p>${nameOf(i)}を取り戻すには${money(n)}必要です。</p>`,()=>{if(commit(pawn(d),'返済'))render();else notify('金貨が足りません。')},'返済')
+ }else{
+ const a=d.owned.filter(id=>pawn(d,id))
+ modal('質入れ',`<p>配置中・予約中・初期の魔法は質入れできません。返済まで1枚だけ預けられます。</p>${a.map(id=>`<div class="line record">${nameOf(id)}${btn('seal '+id,money(book[id].price)+'で預ける','right')}</div>`).join('')||'対象となる魔法がありません。'}`)
+ }
+}
+function move(id,to,drag=false){
+ const a=D().plan.slice(),n=a.indexOf(id)
+ if(book[id].group===seal&&n===-1&&isUsed(id))return
+ if(n!==-1)a.splice(n,1)
+ a.splice(to,0,id)
+ if(alter(a)){render({tail:to===a.length-1});return}
+ if(mem(a)>caps(D()).p)notify('記憶が'+(mem(a)-caps(D()).p)+'不足。魔法を外すか、増築で上限を増やせます。')
+}
+function reachedPrice(previous){return previous.g<TARGET&&D().g>=TARGET}
+function accept(n){
+ if(borrowed(D()).length||D().won)return
+ const previous=D(),before={...game.best},best={...before}
+ const count=n===1?1:run(D(),n).done
+ if(!count)return
+ const next=replayDays(D(),count,best)
+ if(next&&commit(next,count+'日を確定')){
+  game.best=best;game.seen=true;persist();render({ledger:true})
+  if(reachedPrice(previous))goal()
+  else notify(`第${fmt(D().day)}日　${money(D().g)}　残り${D().l}日`)
+  announce(newMedals(before,best))
+ }
+}
+function operate(cmd,id){
+ const d=D(),i=+id,a=d.plan.slice()
+ if(cmd!=='play')stopAnim()
+ switch(cmd){
+  case 'tab':switchTab(id);break
+  case 'help':help();break
+  case 'save':case 'mobileSave':saveView();break
+  case 'write':writeSlot(i);break
+  case 'read':readSlot(i);break
+  case 'awards':$('#prize').hidden=true;awards(id);break
+  case 'close':dlg.close();break
+  case 'yes':dlg.close();confirmFn();break
+  case 'export':download();break
+  case 'import':$('#file').click();break
+  case 'restart':confirmIt('初日から遊びますか？','<p>現在の進行と履歴をリセットします。セーブ枠・写本・実績は残ります。今の工房を残すには、先に空き枠に保存してください。</p>',()=>{
+   const {saves,slots,best}=game
+   blocked=false;game={...fresh(),saves,slots,best};persist();render();switchTab('own')
+  },'初日から遊ぶ');break
+  case 'history':historyView();break
+  case 'restore':rewind(i);render();break
+  case 'undo':case 'redo':rewind(1,cmd==='redo');render();break
+  case 'goal':goal();break
+  case 'win':{
+   const prev={...game.best}
+   if(commit(castle(d),'王城の購入')){crownRecord(game.best,D());persist();render();announce(newMedals(prev,game.best))}
+   break}
+  case 'info':spell(id);break
+  case 'detail':endDetail(frameResult.log[i]);break
+  case 'add':if(!isUsed(id))move(id,a.length);break
+  case 'remove':alter(a.filter(v=>v!==id));render();break
+  case 'prev':case 'next':move(id,a.indexOf(id)+(cmd==='prev'?-1:1));$('.rune[data-cell="'+D().plan.indexOf(id)+'"]')?.scrollIntoView({inline:'nearest',block:'nearest'});break
+  case 'clear':alter([]);render();break
+  case 'canceltrial':alter(a.filter(owned));render();break
+  case 'trades':trialModal();break
+  case 'buyall':if(commit(buyAll(d),'試用魔法を購入')){render();notify('購入しました。実際の所持金で再計算しました。')}break
+  case 'buy':if(commit(buy(d,id),nameOf(id)+'を購入')){render();notify(nameOf(id)+'を購入。'+(a.includes(id)?'試用を解除しました。':'手持ちに加わりました。'))}break
+  case 'upgrade':if(commit(upgrade(d,id),WORK[id].name+'を増築'))render();break
+  case 'test':forecast();break
+  case 'batch':forecast(true);break
+  case 'setdays':$('#days').value=i;outlook();break
+  case 'commit':accept(1);break
+  case 'advance':accept(i);break
+  case 'slots':slots();break
+  case 'store':{
+   let name=$('#slotname').value.trim()||game.slots[i]?.name||'写本 '+(i+1)
+   let put=()=>{game.slots[i]={name,ids:a};persist();slots()}
+   if(game.slots[i])confirmIt('写本を上書き','「'+esc(game.slots[i].name)+'」を上書きしますか？',put,'上書き');else put()
+   break}
+  case 'load':case 'starter':{
+   let v=cmd==='load'?game.slots[i].ids:start().plan
+   if(!legalPlan(v,d,true)){notify('記憶不足、または質入れ中の魔法があります。');break}
+   alter(v.slice(),'写本を読込');render();break}
+  case 'play':play();break
+  case 'pawn':pledge();break
+  case 'seal':
+   if(commit(pawn(d,id),'質入れ')){
+    render()
+    if(reachedPrice(d))goal()
+   }
+   break
+ }
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-act]')
+ if(t)operate(...t.dataset.act.split(' '))
+ else if(e.target.closest('[data-row]'))operate('detail',e.target.closest('[data-row]').dataset.row)
+})
+document.addEventListener('input',e=>{if(e.target.id==='days')outlook()})
+document.addEventListener('change',e=>{
+ if(e.target.id==='sort'){sort=e.target.value;renderSide()}
+ if(e.target.id==='kind'){kind=e.target.value;renderSide()}
+})
+document.addEventListener('keydown',e=>{
+ if(dlg.open||e.target.closest('input,select'))return
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();operate(e.shiftKey?'redo':'undo')}
+})
+desk.addEventListener('contextmenu',e=>{
+ let el=e.target.closest('[data-cell]')
+ if(el){e.preventDefault();operate('remove',D().plan[el.dataset.cell])}
+})
+document.addEventListener('dragstart',e=>{
+ const src=e.target.closest('[data-cell],[data-src]')
+ if(!src)return
+ dragged=src.dataset.src||D().plan[src.dataset.cell]
+ if(!dragged||dragged===D().pledge||dragged==='loan'){e.preventDefault();return}
+ e.dataTransfer.setData('text/plain',dragged)
+})
+function clean(){document.querySelectorAll('.over').forEach(t=>t.classList.remove('over'))}
+document.addEventListener('dragover',e=>{
+ if(!dragged||!e.target.closest('#script'))return
+ e.preventDefault();clean()
+ const slot=e.target.closest('[data-cell]')
+ if(slot)slot.classList.add('over')
+ const b=$('#script').getBoundingClientRect()
+ if(e.clientX<b.left+30)$('#script').scrollLeft-=20
+ if(e.clientX>b.right-30)$('#script').scrollLeft+=20
+})
+document.addEventListener('drop',e=>{
+ if(!dragged||!e.target.closest('#script'))return
+ e.preventDefault()
+ let n=e.target.closest('[data-cell]')?.dataset.cell
+ move(dragged,n==null?D().plan.length:+n,true)
+ dragged=null;clean()
+})
+document.addEventListener('dragend',()=>{dragged=null;clean()})
+dlg.addEventListener('close',()=>{if(!dlg.open&&dlg.contains($('#prize')))document.body.append($('#prize'))})
+initFile();render()
+if(migrated){persist();announce(newMedals({},game.best),true)}
+if(blocked)modal('自動保存を停止しました','既存の記録を読み込めませんでした。上書き保護中です。保存・読込からファイルを読み込むか、新しい記録を始められます。')
+else if(matchMedia("(max-width:850px)").matches||navigator.userAgentData?.mobile||/iPhone|iPod|Android.*Mobile/i.test(navigator.userAgent)){
+ const key='jumyo.pcNotice.v1'
+ let seen=false
+ try{seen=sessionStorage.getItem(key)==='1'}catch{}
+ if(!seen){
+  modal('PCブラウザ推奨','<p>このゲームはPC向けです。スマートフォンでは、画面の一部が見切れたり、操作しづらいことがあります。</p><p>アプリ内のブラウザと普段のブラウザでは、記録の保存先が異なる場合があります。</p><div class="line wrap end gapTop">'+btn('mobileSave','保存・読込')+btn('close','このまま遊ぶ','primary')+'</div>')
+  try{sessionStorage.setItem(key,'1')}catch{}
+ }
+}
+
+</script></body></html>
