@@ -85,6 +85,16 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(390px,32%,545px);min
 .rune:hover,.rune.over,.rune.playing{border-color:#ffde85;box-shadow:inset 0 0 0 2px #ffdc8077,0 0 8px #ffdf8255}
 .rune.trial{border-style:dashed;border-color:#e0afff}
 .trial .rFoot small,.purple{color:#d4afff}
+/* The floating copy follows the grab point. The dashed slot alone snaps to the row. */
+body.sorting,body.sorting *{cursor:grabbing!important;user-select:none}
+body.sorting.blocked,body.sorting.blocked *{cursor:not-allowed!important}
+.rune.floating{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;opacity:.8;box-shadow:0 7px 16px #02061199;border-color:var(--c);will-change:transform}
+.rune.floating:after,.strip.preview .lastSlot:after,.strip.preview .empty{display:none}
+.floating .rTop button,.floating .rFoot button,.preview .rTop button,.preview .rFoot button,.strip.preview .landing>*{visibility:hidden}
+.strip.preview .rune:not(.lastSlot):after{display:block}
+.strip.preview .landing{background:color-mix(in srgb,var(--c) 6%,#0c1422);border:2px dashed color-mix(in srgb,var(--c) 66%,#152031);box-shadow:inset 0 2px 8px #03081077}
+.guide.dragHint{display:block;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blocked .guide.dragHint{color:var(--red)}
 .empty{display:flex;align-items:center;justify-content:center;color:#b3c4d6;width:100%;min-height:80px}
 .ledtop{height:clamp(37px,4.6vh,54px);gap:1em}
 .ledtop small{font-size:.86rem}
@@ -886,6 +896,7 @@ function workshop(){
  }).join('')}</div>`
 }
 function render(opts={}){
+ if(sorting)finishSort()
  stopAnim()
  let x=$('.strip')?.scrollLeft||0,y=$('.rack')?.scrollTop||0,z=$('.ledger')?.scrollTop||0
  if(dlg.open)dlg.close()
@@ -1116,7 +1127,154 @@ desk.addEventListener('contextmenu',e=>{
  let el=e.target.closest('[data-cell]')
  if(el){e.preventDefault();operate('remove',D().plan[el.dataset.cell])}
 })
+let sorting=null
+document.addEventListener('pointerdown',e=>{
+ if(e.button!==0||!e.isPrimary||e.pointerType==='touch'||sorting)return
+ const src=e.target.closest('[data-cell],[data-src]'),strip=$('#script')
+ if(!src||!strip||e.target.closest('.rTop button,.rFoot button'))return
+ const id=src.dataset.src||D().plan[src.dataset.cell]
+ if(!id||id===D().pledge||id==='loan')return
+ sorting={id,strip,src,pointer:e.pointerId,x:e.clientX,y:e.clientY}
+})
+function liftCard(s){
+ const {id,strip,src}=s
+ document.body.setPointerCapture(s.pointer)
+ const box=src.getBoundingClientRect(),guide=$('.titleline .guide')
+ const from=D().plan.indexOf(id)
+ const template=document.createElement('template')
+ template.innerHTML=renderItem(book[id],Math.max(0,from))
+ const ghost=template.content.firstElementChild
+ ghost.removeAttribute('data-cell')
+ ghost.removeAttribute('title')
+ ghost.inert=true
+ ghost.classList.add('floating')
+ ghost.style.height=(strip.querySelector('.rune')?.getBoundingClientRect().height||
+  strip.clientHeight-parseFloat(getComputedStyle(strip).paddingBottom))+'px'
+ document.body.append(ghost)
+ const size=ghost.getBoundingClientRect()
+ Object.assign(s,{ghost,guide,hint:guide.textContent,from,to:null,scroll:strip.scrollLeft,
+  shortage:from<0?mem(D().plan)+book[id].mem-caps(D()).p:0,
+  dx:src.dataset.src?size.width/2:s.x-box.left,dy:src.dataset.src?size.height/2:s.y-box.top})
+ document.body.classList.add('sorting')
+}
+function numberCard(cell,i){
+ const label=cell.querySelector('.rTop small')
+ if(label.textContent!=='常時')label.textContent=String(i+1).padStart(2,'0')
+}
+function showSlot(s,x){
+ const {id,from,strip,guide,ghost}=s
+ if(s.to===null){
+  if(from<0)strip.insertAdjacentHTML('beforeend',renderItem(book[id],D().plan.length))
+  s.cells=[...strip.querySelectorAll('.rune')]
+  s.slot=from<0?s.cells.at(-1):s.cells[from]
+  s.slot.classList.add('landing')
+  strip.classList.add('preview')
+  guide.classList.add('dragHint')
+ }
+ // Use the floating card's centre, independent of the animation of its neighbours.
+ const css=getComputedStyle(strip),gap=parseFloat(css.columnGap)
+ const left=strip.getBoundingClientRect().left+parseFloat(css.paddingLeft)-strip.scrollLeft
+ const step=s.slot.getBoundingClientRect().width+gap
+ const to=Math.max(0,Math.min(s.cells.length-1,Math.round((x-s.dx-left)/step)))
+ if(s.to===to)return
+ s.to=to
+ const order=s.cells.filter(c=>c!==s.slot)
+ order.splice(to,0,s.slot)
+ const animate=!matchMedia('(prefers-reduced-motion: reduce)').matches
+ order.forEach((cell,i)=>{
+  const old=Number(cell.style.order||cell.dataset.cell)
+  if(animate&&cell!==s.slot&&old!==i){
+   cell.getAnimations().forEach(a=>a.cancel())
+   cell.animate([{transform:'translateX('+((old-i)*step)+'px)'},{transform:'none'}],{duration:110,easing:'ease-out'})
+  }
+  cell.style.order=i
+  cell.classList.toggle('lastSlot',i===order.length-1)
+  numberCard(cell,i)
+ })
+ numberCard(ghost,to)
+ guide.textContent=book[id].name+'　'+(from<0?(to+1)+'番目に'+(owned(id)?'追加':'試用'):(from+1)+'番目 → '+(to+1)+'番目')
+}
+function clearSlot(s){
+ if(!s.guide.classList.contains('dragHint'))return
+ s.guide.classList.remove('dragHint')
+ s.guide.textContent=s.hint
+ if(s.to===null)return
+ if(s.from<0)s.slot.remove()
+ s.strip.classList.remove('preview')
+ s.cells.forEach((cell,i)=>{
+  cell.getAnimations().forEach(a=>a.cancel())
+  cell.style.removeProperty('order')
+  cell.classList.remove('landing','lastSlot')
+  numberCard(cell,i)
+ })
+ s.to=null
+}
+function positionCard(s,x,y,scroll=true){
+ s.ghost.style.transform='translate3d('+(x-s.dx)+'px,'+(y-s.dy)+'px,0)'
+ const b=s.strip.getBoundingClientRect()
+ const inside=x>=b.left&&x<b.right&&y>=b.top&&y<b.bottom
+ document.body.classList.toggle('blocked',inside&&s.shortage>0)
+ if(!inside){
+  clearSlot(s)
+  return
+ }
+ if(s.shortage>0){
+  s.guide.classList.add('dragHint')
+  s.guide.textContent='記憶が'+s.shortage+'不足しています'
+  return
+ }
+ showSlot(s,x)
+ const direction=x<b.left+32?-1:x>b.right-32?1:0
+ if(!scroll)return
+ if(direction){
+  const before=s.strip.scrollLeft
+  s.strip.scrollLeft+=direction*10
+  if(before!==s.strip.scrollLeft)showSlot(s,x)
+ }
+ const left=s.strip.scrollLeft
+ s.frame=requestAnimationFrame(function checkScroll(){
+  if(left!==s.strip.scrollLeft||direction)positionCard(s,x,y)
+  else s.frame=requestAnimationFrame(checkScroll)
+ })
+}
+document.addEventListener('pointermove',e=>{
+ const s=sorting
+ if(!s||s.pointer!==e.pointerId)return
+ if(!(e.buttons&1)){finishSort();return}
+ if(!s.ghost){
+  if(Math.hypot(e.clientX-s.x,e.clientY-s.y)<5)return
+  liftCard(s)
+ }
+ cancelAnimationFrame(s.frame)
+ positionCard(s,e.clientX,e.clientY)
+})
+function finishSort(drop=false){
+ const s=sorting
+ sorting=null
+ if(!s?.ghost)return
+ cancelAnimationFrame(s.frame)
+ const {id,to}=s
+ clearSlot(s)
+ s.ghost.remove()
+ document.body.classList.remove('sorting','blocked')
+ if(drop&&to!==null)move(id,to)
+ else s.strip.scrollLeft=s.scroll
+}
+document.addEventListener('pointerup',e=>{
+ const s=sorting
+ if(!s||s.pointer!==e.pointerId)return
+ if(s.ghost){
+  positionCard(s,e.clientX,e.clientY,false)
+ }
+ finishSort(true)
+})
+document.addEventListener('pointercancel',e=>{if(sorting?.pointer===e.pointerId)finishSort()})
+document.body.addEventListener('lostpointercapture',e=>{if(e.target===document.body&&sorting?.pointer===e.pointerId)finishSort()})
+window.addEventListener('blur',()=>finishSort())
+document.addEventListener('keydown',e=>{if(e.key==='Escape')finishSort()})
+// Keep native drag-and-drop for touch devices.
 document.addEventListener('dragstart',e=>{
+ if(sorting){e.preventDefault();return}
  const src=e.target.closest('[data-cell],[data-src]')
  if(!src)return
  dragged=src.dataset.src||D().plan[src.dataset.cell]
