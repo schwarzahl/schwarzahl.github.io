@@ -122,6 +122,14 @@ dialog.wide{width:min(935px,96vw)}
 #notice,#toast{position:fixed;z-index:20;bottom:24px;left:50%;transform:translateX(-50%);padding:11px 18px;border-radius:7px;background:#21425b;color:#fff;box-shadow:0 5px 22px #0008}
 #toast{background:linear-gradient(110deg,#483522,#192437);border-color:#b58954;color:var(--gold);text-align:left;left:6%;top:14%;bottom:auto;transform:none;gap:14px}
 #toast small{display:block;color:var(--gold)}[hidden]{display:none!important}
+#nav .invite{position:relative}
+#nav .invite:after{content:'';position:absolute;right:0;top:3px;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 7px var(--gold)}
+.finish{margin:14px 0;padding:12px 15px;border:1px solid #967346;border-radius:8px;background:linear-gradient(115deg,#403122,#172339);color:var(--gold)}
+.finish small{display:block;color:var(--ink)}
+.shelves{margin-bottom:12px}
+.shelves button[aria-pressed=true]{color:var(--gold);border-color:currentColor;background:#403122}
+.shelves .deep[aria-pressed=true],#toast.deep,.deep .medals article.done,.deep .finish{background:linear-gradient(115deg,#372c51,#1b253f);border-color:#9481c7}
+.shelves .deep[aria-pressed=true],#toast.deep,#toast.deep small,.deep .done b,.deep .done .right,.deep .finish,.deep h2{color:var(--purple)}
 .medals{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:10px}
 .medals article{border:1px solid var(--rim);background:#0b192c;padding:12px 14px;border-radius:8px}
 .medals article.done{background:linear-gradient(115deg,#43342766,#172339);border-color:#967346}
@@ -458,13 +466,65 @@ function record(b,r,a){
  stable:!a.fails&&v.g>=r.g&&v.o>=r.o&&v.s>=r.s?d:0})
  if(!r.won&&v.won)improve(b,{['win'+r.route]:r.day,compact:r.route===0&&r.rail===0?1:0,independent:r.route===0&&!r.owned.includes('bank')?1:0,perfect:!v.missed?1:0})
 }
-const fresh=()=>({v:1,r:start(),past:[],future:[],best:{},slots:Array(6).fill(null),blue:Array(6).fill(null)})
+// 裏実績は初回表示より前から集計し、運行実績とは別に保存する。
+const extraHonors=[
+ ['もう一度、月へ',[
+ ['winSmall',5,'五両の奇跡','連結器もボイラーも改造せず、初夜から不発なしで本線を第5夜までに開通させる'],
+ ['winOwn',5,'自前の五夜','星間銀行と時渡りを購入せず、初夜から不発なしで本線を第5夜までに開通させる'],
+ ['gifts',768800,'月まで往復、手土産つき','本線の一夜で金貨・蒸気・星鉱をすべて増やし、不発なしで768,800 km以上敷設する','最長敷設',' km'],
+ ['trade',400000000,'星の大商会','本線の第5夜までに、一夜で金貨と線路をそれぞれ4億以上増やす','増加量の小さい方の最高値']]],
+ ['折り返しの向こう側',[
+ ['winIce',5,'氷上の帰り道','星間銀行を購入せず、初夜から不発なしで白夜線を第5夜までに開通させる。開通した夜の往路は敷設ゼロ'],
+ ['cometOre',300,'彗星の忘れ物','連結器を改造せず、彗星線の第5夜までに帰庫時の星鉱を300個以上にする','帰庫時の最多',' 個'],
+ ['winComet',6,'小さな彗星','星間銀行を購入せず、連結器も改造せず、彗星線を第6夜までに開通させる']]],
+ ['車両の可能性',[
+ ['solo',384400,'一両で月まで','一夜に同じ一両で合計384,400 km以上敷設する。他の車両も敷設可','一両の最長敷設',' km'],
+ ['gravel',4000000,'砂利の天の川','一夜に採鉱車の「砂利敷き」で合計400万 km以上敷設する','砂利敷きの最長敷設',' km'],
+ ['tasks',32,'完全ダイヤ','不発なしで一夜に32回の作業を成功させる','最多',' 回'],
+ ['factor',4320,'星の極点','一度の作業で出力倍率4,320倍を記録する','最高',' 倍']]]
+]
+const challenges=extraHonors.flatMap(x=>x[1])
+const complete=b=>medals.every(m=>earned(m,b))
+const newMastery=()=>({best:{},noticed:false,opened:false,last:false})
+function recordExtra(b,r,a){
+ const {v,mid,rows}=a,d=v.d-r.d,g=v.g-r.g
+ // 各号車の往復・繰り返しを合計。上限で切り詰められた分は含まない。
+ const distance=r.plan.map(()=>0)
+ let gravel=0
+ for(const row of rows)if(row.k==='d'){
+  distance[row.i]+=row.amount
+  if(key(r.plan[row.i])==='pick')gravel+=row.amount
+ }
+ improve(b,{solo:Math.max(0,...distance),gravel,tasks:a.fails?0:a.trips,factor:a.peak})
+ if(r.route===0){
+  if(!a.fails&&g>0&&v.s>r.s&&v.o>r.o)improve(b,{gifts:d})
+  if(r.day<=5)improve(b,{trade:Math.min(g,d)})
+ }
+ if(r.route===2&&!r.rail&&r.day<=5)improve(b,{cometOre:v.o})
+ if(r.won||!v.won)return
+ const own=!r.owned.includes('bank')
+ if(r.route===0&&!v.missed){
+  if(!r.rail&&!r.boiler)improve(b,{winSmall:r.day})
+  if(own&&!r.owned.includes('warp'))improve(b,{winOwn:r.day})
+ }
+ if(r.route===1&&own&&!v.missed&&!mid.d)improve(b,{winIce:r.day})
+ if(r.route===2&&own&&!r.rail)improve(b,{winComet:r.day})
+}
+const fresh=()=>({v:1,r:start(),past:[],future:[],best:{},mastery:newMastery(),slots:Array(6).fill(null),blue:Array(6).fill(null)})
 const limits=(v,a,b)=>Number.isSafeInteger(v)&&v>=a&&v<=b
 function test(ok){if(!ok)throw Error('記録の形式が違います')}
 function planOK(p,max=12){return Array.isArray(p)&&p.length<=max&&p.every(x=>typeof x==='string'&&Object.hasOwn(by,key(x)))&&new Set(p.map(key)).size===p.length}
 function validate(z){
  test(z?.v===1&&z.best&&typeof z.best==='object'&&!Array.isArray(z.best))
  for(const [k,n] of Object.entries(z.best))test(medals.some(m=>m[0]===k)&&limits(n,1,MAX))
+ // 旧版には裏実績の記録がない。過去の運行は再判定しない。
+ if(!Object.hasOwn(z,'mastery'))z.mastery=newMastery()
+ const m=z.mastery
+ test(m&&m.best&&typeof m.best==='object'&&!Array.isArray(m.best))
+ test(['noticed','opened','last'].every(k=>typeof m[k]==='boolean'))
+ for(const [k,n] of Object.entries(m.best))test(challenges.some(a=>a[0]===k)&&limits(n,1,MAX))
+ if(!complete(z.best))m.noticed=m.opened=false
+ if(!m.opened)m.last=false
  function check(r){
   test(limits(r.route,0,lines.length-1)&&limits(r.day,1,1000000)&&limits(r.won,0,lines[r.route].days)&&limits(r.boiler,0,tank.length-1)&&limits(r.rail,0,rail.length-1)&&limits(r.s,0,capacity(r))&&['g','o','d'].every(k=>limits(r[k],0,MAX)))
   test(planOK(r.plan,room(r))&&planOK(r.owned,cars.length)&&r.owned.every(x=>Object.hasOwn(by,x))&&start().owned.every(x=>r.owned.includes(x))&&(!Object.hasOwn(r,'missed')||typeof r.missed==='boolean'))
@@ -519,7 +579,7 @@ const btn=(a,t,c='',off=false,title='')=>`<button data-a="${a}" class="${c}" ${o
 const tip=(k,n)=>`<span class="${k}">${names[k]}${n>0?'＋':'−'}${fmt(Math.abs(n))}${units[k]}</span>`
 const delta=(n,k='')=>`<span class="${n>0?'pos':n<0?'neg':'muted'}">${n>0?'+':''}${fmt(n)}${units[k]||''}</span>`
 const price=a=>`<span class="price gold">${fmt(a.cost)} G${a.ore?' <span class="o">星鉱 '+a.ore+'</span>':''}</span>`
-let tab='market',cat='全種',query='',sort=false,only=false,sim,toastTime,noteTime,playTime,playing=false,recent=[],acceptFn,filter='全て',drag
+let tab='market',cat='全種',query='',sort=false,only=false,sim,toastTime,noteTime,playTime,playing=false,recent=[],recentExtra=[],acceptFn,drag
 const keys=['s','o','g','d']
 const leg=(back)=>back?'<span class="leg ret">復</span>':'<span class="leg">往</span>'
 function note(t){
@@ -538,16 +598,19 @@ function ask(t,body,fn,label='決定'){
  acceptFn=fn
  modal(t,body+`<div class="row space">${btn('close','キャンセル','right')+btn('yes',label,'primary')}</div>`)
 }
-function toast(arr){
+function toast(arr,deep){
  if(!arr.length)return
- recent=arr;const el=$('#toast')
- el.hidden=false;el.innerHTML=ic('cup',27)+`<span><small>実績解除　${arr.length>1?arr.length+'件':''}</small>${arr.at(-1)[2]}${arr.length>1?' ほか':''}</span>`
+ const el=$('#toast')
+ el.classList.toggle('deep',deep)
+ el.dataset.a=(deep?'extra':'mainAwards')+' 今回解除'
+ el.hidden=false;el.innerHTML=ic('cup',27)+`<span><small>${deep?'裏実績':'実績'}解除　${arr.length>1?arr.length+'件':''}</small>${arr.at(-1)[2]}${arr.length>1?' ほか':''}</span>`
  if(!dlg.open)document.body.append(el)
  clearTimeout(toastTime);toastTime=setTimeout(()=>el.hidden=true,4800)
 }
 function nav(){
  $('#nav').classList.toggle('paused',!!blocked||saveFail)
  $('#nav').innerHTML=[['routes','map','路線'],['undo','undo','戻す',!game.past.length],['redo','redo','進む',!game.future.length],['history','time','履歴'],['awards','cup','実績'],['help','help','遊び方'],['save','save',blocked||saveFail?'保存停止':'保存・読込']].map(([a,k,t,b])=>btn(a,ic(k)+t,'flat',b)).join('')
+ if(complete(game.best)&&!game.mastery.noticed)$('#nav [data-a="awards"]').classList.add('invite')
 }
 function cost(a){
  return Object.entries(a.fee).map(([k,n])=>tip(k,-n)).join('・')
@@ -685,8 +748,8 @@ function routes(){
 function restart(i){
  const protect=blocked==='damaged'
  ask('「'+lines[i].name+'」を初夜から始めますか？','<p>現在の旅と履歴をリセットします。セーブ枠・編成帳・実績は残ります。今の状態を残したいときは、先にセーブしてください。</p>'+(protect?'<p class="neg">読み取れなかった記録は上書きせず、自動保存を停止したまま続けます。</p>':''),()=>{
-  const {best,slots,blue}=game
-  game={...fresh(),best,slots,blue,r:start(i)};save();draw();switchTab('yard');$('#ledger').scrollTop=0
+  const {best,mastery,slots,blue}=game
+  game={...fresh(),best,mastery,slots,blue,r:start(i)};save();draw();switchTab('yard');$('#ledger').scrollTop=0
   window.scrollTo(0,0)
  },'始める')
 }
@@ -706,9 +769,16 @@ function future(){
 function depart(){
  const r=R(),l=lines[r.route]
  if(unpaid(r).length||!r.plan.length||(!r.won&&r.day>l.days)||r.day>=1000000)return
- const a=forecast(r),v=a.v,old={...game.best}
+ const a=forecast(r),v=a.v,m=game.mastery
+ const deep=m.opened&&complete(game.best)
+ const entries=deep?challenges:medals,best=deep?m.best:game.best,old={...best}
  record(game.best,r,a)
- const arr=medals.filter(m=>!earned(m,old)&&earned(m))
+ recordExtra(m.best,r,a)
+ const arr=entries.filter(item=>!earned(item,old)&&earned(item,best))
+ if(arr.length){
+  if(deep)recentExtra=arr
+  else recent=arr
+ }
  change(v,'第'+r.day+'夜を運行');$('#ledger').scrollTop=0
  if(!r.won&&(v.won||v.day>l.days)){
   const win=v.won
@@ -716,24 +786,45 @@ function depart(){
   <h2>${win?l.dest+'に、最初の汽笛が響いた。':'あと '+fmt(l.goal-v.d)+' km'}</h2>
   <p>${l.name}　／　第${r.day}夜　／　累計 ${fmt(v.d)} km</p>
   <p style="color:var(--ink)">${win?['最後の継ぎ目に朝日が差す。遠くに見えていた青い月の街で、始発を待つ人たちが帽子を振った。','夜が明けても消えない光の帯が、二本の線路に沿って海を横切る。','最後の旅客を降ろした頃、彗星の尾は遠い細い絹糸になっていた。'][r.route]:'今の記録から何度でも巻き戻せます。買い物や車両の向きを変えて、もう一度挑戦できます。'}</p>
-  ${arr.length?'<p class="s">実績解除　'+arr.map(m=>m[2]).join('、')+'</p>':''}
-  <div class="row wrap space" style="justify-content:center">${btn('history','履歴')+btn('awards','実績')+btn('routes','路線')+(win?btn('close','自由運行を続ける','primary'):btn('retry','前夜に戻す','primary'))}</div></div>`)
-  if(arr.length)recent=arr
- }else{note('第'+r.day+'夜　線路 ＋'+fmt(v.d-r.d)+' km　／　金貨 '+(v.g-r.g>=0?'+':'')+fmt(v.g-r.g)+' G');toast(arr)}
+  ${arr.length?(deep?'<p class="o">裏実績解除　':'<p class="s">実績解除　')+arr.map(m=>m[2]).join('、')+'</p>':''}
+  <div class="row wrap space" style="justify-content:center">${btn('history','履歴')+btn(deep&&arr.length?'extra':'awards',deep&&arr.length?'裏実績':'実績')+btn('routes','路線')+(win?btn('close','自由運行を続ける','primary'):btn('retry','前夜に戻す','primary'))}</div></div>`)
+ }else{note('第'+r.day+'夜　線路 ＋'+fmt(v.d-r.d)+' km　／　金貨 '+(v.g-r.g>=0?'+':'')+fmt(v.g-r.g)+' G');toast(arr,deep)}
 }
-function awards(f='全て'){
+function awards(f='全て',deep=game.mastery.last){
  $('#toast').hidden=true
- const count=medals.filter(m=>earned(m)).length
- modal('運行実績　'+count+' / '+medals.length,`<div class="row wrap">${['全て','未解除','解除済み',...(recent.length?['今回解除']:[])].map(t=>btn('awards '+t,t,f===t?'teal':'')).join('')}<small class="right">全セーブ共通</small></div>
- <p class="note">運行時のみ判定。増減は出発直前から帰庫後まで。自由運行でも一夜の記録を更新できます。</p>
- ${count===medals.length?'<h3>すべての運行実績を達成しました</h3>':''}
- ${honors.map(([group,all])=>{
- const subset=all.filter(m=>f==='全て'||(f==='今回解除'?recent.includes(m):earned(m)===(f==='解除済み')))
- return subset.length?`<h3>${group}　${all.filter(m=>earned(m)).length} / ${all.length}</h3><div class="medals">${subset.map(m=>{
- const [k,n,title,desc]=m,v=game.best[k]
- return `<article class="${earned(m)?'done':''}"><div class="row"><b>${title}</b><small class="right">${earned(m)?'✓ 解除済み':'未解除'}</small></div>${desc}${v&&n>1?'<br><small>自己記録　'+fmt(v)+(minKey(k)?' 夜':'')+'</small>':''}</article>`
+ const m=game.mastery,unlocked=complete(game.best)
+ deep=unlocked&&deep
+ const first=deep&&!m.opened
+ if(unlocked&&(!m.noticed||first||m.last!==deep)){
+  m.noticed=true;m.opened||=deep;m.last=deep;save();nav()
+ }
+ const best=deep?m.best:game.best,latest=deep?recentExtra:recent
+ const done=item=>earned(item,best)
+ const count=challenges.filter(item=>earned(item,m.best)).length
+ const title='運行実績　'+medals.filter(item=>earned(item)).length+' / '+medals.length
+ const extraTitle='裏実績　'+count+' / '+challenges.length
+ const tabs=unlocked&&m.opened?`<div class="row wrap shelves">
+ <button data-a="mainAwards" aria-pressed="${!deep}">${title}</button>
+ <button data-a="extra" class="deep" aria-pressed="${deep}">${extraTitle}</button></div>`:''
+ let banner=''
+ if(unlocked&&!deep)banner=`<div class="row wrap finish">${ic('cup',28)}
+ <div><strong>すべての運行実績を達成しました</strong>${m.opened?'':'<small>さらに挑戦したい方へ</small>'}</div>
+ ${m.opened?'':btn('extra','裏実績を見る','primary right')}</div>`
+ if(deep&&count===challenges.length)banner=`<div class="row wrap finish">${ic('moon',28)}<strong>星を運ぶ鉄道王　すべての裏実績を達成しました</strong></div>`
+ if(first&&count)banner+='<p class="o">すでに'+count+'件達成しています。</p>'
+ modal(deep?extraTitle:title,`${tabs}<div class="row wrap">${['全て','未解除','解除済み',...(latest.length?['今回解除']:[])].map(t=>btn('awards '+t,t,f===t?'teal':'')).join('')}<small class="right">全セーブ共通</small></div>
+ ${banner}
+ ${deep?'<p>ここからは任意の腕試しです。好きな条件から挑戦できます。</p>':''}
+ <p class="note">運行時のみ判定。増減は出発直前から帰庫後まで。自由運行でも一夜の記録を更新できます。${deep?'<br>自己記録は裏実績の追加後、各条件を満たした運行が対象です。':''}</p>
+ ${(deep?extraHonors:honors).map(([group,all])=>{
+ const subset=all.filter(item=>f==='全て'||(f==='今回解除'?latest.includes(item):done(item)===(f==='解除済み')))
+ return subset.length?`<h3>${group}　${all.filter(done).length} / ${all.length}</h3><div class="medals">${subset.map(item=>{
+ const [k,n,name,desc,stat='自己記録',unit=minKey(k)?' 夜':'']=item,v=best[k],ok=done(item)
+ const status=ok?(latest.includes(item)?'✦ 今回解除':'✓ 解除済み'):'未解除'
+ return `<article class="${ok?'done':''}"><div class="row"><b>${name}</b><small class="right">${status}</small></div>${desc}${v&&n>1?'<br><small>'+stat+'　'+fmt(v)+unit+'</small>':''}</article>`
  }).join('')}</div>`:''
  }).join('')||'<p>該当する実績はありません。</p>'}`,true)
+ dlg.classList.toggle('deep',deep)
 }
 const summary=r=>lines[r.route].name+'　第'+r.day+'夜　'+fmt(r.d)+' km　'+fmt(r.g)+' G'
 function historyView(){
@@ -780,13 +871,18 @@ $('#json').onchange=async e=>{
    (blocked==='damaged'?'<p class="neg">読み取れなかった以前の記録も、このファイルで上書きします。</p>':
     blocked?'<p class="neg">この画面だけで読み込みます。自動保存は停止したままです。</p>':''),()=>{
    const old=game,guard=blocked
-   improve(z.best,game.best);game=z
+   improve(z.best,old.best)
+   improve(z.mastery.best,old.mastery.best)
+   if(old.mastery.opened&&!z.mastery.opened)z.mastery.last=old.mastery.last
+   z.mastery.opened||=old.mastery.opened
+   z.mastery.noticed||=old.mastery.noticed
+   game=z
    if(guard==='unavailable'){
-    recent=[];draw();note('読み込みました。自動保存は停止しています。');return
+    recent=[];recentExtra=[];$('#toast').hidden=true;draw();note('読み込みました。自動保存は停止しています。');return
    }
    blocked=false
    if(!save()){game=old;blocked=guard;note('保存に失敗したため元に戻しました。')}
-   else{recent=[];note('記録を読み込みました')}
+   else{recent=[];recentExtra=[];$('#toast').hidden=true;note('記録を読み込みました')}
    draw()
   },'読み込む')
  }catch{note('ファイルを読み込めません。現在の記録は変更されていません。')}
@@ -843,6 +939,8 @@ function operate(cmd,id){
   a.href=URL.createObjectURL(new Blob([JSON.stringify(game)],{type:'application/json'}))
   a.download='moonrail-'+r.day+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);break}
  case 'awards':awards(id);break
+ case 'mainAwards':awards(id,false);break
+ case 'extra':awards(id,true);break
  case 'future':future();break
  case 'depart':depart();break
  case 'step':step(i);break
